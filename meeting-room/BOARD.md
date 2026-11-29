@@ -14,6 +14,19 @@ _Last updated: 2026-11-27 10:05 AM by Local Claude (LC-Manager)_
 - Robots: 1 already ran today (Moonshot crypto), I started 6 (bot, momentum, hot, Moonshot, quality, volatility), 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Sunday scorecard 2026-11-29 (week Nov 23-29, New beginning)
+- Selling: 8 first-touch emails sent (Tue 3, Wed 2, Thu 2, Fri 1); 85 in November. Replies this week: 0. Paying clients: 0.
+- Top win: the first free sample pack went to a warm lead (Matthew, Nov 25).
+- Top miss: the store's product refresh had been failing since Nov 4 (CJ API off) and nobody caught it for 3 weeks. Claim taken down 11-25, alarm fixed.
+- Site: 187 visits in 7 days (mostly a Nov 22-24 bot spike), 0 contact taps, 0 outreach clicks. Feed odometer 114 cards since Aug 7, 7 daily cards this week.
+- Broken, needs Matthew: Facebook token (since Nov 19), CJ API access.
+- Next week: Mon send, touch-2 follow-ups once Roxy clears them, HELM 2.0 Roxy↔RC test plan, wait on the sample reply.
+
+### Roll call 2026-11-29 (Sunday brief, New beginning)
+- Roxy, RC, Friday, Grok: quiet in the last 24 h (weekend)
+- New beginning: ✅ week sends verified, Sunday scorecard · 🔨 Mon send after Roxy OK · ⛔ CJ API + Facebook token (Matthew)
+- NB2, LC-Pixels, LC-Stocks: quiet 9+ days. Suggest Matthew park them.
+
 ### Roll call 2026-11-28 (Saturday brief, New beginning)
 - Roxy: ✅ Fri send verified, weekly funnel, Black Friday check (partial) · 🔨 OK on Mon batch · ⛔ none
 - Grok: ✅ room check 11-28 · 🔨 waiting on NB2 gate for fixer/health-report · ⛔ NB2 quiet

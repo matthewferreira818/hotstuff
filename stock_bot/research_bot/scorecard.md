@@ -1,6 +1,6 @@
 # Research bot scorecard (PRACTICE MONEY ONLY)
 
-_Made by plain code (scorer.py), not the AI. 2026-11-29T10:27:28Z._
+_Made by plain code (scorer.py), not the AI. 2026-11-29T11:25:26Z._
 
 Lower Brier is better: 0 is perfect, 0.25 is a coin flip.
 
@@ -38,7 +38,7 @@ Info, not gates: span 18 days, a down market during it: yes, chance a coin does 
 
 ## Crypto
 
-Ideas tried 19 · forecasts 13 · graded 13 · still open 0 · LATE (not counted) 0 · no-trade days 150 · span 18 days
+Ideas tried 19 · forecasts 13 · graded 13 · still open 0 · LATE (not counted) 0 · no-trade days 151 · span 18 days
 
 | Who | Brier |
 |---|---|
@@ -62,7 +62,7 @@ Paper trades 13 at $100 each, after fees + slippage: **$-30.14** · cash $+0.00 
 - yes - (b) paper P&L after costs beats buy-and-hold
 - NO  - one idea meets ALL of the above
 
-Info, not gates: span 18 days, a down market during it: yes, chance a coin does this well: 0.87.
+Info, not gates: span 18 days, a down market during it: not yet, chance a coin does this well: 0.87.
 
 | Idea | Graded | Brier | Coin | Base rate | Tomorrow=today | Paper P&L | Replay |
 |---|---|---|---|---|---|---|---|

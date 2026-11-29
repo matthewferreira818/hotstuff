@@ -1,9 +1,14 @@
 {
  "started": "2026-11-04T16:58:34+00:00",
  "start_cash": 1000.0,
- "cash": 892.84,
+ "cash": 446.42,
  "spy_at_start": 768.43,
- "positions": {},
+ "positions": {
+  "WIF-USD": {
+   "qty": 3180.733681056239,
+   "avg_entry_price": 0.140351
+  }
+ },
  "orders": [
   {
    "time": "2026-11-05T08:06:30+00:00",
@@ -104,22 +109,22 @@
    "price": 9.1628,
    "dollars": 441.18,
    "fee": 2.22
+  },
+  {
+   "time": "2026-11-29T18:16:55+00:00",
+   "symbol": "WIF-USD",
+   "side": "buy",
+   "status": "filled",
+   "qty": 3180.733681,
+   "price": 0.13965,
+   "dollars": 446.42,
+   "fee": 2.23
   }
  ],
  "deposited": 1000.0,
  "spy_units": 1.3013547102533738,
  "deposits": [],
  "events": [
-  {
-   "time": "2026-11-28T08:45:04+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-11-28T09:46:37+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
   {
    "time": "2026-11-28T10:48:11+00:00",
    "kind": "quiet",
@@ -307,6 +312,16 @@
   },
   {
    "time": "2026-11-29T17:36:54+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-11-29T18:15:13+00:00",
+   "kind": "start",
+   "text": "Checking 19 every 10 seconds."
+  },
+  {
+   "time": "2026-11-29T18:15:13+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
   }

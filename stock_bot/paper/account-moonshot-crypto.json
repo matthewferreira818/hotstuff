@@ -8,7 +8,7 @@
    "qty": 3180.733681056239,
    "avg_entry_price": 0.140351,
    "fill": 0.13965,
-   "peak": 0.14062,
+   "peak": 0.14096,
    "bought": "2026-11-29T18:16:56+00:00"
   }
  },
@@ -128,11 +128,6 @@
  "spy_units": 1.3013547102533738,
  "deposits": [],
  "events": [
-  {
-   "time": "2026-11-28T11:49:48+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
   {
    "time": "2026-11-28T12:51:28+00:00",
    "kind": "quiet",
@@ -327,6 +322,11 @@
    "time": "2026-11-29T18:16:57+00:00",
    "kind": "buy",
    "text": "Bought WIF-USD $446.42 at 0.1396: up 5.3% in 10 days, the hottest on the list"
+  },
+  {
+   "time": "2026-11-29T19:16:44+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
   }
  ],
  "bench_units": 0.01243555274788409

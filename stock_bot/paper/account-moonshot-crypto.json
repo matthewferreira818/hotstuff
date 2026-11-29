@@ -111,41 +111,6 @@
  "deposits": [],
  "events": [
   {
-   "time": "2026-11-28T05:03:47+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-11-28T05:46:27+00:00",
-   "kind": "sell",
-   "text": "Sold WIF-USD at 0.1374 (-2.4%): stopped climbing"
-  },
-  {
-   "time": "2026-11-28T06:05:47+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-11-28T07:07:49+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-11-28T07:43:30+00:00",
-   "kind": "start",
-   "text": "Checking 19 every 10 seconds."
-  },
-  {
-   "time": "2026-11-28T07:43:30+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-11-28T07:57:41+00:00",
-   "kind": "sell",
-   "text": "Sold LINK-USD at 9.163 (-4.6%): stopped climbing"
-  },
-  {
    "time": "2026-11-28T08:45:04+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
@@ -307,6 +272,41 @@
   },
   {
    "time": "2026-11-29T11:50:27+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-11-29T12:29:56+00:00",
+   "kind": "start",
+   "text": "Checking 19 every 10 seconds."
+  },
+  {
+   "time": "2026-11-29T12:29:57+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-11-29T13:31:15+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-11-29T14:32:35+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-11-29T15:33:59+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-11-29T16:35:24+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-11-29T17:36:54+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
   }

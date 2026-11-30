@@ -1,15 +1,9 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 321.93,
+ "cash": 641.77,
  "spy_at_start": 777.22,
- "positions": {
-  "PLUG": {
-   "qty": 293.7005725421204,
-   "avg_entry_price": 1.086,
-   "fill": 1.0761
-  }
- },
+ "positions": {},
  "orders": [
   {
    "time": "2026-10-08T15:10:24+00:00",
@@ -1600,6 +1594,16 @@
    "price": 2.1379,
    "dollars": 321.54,
    "fee": 1.99
+  },
+  {
+   "time": "2026-11-30T16:40:48+00:00",
+   "symbol": "PLUG",
+   "side": "sell",
+   "status": "filled",
+   "qty": 293.700573,
+   "price": 1.0989,
+   "dollars": 319.84,
+   "fee": 2.91
   }
  ],
  "deposited": 1000.0,

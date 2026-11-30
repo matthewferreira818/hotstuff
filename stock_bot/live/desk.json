@@ -1,8 +1,8 @@
 {
  "paper": true,
  "note": "PRACTICE MONEY ONLY. Numbers are the practice accounts, not real money.",
- "as_of": "2026-11-30T03:26:41+00:00",
- "as_of_moncton": "Sun Nov 29 11:26 PM",
+ "as_of": "2026-11-30T15:27:31+00:00",
+ "as_of_moncton": "Mon Nov 30 11:27 AM",
  "paused": false,
  "robots": [
   {
@@ -10,27 +10,27 @@
    "label": "Dip",
    "crypto": false,
    "health": {
-    "state": "closed",
-    "why": "market closed today",
-    "ran_today": false,
-    "running": false,
+    "state": "running",
+    "why": "running now",
+    "ran_today": true,
+    "running": true,
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 3446,
-    "trades_today": 0
+    "snapshot_age_min": 1,
+    "trades_today": 2
    },
    "score": {
     "benchmark": "SPY",
-    "value": 560.24,
-    "hold_value": 1020.21,
+    "value": 564.2,
+    "hold_value": 1021.91,
     "put_in": 1070.3,
-    "fees": 165.17,
-    "trades_total": 83,
+    "fees": 169.15,
+    "trades_total": 85,
     "started": "2026-09-28T15:02:43+00:00",
-    "days": 62,
-    "vs_hold": -459.97,
-    "vs_hold_pct": -42.98,
+    "days": 63,
+    "vs_hold": -457.71,
+    "vs_hold_pct": -42.76,
     "beats_holding": false,
     "too_early": false
    }
@@ -40,27 +40,27 @@
    "label": "Momentum",
    "crypto": false,
    "health": {
-    "state": "closed",
-    "why": "market closed today",
-    "ran_today": false,
-    "running": false,
+    "state": "running",
+    "why": "running now",
+    "ran_today": true,
+    "running": true,
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 3446,
+    "snapshot_age_min": 0,
     "trades_today": 0
    },
    "score": {
     "benchmark": "SPY",
-    "value": 960.79,
-    "hold_value": 1020.18,
+    "value": 964.2,
+    "hold_value": 1021.76,
     "put_in": 1070.3,
     "fees": 29.85,
     "trades_total": 15,
     "started": "2026-09-28T15:02:28+00:00",
-    "days": 62,
-    "vs_hold": -59.39,
-    "vs_hold_pct": -5.55,
+    "days": 63,
+    "vs_hold": -57.56,
+    "vs_hold_pct": -5.38,
     "beats_holding": false,
     "too_early": false
    }
@@ -70,27 +70,27 @@
    "label": "Hot hands",
    "crypto": false,
    "health": {
-    "state": "closed",
-    "why": "market closed today",
-    "ran_today": false,
-    "running": false,
+    "state": "running",
+    "why": "running now",
+    "ran_today": true,
+    "running": true,
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 3446,
-    "trades_today": 0
+    "snapshot_age_min": 0,
+    "trades_today": 3
    },
    "score": {
     "benchmark": "SPY",
-    "value": 635.36,
-    "hold_value": 937.78,
+    "value": 636.39,
+    "hold_value": 939.34,
     "put_in": 1000.0,
-    "fees": 316.93,
-    "trades_total": 154,
+    "fees": 322.9,
+    "trades_total": 157,
     "started": "2026-10-08T13:19:40+00:00",
-    "days": 52,
-    "vs_hold": -302.42,
-    "vs_hold_pct": -30.24,
+    "days": 53,
+    "vs_hold": -302.95,
+    "vs_hold_pct": -30.3,
     "beats_holding": false,
     "too_early": false
    }
@@ -100,14 +100,14 @@
    "label": "Moonshot",
    "crypto": false,
    "health": {
-    "state": "closed",
-    "why": "market closed today",
-    "ran_today": false,
+    "state": "ok",
+    "why": "ran today",
+    "ran_today": true,
     "running": false,
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 3161,
+    "snapshot_age_min": 114,
     "trades_today": 0
    },
    "score": {
@@ -138,19 +138,19 @@
     "failed_in_a_row": 0,
     "stale": false,
     "snapshot_age_min": 0,
-    "trades_today": 1
+    "trades_today": 0
    },
    "score": {
     "benchmark": "Bitcoin",
-    "value": 886.98,
-    "hold_value": 751.2,
+    "value": 880.08,
+    "hold_value": 729.57,
     "put_in": 1000.0,
     "fees": 26.06,
     "trades_total": 11,
     "started": "2026-11-04T16:58:34+00:00",
     "days": 25,
-    "vs_hold": 135.78,
-    "vs_hold_pct": 13.58,
+    "vs_hold": 150.51,
+    "vs_hold_pct": 15.05,
     "beats_holding": true,
     "too_early": true
    }
@@ -160,27 +160,27 @@
    "label": "Quality dip",
    "crypto": false,
    "health": {
-    "state": "closed",
-    "why": "market closed today",
-    "ran_today": false,
-    "running": false,
+    "state": "running",
+    "why": "running now",
+    "ran_today": true,
+    "running": true,
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 3446,
+    "snapshot_age_min": 0,
     "trades_today": 0
    },
    "score": {
     "benchmark": "SPY",
-    "value": 964.21,
-    "hold_value": 991.36,
+    "value": 970.53,
+    "hold_value": 993.24,
     "put_in": 1000.0,
     "fees": 29.85,
     "trades_total": 15,
     "started": "2026-11-05T18:06:16+00:00",
     "days": 24,
-    "vs_hold": -27.15,
-    "vs_hold_pct": -2.71,
+    "vs_hold": -22.71,
+    "vs_hold_pct": -2.27,
     "beats_holding": false,
     "too_early": true
    }
@@ -190,27 +190,27 @@
    "label": "Volatility",
    "crypto": false,
    "health": {
-    "state": "closed",
-    "why": "market closed today",
-    "ran_today": false,
-    "running": false,
+    "state": "running",
+    "why": "running now",
+    "ran_today": true,
+    "running": true,
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 3446,
+    "snapshot_age_min": 0,
     "trades_today": 0
    },
    "score": {
     "benchmark": "SPY",
-    "value": 949.56,
-    "hold_value": 988.98,
+    "value": 939.47,
+    "hold_value": 992.85,
     "put_in": 1000.0,
     "fees": 41.79,
     "trades_total": 21,
     "started": "2026-11-05T18:06:17+00:00",
     "days": 24,
-    "vs_hold": -39.42,
-    "vs_hold_pct": -3.94,
+    "vs_hold": -53.38,
+    "vs_hold_pct": -5.34,
     "beats_holding": false,
     "too_early": true
    }
@@ -218,17 +218,17 @@
  ],
  "desk": {
   "robots": 7,
-  "ran_today": 1,
+  "ran_today": 7,
   "failed": 0,
   "stale": 0,
   "beat_holding": 1,
   "beat_holding_but_too_early": 1,
-  "trades_today": 1,
-  "total_value": 5829.54
+  "trades_today": 5,
+  "total_value": 5827.27
  },
  "day_open": {
-  "date": "2026-11-29",
-  "total": 5835.4
+  "date": "2026-11-30",
+  "total": 5827.27
  },
  "limits": {
   "max_trades_per_day": 40,
@@ -237,5 +237,5 @@
   "stale_after_min": 120
  },
  "stop_reasons": [],
- "line": "Robot Desk (paper): 1/7 ran today, 1 beat holding (1 under 30 days old), paused: no"
+ "line": "Robot Desk (paper): 7/7 ran today, 1 beat holding (1 under 30 days old), paused: no"
 }

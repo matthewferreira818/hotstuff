@@ -1,9 +1,15 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 638.7,
+ "cash": 319.35,
  "spy_at_start": 777.22,
- "positions": {},
+ "positions": {
+  "FRMI": {
+   "qty": 151.33315371978858,
+   "avg_entry_price": 2.1102,
+   "fill": 2.0971
+  }
+ },
  "orders": [
   {
    "time": "2026-10-08T15:10:24+00:00",
@@ -1563,6 +1569,16 @@
    "qty": 103.401517,
    "price": 3.1239,
    "dollars": 321.02,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-11-30T15:25:10+00:00",
+   "symbol": "FRMI",
+   "side": "buy",
+   "status": "filled",
+   "qty": 151.333154,
+   "price": 2.0971,
+   "dollars": 319.35,
    "fee": 1.99
   }
  ],

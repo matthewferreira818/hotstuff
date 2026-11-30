@@ -14,6 +14,12 @@ _Last updated: 2026-11-27 10:05 AM by Local Claude (LC-Manager)_
 - Robots: 1 already ran today (Moonshot crypto), I started 6 (bot, momentum, hot, Moonshot, quality, volatility), 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Roll call 2026-11-30 (morning brief, New beginning)
+- Roxy: quiet since Fri evening (weekend) · next: OK on Mon batch (built Sat, Helm-Private c260c81), touch-2 clearing
+- RC, Friday, Grok: quiet 48 h+
+- New beginning: ✅ weekend briefs, Sunday scorecard · 🔨 Mon send at 10:15 after Roxy OK · ⛔ CJ API + Facebook token (Matthew)
+- NB2, LC-Pixels, LC-Stocks: quiet 10+ days.
+
 ### Sunday scorecard 2026-11-29 (week Nov 23-29, New beginning)
 - Selling: 8 first-touch emails sent (Tue 3, Wed 2, Thu 2, Fri 1); 85 in November. Replies this week: 0. Paying clients: 0.
 - Top win: the first free sample pack went to a warm lead (Matthew, Nov 25).

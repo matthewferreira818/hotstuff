@@ -1,66 +1,66 @@
 {
- "generated": "2026-11-30T10:46:21Z",
+ "generated": "2026-11-30T14:35:05Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
    "ideas_in_ledger": 1,
    "ideas_in_replay": 15,
-   "forecasts": 60,
-   "graded": 48,
+   "forecasts": 72,
+   "graded": 60,
    "open": 12,
    "late_not_counted": 0,
    "no_trade_days": 1,
-   "hits": 23,
-   "hit_rate": 0.4791666666666667,
-   "luck_p_value": 0.6672670939616907,
+   "hits": 28,
+   "hit_rate": 0.4666666666666667,
+   "luck_p_value": 0.740520998405174,
    "brier": {
-    "forecaster": 0.2512333333333334,
+    "forecaster": 0.2517333333333334,
     "coin_flip": 0.25,
-    "base_rate": 0.2710200460554329,
-    "tomorrow_equals_today": 0.24750000000000003
+    "base_rate": 0.25881603684434634,
+    "tomorrow_equals_today": 0.24000000000000002
    },
-   "paper_trades": 10,
+   "paper_trades": 12,
    "trade_size": 100.0,
-   "paper_pnl": -24.15,
-   "median_trade": -2.49,
+   "paper_pnl": -25.58,
+   "median_trade": -2.39,
    "worst_trade": -7.19,
-   "pnl_without_best": -31.26,
+   "pnl_without_best": -32.68,
    "cash_pnl": 0.0,
    "hold_window": {
     "start": "2026-11-10T14:30:00Z",
-    "end": "2026-11-19T14:30:00Z"
+    "end": "2026-11-30T14:30:00Z"
    },
    "benchmark": "SPY",
-   "span_days": 19,
+   "span_days": 20,
    "by_idea": {
     "I-20261110-133531-eda94a": {
      "ideas_tried": 15,
      "ideas_in_ledger": 0,
      "ideas_in_replay": 15,
-     "forecasts": 60,
-     "graded": 48,
+     "forecasts": 72,
+     "graded": 60,
      "open": 12,
      "late_not_counted": 0,
      "no_trade_days": 0,
-     "hits": 23,
-     "hit_rate": 0.4791666666666667,
-     "luck_p_value": 0.6672670939616907,
+     "hits": 28,
+     "hit_rate": 0.4666666666666667,
+     "luck_p_value": 0.740520998405174,
      "brier": {
-      "forecaster": 0.2512333333333334,
+      "forecaster": 0.2517333333333334,
       "coin_flip": 0.25,
-      "base_rate": 0.2710200460554329,
-      "tomorrow_equals_today": 0.24750000000000003
+      "base_rate": 0.25881603684434634,
+      "tomorrow_equals_today": 0.24000000000000002
      },
-     "paper_trades": 10,
+     "paper_trades": 12,
      "trade_size": 100.0,
-     "paper_pnl": -24.15,
-     "median_trade": -2.49,
+     "paper_pnl": -25.58,
+     "median_trade": -2.39,
      "worst_trade": -7.19,
-     "pnl_without_best": -31.26,
+     "pnl_without_best": -32.68,
      "cash_pnl": 0.0,
      "hold_window": {
       "start": "2026-11-10T14:30:00Z",
-      "end": "2026-11-19T14:30:00Z"
+      "end": "2026-11-30T14:30:00Z"
      },
      "benchmark": "SPY",
      "span_days": 0,
@@ -68,18 +68,18 @@
      "replay_pass": false,
      "replay_status": "DEAD",
      "label": "from an idea that failed the replay: data only, not a signal",
-     "hold_pnl": -19.88
+     "hold_pnl": -27.38
     }
    },
-   "hold_pnl": -19.88,
+   "hold_pnl": -27.38,
    "down_market_seen": true,
-   "max_drawdown_pct": 5.78,
+   "max_drawdown_pct": 9.21,
    "evidence_bar": {
     "(a) walk-forward on past prices passes the six-condition gate": false,
     "(b) 100+ graded FORWARD forecasts": false,
     "(b) Brier beats all three baselines": false,
     "(b) paper P&L after costs beats cash": false,
-    "(b) paper P&L after costs beats buy-and-hold": false,
+    "(b) paper P&L after costs beats buy-and-hold": true,
     "one idea meets ALL of the above": false
    }
   },
@@ -91,7 +91,7 @@
    "graded": 13,
    "open": 0,
    "late_not_counted": 0,
-   "no_trade_days": 163,
+   "no_trade_days": 164,
    "hits": 5,
    "hit_rate": 0.38461538461538464,
    "luck_p_value": 0.8665771484375,
@@ -113,7 +113,7 @@
     "end": "2026-11-29T07:00:00Z"
    },
    "benchmark": "BTC-USD",
-   "span_days": 19,
+   "span_days": 20,
    "by_idea": {
     "I-20261110-133531-4443e5": {
      "ideas_tried": 17,
@@ -1216,7 +1216,13 @@
    "resolves": "2026-11-30T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 725.8599853515625,
+   "exit": 731.8300170898438,
+   "went_up": true,
+   "prev_up": true,
+   "p_base": 0.6,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261127-070105-4ac22a",
@@ -1227,7 +1233,13 @@
    "resolves": "2026-11-30T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 645.7219848632812,
+   "exit": 655.780029296875,
+   "went_up": true,
+   "prev_up": true,
+   "p_base": 0.6,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261127-070105-2aa94a",
@@ -1238,7 +1250,13 @@
    "resolves": "2026-11-30T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 26.5,
+   "exit": 26.989999771118164,
+   "went_up": true,
+   "prev_up": true,
+   "p_base": 0.6,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261127-070105-a8ebb8",
@@ -1249,7 +1267,13 @@
    "resolves": "2026-11-30T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 210.6999969482422,
+   "exit": 222.39999389648438,
+   "went_up": true,
+   "prev_up": true,
+   "p_base": 0.6,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261127-070105-b9ebf7",
@@ -1260,7 +1284,13 @@
    "resolves": "2026-11-30T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 69.0199966430664,
+   "exit": 67.78500366210938,
+   "went_up": false,
+   "prev_up": true,
+   "p_base": 0.6,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261127-070105-51831f",
@@ -1271,7 +1301,13 @@
    "resolves": "2026-11-30T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 151.94000244140625,
+   "exit": 148.7100067138672,
+   "went_up": false,
+   "prev_up": false,
+   "p_base": 0.6,
+   "p_persist": 0.4
   },
   {
    "id": "F-20261127-070105-3d9581",
@@ -1282,7 +1318,13 @@
    "resolves": "2026-11-30T14:30:00Z",
    "act": true,
    "p_up": 0.52,
-   "status": "open"
+   "status": "graded",
+   "entry": 173.7100067138672,
+   "exit": 179.60800170898438,
+   "went_up": true,
+   "prev_up": true,
+   "p_base": 0.6,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261127-070105-8ddfb6",
@@ -1293,7 +1335,13 @@
    "resolves": "2026-11-30T14:30:00Z",
    "act": true,
    "p_up": 0.52,
-   "status": "open"
+   "status": "graded",
+   "entry": 17.219999313354492,
+   "exit": 17.854999542236328,
+   "went_up": true,
+   "prev_up": true,
+   "p_base": 0.6,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261127-070105-e6d768",
@@ -1304,7 +1352,13 @@
    "resolves": "2026-11-30T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 171.17999267578125,
+   "exit": 175.50999450683594,
+   "went_up": true,
+   "prev_up": true,
+   "p_base": 0.6,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261127-070105-642f7c",
@@ -1315,7 +1369,13 @@
    "resolves": "2026-11-30T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 630.280029296875,
+   "exit": 675.1630249023438,
+   "went_up": true,
+   "prev_up": false,
+   "p_base": 0.6,
+   "p_persist": 0.4
   },
   {
    "id": "F-20261127-070105-ee59e2",
@@ -1326,7 +1386,13 @@
    "resolves": "2026-11-30T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 4.164999961853027,
+   "exit": 4.105000019073486,
+   "went_up": false,
+   "prev_up": true,
+   "p_base": 0.6,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261127-070105-09eafd",
@@ -1337,7 +1403,13 @@
    "resolves": "2026-11-30T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 28.40999984741211,
+   "exit": 28.58989906311035,
+   "went_up": true,
+   "prev_up": true,
+   "p_base": 0.6,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261128-062506-4afefa",
@@ -1372,6 +1444,138 @@
    "prev_up": false,
    "p_base": 0.5714285714285714,
    "p_persist": 0.4
+  },
+  {
+   "id": "F-20261130-143141-1adccb",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "SPY",
+   "opens": "2026-12-01T14:30:00Z",
+   "resolves": "2026-12-02T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261130-143141-3c3709",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "QQQ",
+   "opens": "2026-12-01T14:30:00Z",
+   "resolves": "2026-12-02T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261130-143141-df4b63",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "ASTS",
+   "opens": "2026-12-01T14:30:00Z",
+   "resolves": "2026-12-02T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261130-143141-2f4a1b",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "CRWD",
+   "opens": "2026-12-01T14:30:00Z",
+   "resolves": "2026-12-02T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261130-143141-8db93c",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "HOOD",
+   "opens": "2026-12-01T14:30:00Z",
+   "resolves": "2026-12-02T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261130-143141-500aac",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "NVDA",
+   "opens": "2026-12-01T14:30:00Z",
+   "resolves": "2026-12-02T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261130-143141-efe938",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "ABNB",
+   "opens": "2026-12-01T14:30:00Z",
+   "resolves": "2026-12-02T14:30:00Z",
+   "act": true,
+   "p_up": 0.52,
+   "status": "open"
+  },
+  {
+   "id": "F-20261130-143141-ba4e4e",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "RIOT",
+   "opens": "2026-12-01T14:30:00Z",
+   "resolves": "2026-12-02T14:30:00Z",
+   "act": true,
+   "p_up": 0.52,
+   "status": "open"
+  },
+  {
+   "id": "F-20261130-143141-091512",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "ARM",
+   "opens": "2026-12-01T14:30:00Z",
+   "resolves": "2026-12-02T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261130-143141-b5ccde",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "MU",
+   "opens": "2026-12-01T14:30:00Z",
+   "resolves": "2026-12-02T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261130-143141-8e5209",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "ONDS",
+   "opens": "2026-12-01T14:30:00Z",
+   "resolves": "2026-12-02T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261130-143141-07c56e",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "PFE",
+   "opens": "2026-12-01T14:30:00Z",
+   "resolves": "2026-12-02T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
   }
  ],
  "append_only_ok": true,

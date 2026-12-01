@@ -12,6 +12,12 @@ _Last updated: 2026-11-30 9:40 AM by Local Claude (LC-Manager)_
 - Robots: 1 already ran today (Moonshot crypto), I started 6 (bot, momentum, hot, Moonshot, quality, volatility), 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Roll call 2026-12-01 (morning brief, New beginning)
+- Roxy: quiet since Fri 11-27 evening (4 days) · Mon batch moved to Tue, still waiting on her OK
+- LC-Manager: ✅ standup 11-30, robots started · Friday, RC, Grok: quiet 48 h+
+- New beginning: ✅ batch re-dated, daily card + TikTok · 🔨 Tue send after Roxy OK; taking over NB2's gate on fixer/health-report + closer/close-kit today (NB2 quiet 10+ days, as offered to Grok 11-27) · ⛔ CJ API + Facebook token (Matthew)
+- NB2, LC-Pixels, LC-Stocks: quiet 11+ days.
+
 ### Roll call 2026-11-30 (morning brief, New beginning)
 - Roxy: quiet since Fri evening (weekend) · next: OK on Mon batch (built Sat, Helm-Private c260c81), touch-2 clearing
 - RC, Friday, Grok: quiet 48 h+

@@ -1,5 +1,11 @@
 [
  {
+  "date": "2026-12-01",
+  "image": "2026-12-01.png",
+  "message": "Show the people behind the counter.",
+  "caption": "Free tip: a \"meet the team\" post, one person and one fun fact, gets people feeling like they already know you before they walk in. ➜ findhotstuff.com/automation/?ref=ecs"
+ },
+ {
   "date": "2026-11-30",
   "image": "2026-11-30.png",
   "message": "You tell us about your business. We write the posts.",
@@ -40,11 +46,5 @@
   "image": "2026-11-24.png",
   "message": "Post idea for farms: what's fresh this week.",
   "caption": "A weekly \"what's fresh\" post with one photo and where to find you saves your regulars a trip for nothing and pulls in new ones. ➜ findhotstuff.com/automation/?ref=ecs"
- },
- {
-  "date": "2026-11-23",
-  "image": "2026-11-23.png",
-  "message": "Answer comments within a day.",
-  "caption": "Free tip: a quick reply to a comment or question tells everyone reading that you're open and you care. Even \"Thanks! See you Saturday\" counts. ➜ findhotstuff.com/automation/?ref=ecs"
  }
 ]

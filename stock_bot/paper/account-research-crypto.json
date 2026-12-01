@@ -1,9 +1,14 @@
 {
  "started": "2026-11-14T22:28:48Z",
  "start_cash": 1000.0,
- "cash": 1005.26,
+ "cash": 904.74,
  "spy_at_start": null,
- "positions": {},
+ "positions": {
+  "TRUMP35336-USD": {
+   "qty": 119.3187010153807,
+   "avg_entry_price": 0.84245
+  }
+ },
  "orders": [
   {
    "time": "2026-11-14T22:28:49+00:00",
@@ -44,6 +49,16 @@
    "price": 0.0961737,
    "dollars": 102.97,
    "fee": 0.52
+  },
+  {
+   "time": "2026-12-01T22:25:22+00:00",
+   "symbol": "TRUMP35336-USD",
+   "side": "buy",
+   "status": "filled",
+   "qty": 119.318701,
+   "price": 0.838237,
+   "dollars": 100.52,
+   "fee": 0.5
   }
  ],
  "deposited": 1000.0,

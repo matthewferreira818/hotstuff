@@ -1,15 +1,19 @@
 {
  "started": "2026-11-04T16:58:34+00:00",
  "start_cash": 1000.0,
- "cash": 446.42,
+ "cash": 0.0,
  "spy_at_start": 768.43,
  "positions": {
   "WIF-USD": {
    "qty": 3180.733681056239,
    "avg_entry_price": 0.140351,
    "fill": 0.13965,
-   "peak": 0.14098,
+   "peak": 0.14282,
    "bought": "2026-11-29T18:16:56+00:00"
+  },
+  "BCH-USD": {
+   "qty": 2.051047635055031,
+   "avg_entry_price": 217.6546
   }
  },
  "orders": [
@@ -120,6 +124,16 @@
    "status": "filled",
    "qty": 3180.733681,
    "price": 0.13965,
+   "dollars": 446.42,
+   "fee": 2.23
+  },
+  {
+   "time": "2026-12-01T02:22:36+00:00",
+   "symbol": "BCH-USD",
+   "side": "buy",
+   "status": "filled",
+   "qty": 2.051048,
+   "price": 216.5663,
    "dollars": 446.42,
    "fee": 2.23
   }

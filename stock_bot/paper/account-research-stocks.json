@@ -1,9 +1,14 @@
 {
  "started": "2026-11-10T15:25:22Z",
  "start_cash": 1000.0,
- "cash": 973.68,
+ "cash": 876.32,
  "spy_at_start": null,
- "positions": {},
+ "positions": {
+  "ABNB": {
+   "qty": 0.5308375726694232,
+   "avg_entry_price": 183.4083
+  }
+ },
  "orders": [
   {
    "time": "2026-11-10T15:25:23+00:00",
@@ -103,6 +108,16 @@
    "qty": 0.540583,
    "price": 175.6592,
    "dollars": 92.97,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-01T14:40:20+00:00",
+   "symbol": "ABNB",
+   "side": "buy",
+   "status": "filled",
+   "qty": 0.530838,
+   "price": 179.6595,
+   "dollars": 97.36,
    "fee": 1.99
   }
  ],

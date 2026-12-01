@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T14:40:22Z",
+ "generated": "2026-12-01T16:25:22Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -87,9 +87,9 @@
    "ideas_tried": 19,
    "ideas_in_ledger": 2,
    "ideas_in_replay": 17,
-   "forecasts": 15,
+   "forecasts": 16,
    "graded": 14,
-   "open": 1,
+   "open": 2,
    "late_not_counted": 0,
    "no_trade_days": 175,
    "hits": 6,
@@ -156,9 +156,9 @@
      "ideas_tried": 17,
      "ideas_in_ledger": 0,
      "ideas_in_replay": 17,
-     "forecasts": 8,
+     "forecasts": 9,
      "graded": 8,
-     "open": 0,
+     "open": 1,
      "late_not_counted": 0,
      "no_trade_days": 0,
      "hits": 3,
@@ -1601,6 +1601,17 @@
    "asset": "TRUMP35336-USD",
    "opens": "2026-12-01T04:00:00Z",
    "resolves": "2026-12-02T04:00:00Z",
+   "act": false,
+   "p_up": 0.43999999999999995,
+   "status": "open"
+  },
+  {
+   "id": "F-20261201-162506-b735a7",
+   "idea": "I-20261110-133531-fbd89e",
+   "market": "crypto",
+   "asset": "TRUMP35336-USD",
+   "opens": "2026-12-01T17:00:00Z",
+   "resolves": "2026-12-01T21:00:00Z",
    "act": false,
    "p_up": 0.43999999999999995,
    "status": "open"

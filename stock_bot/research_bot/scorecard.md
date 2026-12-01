@@ -1,6 +1,6 @@
 # Research bot scorecard (PRACTICE MONEY ONLY)
 
-_Made by plain code (scorer.py), not the AI. 2026-12-01T20:25:18Z._
+_Made by plain code (scorer.py), not the AI. 2026-12-01T21:25:42Z._
 
 Lower Brier is better: 0 is perfect, 0.25 is a coin flip.
 
@@ -38,20 +38,20 @@ Info, not gates: span 21 days, a down market during it: yes, chance a coin does 
 
 ## Crypto
 
-Ideas tried 19 · forecasts 16 · graded 14 · still open 2 · LATE (not counted) 0 · no-trade days 175 · span 21 days
+Ideas tried 19 · forecasts 17 · graded 15 · still open 2 · LATE (not counted) 0 · no-trade days 175 · span 21 days
 
 | Who | Brier |
 |---|---|
-| Forecaster | 0.262 |
+| Forecaster | 0.258 |
 | Coin flip / no change | 0.250 |
-| Base rate | 0.323 |
-| Tomorrow = today | 0.246 |
+| Base rate | 0.311 |
+| Tomorrow = today | 0.253 |
 
-Hit rate 0.43 (6 of 14); chance a coin does at least this well: 0.79.
+Hit rate 0.47 (7 of 15); chance a coin does at least this well: 0.70.
 
-**Note: 16 of these forecasts (and any paper trades from them) come from ideas that FAILED the replay. They are data only, not a signal.**
+**Note: 17 of these forecasts (and any paper trades from them) come from ideas that FAILED the replay. They are data only, not a signal.**
 
-Paper trades 13 at $100 each, after fees + slippage: **$-30.14** · cash $+0.00 · BTC-USD with the whole $1000: $-88.15 · median trade -1.93 · worst -9.04 · without the best -36.12
+Paper trades 13 at $100 each, after fees + slippage: **$-30.14** · cash $+0.00 · BTC-USD with the whole $1000: $-91.23 · median trade -1.93 · worst -9.04 · without the best -36.12
 
 **Fast-track bar for the ~Dec 1 council re-vote: NOT MET** (judged per idea; a line says yes if any idea meets it)
 
@@ -62,12 +62,12 @@ Paper trades 13 at $100 each, after fees + slippage: **$-30.14** · cash $+0.00 
 - yes - (b) paper P&L after costs beats buy-and-hold
 - NO  - one idea meets ALL of the above
 
-Info, not gates: span 21 days, a down market during it: not yet, chance a coin does this well: 0.79.
+Info, not gates: span 21 days, a down market during it: not yet, chance a coin does this well: 0.70.
 
 | Idea | Graded | Brier | Coin | Base rate | Tomorrow=today | Paper P&L | Replay |
 |---|---|---|---|---|---|---|---|
 | reversal h=24 {"drop_pct": 8, "lookback": 5, "pr | 6 | 0.254 | 0.250 | 0.263 | 0.260 | $-7.16 | **FAILED** (data only, not a signal) |
-| reversal h=4 {"drop_pct": 8, "lookback": 5, "pro | 8 | 0.269 | 0.250 | 0.250 | 0.235 | $-22.98 | **FAILED** (data only, not a signal) |
+| reversal h=4 {"drop_pct": 8, "lookback": 5, "pro | 9 | 0.260 | 0.250 | 0.232 | 0.249 | $-22.98 | **FAILED** (data only, not a signal) |
 
 Later, before any real money (not part of the re-vote; real money is not in phase 1): six-condition #6: the practice desk is not behind SPY (forward); client #1 has paid; Service Canada / EI answer on trading; a Canadian tax check; Matthew picks a tiny cap and flips any switch himself.
 

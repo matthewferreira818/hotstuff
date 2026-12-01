@@ -146,11 +146,6 @@
  "deposits": [],
  "events": [
   {
-   "time": "2026-11-29T18:15:13+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
    "time": "2026-11-29T18:16:57+00:00",
    "kind": "buy",
    "text": "Bought WIF-USD $446.42 at 0.1396: up 5.3% in 10 days, the hottest on the list"
@@ -344,6 +339,11 @@
    "time": "2026-12-01T02:05:54+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-01T02:22:39+00:00",
+   "kind": "buy",
+   "text": "Bought BCH-USD $446.42 at 216.6: up 5.0% in 10 days, the hottest on the list"
   }
  ],
  "bench_units": 0.01243555274788409

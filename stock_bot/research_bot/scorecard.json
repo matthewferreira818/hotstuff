@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T23:25:25Z",
+ "generated": "2026-12-02T00:25:22Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -187,10 +187,10 @@
      "replay_pass": false,
      "replay_status": "DEAD",
      "label": "from an idea that failed the replay: data only, not a signal",
-     "hold_pnl": -91.23
+     "hold_pnl": -102.94
     }
    },
-   "hold_pnl": -91.23,
+   "hold_pnl": -102.94,
    "down_market_seen": false,
    "max_drawdown_pct": 9.96,
    "evidence_bar": {
@@ -1616,7 +1616,7 @@
    "p_up": 0.43999999999999995,
    "status": "graded",
    "entry": 0.9369999766349792,
-   "exit": 0.8476999998092651,
+   "exit": 0.8240000009536743,
    "went_up": false,
    "prev_up": true,
    "p_base": 0.3,

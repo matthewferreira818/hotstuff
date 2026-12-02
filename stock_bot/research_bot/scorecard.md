@@ -1,6 +1,6 @@
 # Research bot scorecard (PRACTICE MONEY ONLY)
 
-_Made by plain code (scorer.py), not the AI. 2026-12-01T23:25:25Z._
+_Made by plain code (scorer.py), not the AI. 2026-12-02T00:25:22Z._
 
 Lower Brier is better: 0 is perfect, 0.25 is a coin flip.
 
@@ -51,7 +51,7 @@ Hit rate 0.47 (7 of 15); chance a coin does at least this well: 0.70.
 
 **Note: 17 of these forecasts (and any paper trades from them) come from ideas that FAILED the replay. They are data only, not a signal.**
 
-Paper trades 13 at $100 each, after fees + slippage: **$-30.14** · cash $+0.00 · BTC-USD with the whole $1000: $-91.23 · median trade -1.93 · worst -9.04 · without the best -36.12
+Paper trades 13 at $100 each, after fees + slippage: **$-30.14** · cash $+0.00 · BTC-USD with the whole $1000: $-102.94 · median trade -1.93 · worst -9.04 · without the best -36.12
 
 **Fast-track bar for the ~Dec 1 council re-vote: NOT MET** (judged per idea; a line says yes if any idea meets it)
 

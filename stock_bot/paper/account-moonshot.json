@@ -106,11 +106,6 @@
  "deposits": [],
  "events": [
   {
-   "time": "2026-11-05T18:06:20+00:00",
-   "kind": "start",
-   "text": "Checking 34 every 10 seconds."
-  },
-  {
    "time": "2026-11-05T18:06:21+00:00",
    "kind": "quiet",
    "text": "Checked 34. Holding steady."
@@ -304,6 +299,11 @@
    "time": "2026-12-02T20:24:47+00:00",
    "kind": "quiet",
    "text": "Checked 34. Holding steady."
+  },
+  {
+   "time": "2026-12-02T21:00:06+00:00",
+   "kind": "stop",
+   "text": "Market closed."
   }
  ],
  "bench_units": 1.3014055179593962

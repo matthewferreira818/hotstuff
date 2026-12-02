@@ -6,7 +6,10 @@
  "positions": {
   "LABU": {
    "qty": 1.6212673404428746,
-   "avg_entry_price": 269.0488
+   "avg_entry_price": 269.0488,
+   "fill": 269.0488,
+   "peak": 269.0488,
+   "bought": "2026-12-02T19:22:08+00:00"
   }
  },
  "orders": [

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T13:25:23Z",
+ "generated": "2026-12-02T14:25:22Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -31,7 +31,7 @@
     "end": "2026-11-30T14:30:00Z"
    },
    "benchmark": "SPY",
-   "span_days": 21,
+   "span_days": 22,
    "by_idea": {
     "I-20261110-133531-eda94a": {
      "ideas_tried": 15,
@@ -91,7 +91,7 @@
    "graded": 17,
    "open": 0,
    "late_not_counted": 0,
-   "no_trade_days": 181,
+   "no_trade_days": 182,
    "hits": 7,
    "hit_rate": 0.4117647058823529,
    "luck_p_value": 0.8338470458984375,
@@ -113,7 +113,7 @@
     "end": "2026-12-02T04:00:00Z"
    },
    "benchmark": "BTC-USD",
-   "span_days": 21,
+   "span_days": 22,
    "by_idea": {
     "I-20261110-133531-4443e5": {
      "ideas_tried": 17,

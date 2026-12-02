@@ -1,7 +1,7 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 14.2,
+ "cash": 3.1,
  "spy_at_start": 777.22,
  "positions": {
   "BZ": {
@@ -9,10 +9,10 @@
    "avg_entry_price": 14.3583,
    "fill": 14.2693
   },
-  "CAPR": {
-   "qty": 168.09479180613204,
-   "avg_entry_price": 1.9538,
-   "fill": 1.9419
+  "M": {
+   "qty": 14.883481834441323,
+   "avg_entry_price": 21.2598,
+   "fill": 21.1261
   }
  },
  "orders": [
@@ -1654,6 +1654,26 @@
    "qty": 168.094792,
    "price": 1.9419,
    "dollars": 328.42,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-02T19:23:14+00:00",
+   "symbol": "CAPR",
+   "side": "sell",
+   "status": "filled",
+   "qty": 168.094792,
+   "price": 1.8282,
+   "dollars": 305.32,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-02T19:24:06+00:00",
+   "symbol": "M",
+   "side": "buy",
+   "status": "filled",
+   "qty": 14.883482,
+   "price": 21.1261,
+   "dollars": 316.42,
    "fee": 1.99
   }
  ],

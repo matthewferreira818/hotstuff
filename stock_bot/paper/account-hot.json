@@ -1,18 +1,13 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 17.43,
+ "cash": 328.01,
  "spy_at_start": 777.22,
  "positions": {
   "HRL": {
    "qty": 15.178677254948443,
    "avg_entry_price": 19.03,
    "fill": 18.8989
-  },
-  "LAES": {
-   "qty": 80.1227757749497,
-   "avg_entry_price": 3.8236,
-   "fill": 3.7988
   }
  },
  "orders": [
@@ -1774,6 +1769,16 @@
    "qty": 80.122776,
    "price": 3.7988,
    "dollars": 306.36,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-03T16:48:30+00:00",
+   "symbol": "LAES",
+   "side": "sell",
+   "status": "filled",
+   "qty": 80.122776,
+   "price": 3.9011,
+   "dollars": 310.58,
    "fee": 1.99
   }
  ],

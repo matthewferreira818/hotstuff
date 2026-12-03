@@ -1,9 +1,15 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 616.93,
+ "cash": 308.47,
  "spy_at_start": 777.22,
- "positions": {},
+ "positions": {
+  "BMNR": {
+   "qty": 23.335658244194832,
+   "avg_entry_price": 13.2184,
+   "fill": 13.1331
+  }
+ },
  "orders": [
   {
    "time": "2026-10-08T15:10:24+00:00",
@@ -1783,6 +1789,16 @@
    "qty": 15.178677,
    "price": 19.1658,
    "dollars": 288.92,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-03T19:00:49+00:00",
+   "symbol": "BMNR",
+   "side": "buy",
+   "status": "filled",
+   "qty": 23.335658,
+   "price": 13.1331,
+   "dollars": 308.46,
    "fee": 1.99
   }
  ],

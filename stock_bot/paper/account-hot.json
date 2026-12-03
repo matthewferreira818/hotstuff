@@ -1,15 +1,9 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 328.01,
+ "cash": 616.93,
  "spy_at_start": 777.22,
- "positions": {
-  "HRL": {
-   "qty": 15.178677254948443,
-   "avg_entry_price": 19.03,
-   "fill": 18.8989
-  }
- },
+ "positions": {},
  "orders": [
   {
    "time": "2026-10-08T15:10:24+00:00",
@@ -1779,6 +1773,16 @@
    "qty": 80.122776,
    "price": 3.9011,
    "dollars": 310.58,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-03T17:16:37+00:00",
+   "symbol": "HRL",
+   "side": "sell",
+   "status": "filled",
+   "qty": 15.178677,
+   "price": 19.1658,
+   "dollars": 288.92,
    "fee": 1.99
   }
  ],

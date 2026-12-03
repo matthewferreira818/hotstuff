@@ -180,7 +180,7 @@ const TZ = "America/Moncton";
 const CACHE_MS = 20 * 60 * 1000;    // last-run answers are reused for 20 minutes so a reload doesn't spend GitHub's free hourly limit
 const POLL_MS = 4 * 60 * 1000;      // re-check "who is working" every 4 minutes while the tab is open
 const STALE_RUNS_MS = 2 * POLL_MS + 60 * 1000;   // a "who is running" reading older than this is not trusted: desks show UNKNOWN instead
-const AUTO_COMMIT = /^ECS daily card/i;          // the Cards workflow commits under the name Claude; those commits belong to the CARDS desk, not Claude's
+const AUTO_COMMIT = /^ECS (daily card|posted )/i;          // the Cards workflow commits under the name Claude; those commits belong to the CARDS desk, not Claude's
 
 /* The crew. wf = the GitHub workflow file that is this bot's job. look = how its character is drawn (all original). */
 const CREW = [

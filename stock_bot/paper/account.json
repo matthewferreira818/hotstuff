@@ -1,7 +1,7 @@
 {
  "started": "2026-09-28T15:02:43+00:00",
  "start_cash": 1000.0,
- "cash": 292.79,
+ "cash": 142.79,
  "spy_at_start": 764.32,
  "positions": {
   "HOOD": {
@@ -11,6 +11,10 @@
   "NVDA": {
    "qty": 0.9857475857475858,
    "avg_entry_price": 152.1688
+  },
+  "ASTS": {
+   "qty": 4.881549615785337,
+   "avg_entry_price": 30.7279
   }
  },
  "orders": [
@@ -872,6 +876,16 @@
    "qty": 0.668606,
    "price": 259.9898,
    "dollars": 171.84,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-03T14:30:20+00:00",
+   "symbol": "ASTS",
+   "side": "buy",
+   "status": "filled",
+   "qty": 4.88155,
+   "price": 30.3203,
+   "dollars": 150.0,
    "fee": 1.99
   }
  ],

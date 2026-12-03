@@ -1,15 +1,19 @@
 {
  "started": "2026-11-04T16:58:34+00:00",
  "start_cash": 1000.0,
- "cash": 420.43,
+ "cash": 0.0,
  "spy_at_start": 768.43,
  "positions": {
   "WIF-USD": {
    "qty": 3141.943764077439,
    "avg_entry_price": 0.133812,
    "fill": 0.133143,
-   "peak": 0.13728,
+   "peak": 0.13858,
    "bought": "2026-12-03T07:26:25+00:00"
+  },
+  "FARTCOIN-USD": {
+   "qty": 4935.1669822855465,
+   "avg_entry_price": 0.0851906
   }
  },
  "orders": [
@@ -160,6 +164,16 @@
    "status": "filled",
    "qty": 3141.943764,
    "price": 0.133143,
+   "dollars": 420.43,
+   "fee": 2.1
+  },
+  {
+   "time": "2026-12-03T14:37:47+00:00",
+   "symbol": "FARTCOIN-USD",
+   "side": "buy",
+   "status": "filled",
+   "qty": 4935.166982,
+   "price": 0.0847647,
    "dollars": 420.43,
    "fee": 2.1
   }

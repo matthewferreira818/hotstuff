@@ -15,7 +15,7 @@
    "qty": 4935.1669822855465,
    "avg_entry_price": 0.0851906,
    "fill": 0.0847647,
-   "peak": 0.0847647,
+   "peak": 0.08498,
    "bought": "2026-12-03T14:37:48+00:00"
   }
  },
@@ -185,11 +185,6 @@
  "spy_units": 1.3013547102533738,
  "deposits": [],
  "events": [
-  {
-   "time": "2026-12-02T09:34:03+00:00",
-   "kind": "start",
-   "text": "Checking 19 every 10 seconds."
-  },
   {
    "time": "2026-12-02T09:34:03+00:00",
    "kind": "quiet",
@@ -384,6 +379,11 @@
    "time": "2026-12-03T14:20:47+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-03T14:37:50+00:00",
+   "kind": "buy",
+   "text": "Bought FARTCOIN-USD $420.43 at 0.08476: up 8.9% in 10 days, the hottest on the list"
   }
  ],
  "bench_units": 0.01243555274788409

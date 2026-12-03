@@ -15,7 +15,7 @@
    "qty": 36.208079415391424,
    "avg_entry_price": 12.047,
    "fill": 12.047,
-   "peak": 12.105,
+   "peak": 12.253,
    "bought": "2026-12-02T19:22:10+00:00"
   }
  },
@@ -105,16 +105,6 @@
  "spy_units": 1.3014055179593962,
  "deposits": [],
  "events": [
-  {
-   "time": "2026-11-05T18:06:21+00:00",
-   "kind": "quiet",
-   "text": "Checked 34. Holding steady."
-  },
-  {
-   "time": "2026-11-05T19:09:16+00:00",
-   "kind": "quiet",
-   "text": "Checked 34. Holding steady."
-  },
   {
    "time": "2026-11-05T20:12:18+00:00",
    "kind": "quiet",
@@ -304,6 +294,16 @@
    "time": "2026-12-02T21:00:06+00:00",
    "kind": "stop",
    "text": "Market closed."
+  },
+  {
+   "time": "2026-12-03T16:40:55+00:00",
+   "kind": "start",
+   "text": "Checking 34 every 10 seconds."
+  },
+  {
+   "time": "2026-12-03T16:40:55+00:00",
+   "kind": "quiet",
+   "text": "Checked 34. Holding steady."
   }
  ],
  "bench_units": 1.3014055179593962

@@ -8,7 +8,7 @@
    "qty": 3141.943764077439,
    "avg_entry_price": 0.133812,
    "fill": 0.133143,
-   "peak": 0.13473,
+   "peak": 0.13497,
    "bought": "2026-12-03T07:26:25+00:00"
   }
  },
@@ -168,31 +168,6 @@
  "spy_units": 1.3013547102533738,
  "deposits": [],
  "events": [
-  {
-   "time": "2026-12-02T03:48:39+00:00",
-   "kind": "start",
-   "text": "Checking 19 every 10 seconds."
-  },
-  {
-   "time": "2026-12-02T03:48:40+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-02T04:50:03+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-02T05:51:31+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-02T06:53:01+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
   {
    "time": "2026-12-02T07:54:37+00:00",
    "kind": "quiet",
@@ -365,6 +340,31 @@
   },
   {
    "time": "2026-12-03T08:35:32+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-03T09:37:02+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-03T10:38:38+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-03T11:40:20+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-03T12:42:03+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-03T13:43:44+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
   }

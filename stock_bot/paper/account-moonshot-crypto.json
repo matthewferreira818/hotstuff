@@ -1,9 +1,14 @@
 {
  "started": "2026-11-04T16:58:34+00:00",
  "start_cash": 1000.0,
- "cash": 840.86,
+ "cash": 420.43,
  "spy_at_start": 768.43,
- "positions": {},
+ "positions": {
+  "WIF-USD": {
+   "qty": 3141.943764077439,
+   "avg_entry_price": 0.133812
+  }
+ },
  "orders": [
   {
    "time": "2026-11-05T08:06:30+00:00",
@@ -144,6 +149,16 @@
    "price": 0.132527,
    "dollars": 419.43,
    "fee": 2.11
+  },
+  {
+   "time": "2026-12-03T07:26:23+00:00",
+   "symbol": "WIF-USD",
+   "side": "buy",
+   "status": "filled",
+   "qty": 3141.943764,
+   "price": 0.133143,
+   "dollars": 420.43,
+   "fee": 2.1
   }
  ],
  "deposited": 1000.0,

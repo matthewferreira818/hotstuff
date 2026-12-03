@@ -151,11 +151,6 @@
  "deposits": [],
  "events": [
   {
-   "time": "2026-12-01T23:04:53+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
    "time": "2026-12-02T00:06:27+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
@@ -349,6 +344,11 @@
    "time": "2026-12-03T06:58:51+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-03T07:23:04+00:00",
+   "kind": "sell",
+   "text": "Sold WIF-USD at 0.1325 (-5.1%): stopped climbing"
   }
  ],
  "bench_units": 0.01243555274788409

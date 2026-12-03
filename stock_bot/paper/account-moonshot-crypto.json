@@ -149,11 +149,6 @@
  "deposits": [],
  "events": [
   {
-   "time": "2026-12-01T21:26:57+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
    "time": "2026-12-01T22:03:17+00:00",
    "kind": "start",
    "text": "Checking 19 every 10 seconds."
@@ -347,6 +342,11 @@
    "time": "2026-12-03T04:54:24+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-03T05:30:30+00:00",
+   "kind": "sell",
+   "text": "Sold BCH-USD at 206.5 (-4.6%): stopped climbing"
   }
  ],
  "bench_units": 0.01243555274788409

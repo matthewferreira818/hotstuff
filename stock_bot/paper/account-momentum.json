@@ -1,7 +1,7 @@
 {
  "started": "2026-09-28T15:02:28+00:00",
  "start_cash": 1000.0,
- "cash": 654.7,
+ "cash": 554.7,
  "spy_at_start": 764.384,
  "positions": {
   "APP": {
@@ -21,6 +21,10 @@
    "avg_entry_price": 53.7712,
    "peak": 53.1349983215332,
    "trail": 18.2
+  },
+  "NET": {
+   "qty": 0.2582750934109415,
+   "avg_entry_price": 387.1841
   }
  },
  "orders": [
@@ -172,6 +176,16 @@
    "qty": 0.172413,
    "price": 395.2643,
    "dollars": 66.16,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-03T20:35:09+00:00",
+   "symbol": "NET",
+   "side": "buy",
+   "status": "filled",
+   "qty": 0.258275,
+   "price": 379.4791,
+   "dollars": 100.0,
    "fee": 1.99
   }
  ],

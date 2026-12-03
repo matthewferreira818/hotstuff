@@ -13,7 +13,10 @@
   },
   "FARTCOIN-USD": {
    "qty": 4935.1669822855465,
-   "avg_entry_price": 0.0851906
+   "avg_entry_price": 0.0851906,
+   "fill": 0.0847647,
+   "peak": 0.0847647,
+   "bought": "2026-12-03T14:37:48+00:00"
   }
  },
  "orders": [

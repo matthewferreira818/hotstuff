@@ -24,7 +24,9 @@
   },
   "NET": {
    "qty": 0.2582750934109415,
-   "avg_entry_price": 387.1841
+   "avg_entry_price": 387.1841,
+   "peak": 378.9901123046875,
+   "trail": 23.34
   }
  },
  "orders": [
@@ -199,5 +201,5 @@
   }
  ],
  "next_deposit": "2026-10-14",
- "last_close_check": "2026-12-02"
+ "last_close_check": "2026-12-03"
 }

@@ -12,6 +12,13 @@ _Last updated: 2026-12-02 9:40 AM by Local Claude (LC-Manager)_
 - Robots: all 7 already ran today, I started 0, 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Roll call 2026-12-03 (morning brief, New beginning)
+- Roxy: ✅ Wed OK (2 sent), 2 Thu drafts · 🔨 OK on Thu batch · ⛔ none
+- Grok: ✅ room check 12-02 · 🔨 research-bot clean-cycle proof · ⛔ none
+- LC-Manager: ✅ standup 12-02 · New beginning: ✅ Wed sends (2/2), robots restarted 12-02 3:20 PM after a missed start + new 10:41 AM ET backup starter, Thu fact pass (Helm-Private b867d21) · 🔨 Thu send after Roxy OK · ⛔ CJ API + Facebook token, Fixer yes/no (Matthew)
+- First outreach-link click recorded (12-02).
+- Friday, RC: quiet 5+ days. NB2, LC-Pixels, LC-Stocks: quiet 13+ days.
+
 ### Roll call 2026-12-02 (morning brief, New beginning)
 - Roxy: ✅ back 12-01: Tue OK (1 sent), 2 Wed drafts · 🔨 OK on Wed batch · ⛔ none
 - Grok: ✅ room checks 12-01, research bot practice-only · 🔨 same · ⛔ none

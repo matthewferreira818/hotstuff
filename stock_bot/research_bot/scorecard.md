@@ -1,6 +1,6 @@
 # Research bot scorecard (PRACTICE MONEY ONLY)
 
-_Made by plain code (scorer.py), not the AI. 2026-12-03T09:25:50Z._
+_Made by plain code (scorer.py), not the AI. 2026-12-03T10:26:16Z._
 
 Lower Brier is better: 0 is perfect, 0.25 is a coin flip.
 
@@ -38,7 +38,7 @@ Info, not gates: span 22 days, a down market during it: yes, chance a coin does 
 
 ## Crypto
 
-Ideas tried 19 · forecasts 17 · graded 17 · still open 0 · LATE (not counted) 0 · no-trade days 201 · span 22 days
+Ideas tried 19 · forecasts 21 · graded 17 · still open 4 · LATE (not counted) 0 · no-trade days 201 · span 22 days
 
 | Who | Brier |
 |---|---|
@@ -49,7 +49,7 @@ Ideas tried 19 · forecasts 17 · graded 17 · still open 0 · LATE (not counted
 
 Hit rate 0.41 (7 of 17); chance a coin does at least this well: 0.83.
 
-**Note: 17 of these forecasts (and any paper trades from them) come from ideas that FAILED the replay. They are data only, not a signal.**
+**Note: 21 of these forecasts (and any paper trades from them) come from ideas that FAILED the replay. They are data only, not a signal.**
 
 Paper trades 14 at $100 each, after fees + slippage: **$-32.23** · cash $+0.00 · BTC-USD with the whole $1000: $-100.70 · median trade -2.01 · worst -9.04 · without the best -38.21
 

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T09:25:50Z",
+ "generated": "2026-12-03T10:26:16Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -87,9 +87,9 @@
    "ideas_tried": 19,
    "ideas_in_ledger": 2,
    "ideas_in_replay": 17,
-   "forecasts": 17,
+   "forecasts": 21,
    "graded": 17,
-   "open": 0,
+   "open": 4,
    "late_not_counted": 0,
    "no_trade_days": 201,
    "hits": 7,
@@ -119,9 +119,9 @@
      "ideas_tried": 17,
      "ideas_in_ledger": 0,
      "ideas_in_replay": 17,
-     "forecasts": 7,
+     "forecasts": 9,
      "graded": 7,
-     "open": 0,
+     "open": 2,
      "late_not_counted": 0,
      "no_trade_days": 0,
      "hits": 3,
@@ -156,9 +156,9 @@
      "ideas_tried": 17,
      "ideas_in_ledger": 0,
      "ideas_in_replay": 17,
-     "forecasts": 10,
+     "forecasts": 12,
      "graded": 10,
-     "open": 0,
+     "open": 2,
      "late_not_counted": 0,
      "no_trade_days": 0,
      "hits": 4,
@@ -1847,6 +1847,50 @@
    "resolves": "2026-12-04T14:30:00Z",
    "act": false,
    "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261203-102510-6f08ed",
+   "idea": "I-20261110-133531-fbd89e",
+   "market": "crypto",
+   "asset": "BTC-USD",
+   "opens": "2026-12-03T11:00:00Z",
+   "resolves": "2026-12-03T15:00:00Z",
+   "act": true,
+   "p_up": 0.56,
+   "status": "open"
+  },
+  {
+   "id": "F-20261203-102510-6d1e1e",
+   "idea": "I-20261110-133531-fbd89e",
+   "market": "crypto",
+   "asset": "PENGU34466-USD",
+   "opens": "2026-12-03T11:00:00Z",
+   "resolves": "2026-12-03T15:00:00Z",
+   "act": true,
+   "p_up": 0.56,
+   "status": "open"
+  },
+  {
+   "id": "F-20261203-102510-14a1fe",
+   "idea": "I-20261110-133531-4443e5",
+   "market": "crypto",
+   "asset": "BTC-USD",
+   "opens": "2026-12-03T11:00:00Z",
+   "resolves": "2026-12-04T11:00:00Z",
+   "act": true,
+   "p_up": 0.56,
+   "status": "open"
+  },
+  {
+   "id": "F-20261203-102510-690bf8",
+   "idea": "I-20261110-133531-4443e5",
+   "market": "crypto",
+   "asset": "PENGU34466-USD",
+   "opens": "2026-12-03T11:00:00Z",
+   "resolves": "2026-12-04T11:00:00Z",
+   "act": true,
+   "p_up": 0.56,
    "status": "open"
   }
  ],

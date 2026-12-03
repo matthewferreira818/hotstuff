@@ -1,13 +1,9 @@
 {
  "started": "2026-11-05T18:06:17+00:00",
  "start_cash": 1000.0,
- "cash": 388.61,
+ "cash": 552.14,
  "spy_at_start": 735.08,
  "positions": {
-  "ONDS": {
-   "qty": 36.27179014258566,
-   "avg_entry_price": 3.8046
-  },
   "COIN": {
    "qty": 1.3307945727142594,
    "avg_entry_price": 103.6974
@@ -240,6 +236,16 @@
    "qty": 131.055547,
    "price": 1.2737,
    "dollars": 164.94,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-03T15:56:06+00:00",
+   "symbol": "ONDS",
+   "side": "sell",
+   "status": "filled",
+   "qty": 36.27179,
+   "price": 4.5634,
+   "dollars": 163.53,
    "fee": 1.99
   }
  ],

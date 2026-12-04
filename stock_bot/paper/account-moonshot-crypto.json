@@ -189,11 +189,6 @@
  "deposits": [],
  "events": [
   {
-   "time": "2026-12-03T08:01:13+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
    "time": "2026-12-03T08:35:32+00:00",
    "kind": "start",
    "text": "Checking 19 every 10 seconds."
@@ -387,6 +382,11 @@
    "time": "2026-12-04T14:23:40+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-04T14:37:56+00:00",
+   "kind": "sell",
+   "text": "Sold FARTCOIN-USD at 0.07684 (-9.3%): stopped climbing"
   }
  ],
  "bench_units": 0.01243555274788409

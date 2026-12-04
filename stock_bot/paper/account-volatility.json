@@ -1,7 +1,7 @@
 {
  "started": "2026-11-05T18:06:17+00:00",
  "start_cash": 1000.0,
- "cash": 381.13,
+ "cash": 526.25,
  "spy_at_start": 735.08,
  "positions": {
   "LCID": {
@@ -13,12 +13,8 @@
    "avg_entry_price": 22.9967
   },
   "ONDS": {
-   "qty": 33.53390795251261,
-   "avg_entry_price": 4.3636
-  },
-  "PLUG": {
-   "qty": 117.23236113480017,
-   "avg_entry_price": 1.2482
+   "qty": 33.261536151709564,
+   "avg_entry_price": 4.3892
   }
  },
  "orders": [
@@ -253,33 +249,23 @@
    "fee": 1.99
   },
   {
-   "time": "2026-12-04T14:51:23+00:00",
-   "symbol": "ONDS",
-   "side": "buy",
-   "status": "filled",
-   "qty": 33.533908,
-   "price": 4.3043,
-   "dollars": 146.33,
-   "fee": 1.99
-  },
-  {
-   "time": "2026-12-04T14:51:37+00:00",
-   "symbol": "PLUG",
-   "side": "buy",
-   "status": "filled",
-   "qty": 117.232361,
-   "price": 1.2312,
-   "dollars": 146.33,
-   "fee": 1.99
-  },
-  {
-   "time": "2026-12-04T15:09:35+00:00",
+   "time": "2026-12-04T20:36:40+00:00",
    "symbol": "COIN",
    "side": "sell",
    "status": "filled",
    "qty": 1.330795,
-   "price": 92.907,
-   "dollars": 121.65,
+   "price": 91.7432,
+   "dollars": 120.1,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-04T20:36:41+00:00",
+   "symbol": "ONDS",
+   "side": "buy",
+   "status": "filled",
+   "qty": 33.261536,
+   "price": 4.3293,
+   "dollars": 145.99,
    "fee": 1.99
   }
  ],

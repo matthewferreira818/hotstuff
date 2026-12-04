@@ -227,3 +227,5 @@
 {"market": "crypto", "time": "2026-12-04T07:25:14Z", "value": 1001.9}
 {"market": "stock", "time": "2026-12-04T08:25:14Z", "value": 970.46}
 {"market": "crypto", "time": "2026-12-04T08:25:14Z", "value": 999.83}
+{"market": "stock", "time": "2026-12-04T09:25:15Z", "value": 970.46}
+{"market": "crypto", "time": "2026-12-04T09:25:15Z", "value": 1001.25}

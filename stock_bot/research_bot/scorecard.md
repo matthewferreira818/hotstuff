@@ -1,6 +1,6 @@
 # Research bot scorecard (PRACTICE MONEY ONLY)
 
-_Made by plain code (scorer.py), not the AI. 2026-12-04T19:25:24Z._
+_Made by plain code (scorer.py), not the AI. 2026-12-04T20:25:21Z._
 
 Lower Brier is better: 0 is perfect, 0.25 is a coin flip.
 
@@ -45,7 +45,7 @@ Ideas tried 19 · forecasts 27 · graded 25 · still open 2 · LATE (not counted
 | Forecaster | 0.256 |
 | Coin flip / no change | 0.250 |
 | Base rate | 0.261 |
-| Tomorrow = today | 0.248 |
+| Tomorrow = today | 0.252 |
 
 Hit rate 0.48 (12 of 25); chance a coin does at least this well: 0.65.
 
@@ -66,7 +66,7 @@ Info, not gates: span 24 days, a down market during it: yes, chance a coin does 
 
 | Idea | Graded | Brier | Coin | Base rate | Tomorrow=today | Paper P&L | Replay |
 |---|---|---|---|---|---|---|---|
-| reversal h=24 {"drop_pct": 8, "lookback": 5, "pr | 11 | 0.259 | 0.250 | 0.278 | 0.233 | $-15.61 | **FAILED** (data only, not a signal) |
+| reversal h=24 {"drop_pct": 8, "lookback": 5, "pr | 11 | 0.259 | 0.250 | 0.278 | 0.241 | $-15.61 | **FAILED** (data only, not a signal) |
 | reversal h=4 {"drop_pct": 8, "lookback": 5, "pro | 14 | 0.254 | 0.250 | 0.211 | 0.260 | $-23.47 | **FAILED** (data only, not a signal) |
 
 Later, before any real money (not part of the re-vote; real money is not in phase 1): six-condition #6: the practice desk is not behind SPY (forward); client #1 has paid; Service Canada / EI answer on trading; a Canadian tax check; Matthew picks a tiny cap and flips any switch himself.

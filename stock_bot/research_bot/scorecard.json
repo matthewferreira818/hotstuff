@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T19:25:24Z",
+ "generated": "2026-12-04T20:25:21Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -99,7 +99,7 @@
     "forecaster": 0.256,
     "coin_flip": 0.25,
     "base_rate": 0.26141284104182644,
-    "tomorrow_equals_today": 0.24800000000000008
+    "tomorrow_equals_today": 0.25160000000000005
    },
    "paper_trades": 18,
    "trade_size": 100.0,
@@ -131,7 +131,7 @@
       "forecaster": 0.2590545454545455,
       "coin_flip": 0.25,
       "base_rate": 0.2782816830435878,
-      "tomorrow_equals_today": 0.23272727272727278
+      "tomorrow_equals_today": 0.24090909090909093
      },
      "paper_trades": 8,
      "trade_size": 100.0,
@@ -192,7 +192,7 @@
    },
    "hold_pnl": -238.45,
    "down_market_seen": true,
-   "max_drawdown_pct": 24.46,
+   "max_drawdown_pct": 30.04,
    "evidence_bar": {
     "(a) walk-forward on past prices passes the six-condition gate": false,
     "(b) 100+ graded FORWARD forecasts": false,
@@ -2053,9 +2053,9 @@
    "entry": 0.6506999731063843,
    "exit": 0.5907999873161316,
    "went_up": false,
-   "prev_up": false,
+   "prev_up": null,
    "p_base": 0.5555555555555556,
-   "p_persist": 0.4
+   "p_persist": 0.5
   },
   {
    "id": "F-20261204-152505-80e292",

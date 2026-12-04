@@ -209,11 +209,6 @@
  "deposits": [],
  "events": [
   {
-   "time": "2026-12-03T15:22:32+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
    "time": "2026-12-03T16:24:22+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
@@ -407,6 +402,11 @@
    "time": "2026-12-04T22:39:55+00:00",
    "kind": "sell",
    "text": "Sold WIF-USD at 0.1314 (-1.3%): stopped climbing"
+  },
+  {
+   "time": "2026-12-04T22:40:12+00:00",
+   "kind": "buy",
+   "text": "Bought WIF-USD $394.11 at 0.1319: up 5.1% in 10 days, the hottest on the list"
   }
  ],
  "bench_units": 0.01243555274788409

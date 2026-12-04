@@ -1,13 +1,18 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 308.47,
+ "cash": 7.8,
  "spy_at_start": 777.22,
  "positions": {
   "BMNR": {
    "qty": 23.335658244194832,
    "avg_entry_price": 13.2184,
    "fill": 13.1331
+  },
+  "IREN": {
+   "qty": 20.22926226316057,
+   "avg_entry_price": 14.8631,
+   "fill": 14.7647
   }
  },
  "orders": [
@@ -1799,6 +1804,16 @@
    "qty": 23.335658,
    "price": 13.1331,
    "dollars": 308.46,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-04T14:53:22+00:00",
+   "symbol": "IREN",
+   "side": "buy",
+   "status": "filled",
+   "qty": 20.229262,
+   "price": 14.7647,
+   "dollars": 300.67,
    "fee": 1.99
   }
  ],

@@ -1,7 +1,7 @@
 {
  "started": "2026-11-05T18:06:16+00:00",
  "start_cash": 1000.0,
- "cash": 332.27,
+ "cash": 145.1,
  "spy_at_start": 735.08,
  "positions": {
   "GOOGL": {
@@ -15,6 +15,10 @@
   "AMZN": {
    "qty": 0.7687349557583235,
    "avg_entry_price": 248.0439
+  },
+  "AMD": {
+   "qty": 0.4095074820033315,
+   "avg_entry_price": 457.0612
   }
  },
  "orders": [
@@ -186,6 +190,16 @@
    "qty": 1.195006,
    "price": 137.5923,
    "dollars": 162.43,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-04T20:37:21+00:00",
+   "symbol": "AMD",
+   "side": "buy",
+   "status": "filled",
+   "qty": 0.409507,
+   "price": 452.2017,
+   "dollars": 187.17,
    "fee": 1.99
   }
  ],

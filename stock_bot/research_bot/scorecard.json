@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T15:25:25Z",
+ "generated": "2026-12-04T16:25:20Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -88,18 +88,18 @@
    "ideas_in_ledger": 2,
    "ideas_in_replay": 17,
    "forecasts": 25,
-   "graded": 23,
-   "open": 2,
+   "graded": 24,
+   "open": 1,
    "late_not_counted": 0,
    "no_trade_days": 201,
-   "hits": 10,
-   "hit_rate": 0.43478260869565216,
-   "luck_p_value": 0.7975635528564453,
+   "hits": 11,
+   "hit_rate": 0.4583333333333333,
+   "luck_p_value": 0.7293719053268433,
    "brier": {
-    "forecaster": 0.26142608695652175,
+    "forecaster": 0.2586,
     "coin_flip": 0.25,
-    "base_rate": 0.2715248518669167,
-    "tomorrow_equals_today": 0.2469565217391305
+    "base_rate": 0.2662581795621822,
+    "tomorrow_equals_today": 0.25166666666666676
    },
    "paper_trades": 18,
    "trade_size": 100.0,
@@ -110,7 +110,7 @@
    "cash_pnl": 0.0,
    "hold_window": {
     "start": "2026-11-14T16:00:00Z",
-    "end": "2026-12-04T11:00:00Z"
+    "end": "2026-12-04T16:00:00Z"
    },
    "benchmark": "BTC-USD",
    "span_days": 24,
@@ -120,18 +120,18 @@
      "ideas_in_ledger": 0,
      "ideas_in_replay": 17,
      "forecasts": 11,
-     "graded": 9,
-     "open": 2,
+     "graded": 10,
+     "open": 1,
      "late_not_counted": 0,
      "no_trade_days": 0,
-     "hits": 3,
-     "hit_rate": 0.3333333333333333,
-     "luck_p_value": 0.91015625,
+     "hits": 4,
+     "hit_rate": 0.4,
+     "luck_p_value": 0.828125,
      "brier": {
-      "forecaster": 0.2736,
+      "forecaster": 0.2656,
       "coin_flip": 0.25,
-      "base_rate": 0.2715349514291313,
-      "tomorrow_equals_today": 0.2266666666666667
+      "base_rate": 0.2752456538170824,
+      "tomorrow_equals_today": 0.24000000000000005
      },
      "paper_trades": 8,
      "trade_size": 100.0,
@@ -142,7 +142,7 @@
      "cash_pnl": 0.0,
      "hold_window": {
       "start": "2026-11-14T16:00:00Z",
-      "end": "2026-12-04T11:00:00Z"
+      "end": "2026-12-04T16:00:00Z"
      },
      "benchmark": "BTC-USD",
      "span_days": 0,
@@ -150,7 +150,7 @@
      "replay_pass": false,
      "replay_status": "DEAD",
      "label": "from an idea that failed the replay: data only, not a signal",
-     "hold_pnl": -230.38
+     "hold_pnl": -232.29
     },
     "I-20261110-133531-fbd89e": {
      "ideas_tried": 17,
@@ -190,9 +190,9 @@
      "hold_pnl": -211.24
     }
    },
-   "hold_pnl": -230.38,
+   "hold_pnl": -232.29,
    "down_market_seen": true,
-   "max_drawdown_pct": 22.25,
+   "max_drawdown_pct": 22.04,
    "evidence_bar": {
     "(a) walk-forward on past prices passes the six-condition gate": false,
     "(b) 100+ graded FORWARD forecasts": false,
@@ -2015,7 +2015,13 @@
    "resolves": "2026-12-04T16:00:00Z",
    "act": false,
    "p_up": 0.43999999999999995,
-   "status": "open"
+   "status": "graded",
+   "entry": 0.85589998960495,
+   "exit": 0.7893999814987183,
+   "went_up": false,
+   "prev_up": true,
+   "p_base": 0.5555555555555556,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261203-162506-20bc5a",

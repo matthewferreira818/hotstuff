@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T18:25:23Z",
+ "generated": "2026-12-04T19:25:24Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -87,9 +87,9 @@
    "ideas_tried": 19,
    "ideas_in_ledger": 2,
    "ideas_in_replay": 17,
-   "forecasts": 25,
+   "forecasts": 27,
    "graded": 25,
-   "open": 0,
+   "open": 2,
    "late_not_counted": 0,
    "no_trade_days": 203,
    "hits": 12,
@@ -119,9 +119,9 @@
      "ideas_tried": 17,
      "ideas_in_ledger": 0,
      "ideas_in_replay": 17,
-     "forecasts": 11,
+     "forecasts": 12,
      "graded": 11,
-     "open": 0,
+     "open": 1,
      "late_not_counted": 0,
      "no_trade_days": 0,
      "hits": 5,
@@ -156,9 +156,9 @@
      "ideas_tried": 17,
      "ideas_in_ledger": 0,
      "ideas_in_replay": 17,
-     "forecasts": 14,
+     "forecasts": 15,
      "graded": 14,
-     "open": 0,
+     "open": 1,
      "late_not_counted": 0,
      "no_trade_days": 0,
      "hits": 7,
@@ -192,7 +192,7 @@
    },
    "hold_pnl": -238.45,
    "down_market_seen": true,
-   "max_drawdown_pct": 23.67,
+   "max_drawdown_pct": 24.46,
    "evidence_bar": {
     "(a) walk-forward on past prices passes the six-condition gate": false,
     "(b) 100+ graded FORWARD forecasts": false,
@@ -2187,6 +2187,28 @@
    "resolves": "2026-12-08T14:30:00Z",
    "act": false,
    "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261204-192505-14fa62",
+   "idea": "I-20261110-133531-fbd89e",
+   "market": "crypto",
+   "asset": "FARTCOIN-USD",
+   "opens": "2026-12-04T20:00:00Z",
+   "resolves": "2026-12-05T00:00:00Z",
+   "act": true,
+   "p_up": 0.56,
+   "status": "open"
+  },
+  {
+   "id": "F-20261204-192505-cebd2f",
+   "idea": "I-20261110-133531-4443e5",
+   "market": "crypto",
+   "asset": "FARTCOIN-USD",
+   "opens": "2026-12-04T20:00:00Z",
+   "resolves": "2026-12-05T20:00:00Z",
+   "act": true,
+   "p_up": 0.56,
    "status": "open"
   }
  ],

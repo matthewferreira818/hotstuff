@@ -1,7 +1,7 @@
 {
  "started": "2026-11-04T16:58:34+00:00",
  "start_cash": 1000.0,
- "cash": 0.0,
+ "cash": 377.34,
  "spy_at_start": 768.43,
  "positions": {
   "WIF-USD": {
@@ -10,13 +10,6 @@
    "fill": 0.133143,
    "peak": 0.1408,
    "bought": "2026-12-03T07:26:25+00:00"
-  },
-  "FARTCOIN-USD": {
-   "qty": 4935.1669822855465,
-   "avg_entry_price": 0.0851906,
-   "fill": 0.0847647,
-   "peak": 0.08498,
-   "bought": "2026-12-03T14:37:48+00:00"
   }
  },
  "orders": [
@@ -179,27 +172,22 @@
    "price": 0.0847647,
    "dollars": 420.43,
    "fee": 2.1
+  },
+  {
+   "time": "2026-12-04T14:37:53+00:00",
+   "symbol": "FARTCOIN-USD",
+   "side": "sell",
+   "status": "filled",
+   "qty": 4935.166982,
+   "price": 0.0768431,
+   "dollars": 377.34,
+   "fee": 1.9
   }
  ],
  "deposited": 1000.0,
  "spy_units": 1.3013547102533738,
  "deposits": [],
  "events": [
-  {
-   "time": "2026-12-03T06:58:51+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-03T07:23:04+00:00",
-   "kind": "sell",
-   "text": "Sold WIF-USD at 0.1325 (-5.1%): stopped climbing"
-  },
-  {
-   "time": "2026-12-03T07:26:26+00:00",
-   "kind": "buy",
-   "text": "Bought WIF-USD $420.43 at 0.1331: up 12.8% in 10 days, the hottest on the list"
-  },
   {
    "time": "2026-12-03T08:01:13+00:00",
    "kind": "quiet",
@@ -382,6 +370,21 @@
   },
   {
    "time": "2026-12-04T12:46:23+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-04T13:22:08+00:00",
+   "kind": "start",
+   "text": "Checking 19 every 10 seconds."
+  },
+  {
+   "time": "2026-12-04T13:22:08+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-04T14:23:40+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
   }

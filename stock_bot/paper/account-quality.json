@@ -1,7 +1,7 @@
 {
  "started": "2026-11-05T18:06:16+00:00",
  "start_cash": 1000.0,
- "cash": 173.04,
+ "cash": 0.0,
  "spy_at_start": 735.08,
  "positions": {
   "GOOGL": {
@@ -19,6 +19,10 @@
   "NVDA": {
    "qty": 1.1950062599846003,
    "avg_entry_price": 151.8653
+  },
+  "AMD": {
+   "qty": 0.37900285202692796,
+   "avg_entry_price": 456.5665
   }
  },
  "orders": [
@@ -179,6 +183,16 @@
    "status": "filled",
    "qty": 0.384654,
    "price": 455.0245,
+   "dollars": 173.04,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-04T14:56:31+00:00",
+   "symbol": "AMD",
+   "side": "buy",
+   "status": "filled",
+   "qty": 0.379003,
+   "price": 451.3159,
    "dollars": 173.04,
    "fee": 1.99
   }

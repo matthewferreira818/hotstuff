@@ -1,16 +1,12 @@
 {
  "started": "2026-09-28T15:02:43+00:00",
  "start_cash": 1000.0,
- "cash": 128.23,
+ "cash": 261.03,
  "spy_at_start": 764.32,
  "positions": {
   "HOOD": {
    "qty": 2.1491589805543296,
    "avg_entry_price": 69.7947
-  },
-  "ASTS": {
-   "qty": 4.881549615785337,
-   "avg_entry_price": 30.7279
   },
   "ARM": {
    "qty": 0.9092494026696463,
@@ -906,6 +902,16 @@
    "qty": 0.909249,
    "price": 162.7826,
    "dollars": 150.0,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-04T15:07:38+00:00",
+   "symbol": "ASTS",
+   "side": "sell",
+   "status": "filled",
+   "qty": 4.88155,
+   "price": 27.6124,
+   "dollars": 132.8,
    "fee": 1.99
   }
  ],

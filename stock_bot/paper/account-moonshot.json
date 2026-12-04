@@ -106,31 +106,6 @@
  "deposits": [],
  "events": [
   {
-   "time": "2026-11-06T20:59:45+00:00",
-   "kind": "quiet",
-   "text": "Checked 34. Holding steady."
-  },
-  {
-   "time": "2026-11-06T21:00:47+00:00",
-   "kind": "stop",
-   "text": "Market closed."
-  },
-  {
-   "time": "2026-11-10T20:25:31+00:00",
-   "kind": "start",
-   "text": "Checking 34 every 10 seconds."
-  },
-  {
-   "time": "2026-11-10T20:25:32+00:00",
-   "kind": "quiet",
-   "text": "Checked 34. Holding steady."
-  },
-  {
-   "time": "2026-11-10T21:00:01+00:00",
-   "kind": "stop",
-   "text": "Market closed."
-  },
-  {
    "time": "2026-11-11T20:08:19+00:00",
    "kind": "start",
    "text": "Checking 34 every 10 seconds."
@@ -302,6 +277,31 @@
   },
   {
    "time": "2026-12-04T14:51:29+00:00",
+   "kind": "quiet",
+   "text": "Checked 34. Holding steady."
+  },
+  {
+   "time": "2026-12-04T15:53:16+00:00",
+   "kind": "quiet",
+   "text": "Checked 34. Holding steady."
+  },
+  {
+   "time": "2026-12-04T16:55:09+00:00",
+   "kind": "quiet",
+   "text": "Checked 34. Holding steady."
+  },
+  {
+   "time": "2026-12-04T17:57:03+00:00",
+   "kind": "quiet",
+   "text": "Checked 34. Holding steady."
+  },
+  {
+   "time": "2026-12-04T18:59:00+00:00",
+   "kind": "quiet",
+   "text": "Checked 34. Holding steady."
+  },
+  {
+   "time": "2026-12-04T20:00:59+00:00",
    "kind": "quiet",
    "text": "Checked 34. Holding steady."
   }

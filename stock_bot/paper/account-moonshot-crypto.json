@@ -8,7 +8,7 @@
    "qty": 3141.943764077439,
    "avg_entry_price": 0.133812,
    "fill": 0.133143,
-   "peak": 0.13983,
+   "peak": 0.14011,
    "bought": "2026-12-03T07:26:25+00:00"
   },
   "FARTCOIN-USD": {
@@ -186,36 +186,6 @@
  "deposits": [],
  "events": [
   {
-   "time": "2026-12-02T20:28:09+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-02T21:05:00+00:00",
-   "kind": "start",
-   "text": "Checking 19 every 10 seconds."
-  },
-  {
-   "time": "2026-12-02T21:05:01+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-02T22:06:47+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-02T23:08:29+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-03T00:10:04+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
    "time": "2026-12-03T01:11:06+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
@@ -382,6 +352,36 @@
   },
   {
    "time": "2026-12-04T01:11:03+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-04T01:51:19+00:00",
+   "kind": "start",
+   "text": "Checking 19 every 10 seconds."
+  },
+  {
+   "time": "2026-12-04T01:51:20+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-04T02:52:33+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-04T03:53:49+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-04T04:55:05+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-04T05:56:20+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
   }

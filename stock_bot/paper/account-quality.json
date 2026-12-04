@@ -1,7 +1,7 @@
 {
  "started": "2026-11-05T18:06:16+00:00",
  "start_cash": 1000.0,
- "cash": 162.94,
+ "cash": 332.27,
  "spy_at_start": 735.08,
  "positions": {
   "GOOGL": {
@@ -15,10 +15,6 @@
   "AMZN": {
    "qty": 0.7687349557583235,
    "avg_entry_price": 248.0439
-  },
-  "AMD": {
-   "qty": 0.37900285202692796,
-   "avg_entry_price": 456.5665
   }
  },
  "orders": [
@@ -173,33 +169,23 @@
    "fee": 1.99
   },
   {
-   "time": "2026-12-04T14:51:22+00:00",
+   "time": "2026-12-04T20:37:19+00:00",
    "symbol": "MSFT",
    "side": "sell",
    "status": "filled",
    "qty": 0.384654,
-   "price": 455.0245,
-   "dollars": 173.04,
+   "price": 446.7028,
+   "dollars": 169.84,
    "fee": 1.99
   },
   {
-   "time": "2026-12-04T14:56:31+00:00",
-   "symbol": "AMD",
-   "side": "buy",
-   "status": "filled",
-   "qty": 0.379003,
-   "price": 451.3159,
-   "dollars": 173.04,
-   "fee": 1.99
-  },
-  {
-   "time": "2026-12-04T15:06:45+00:00",
+   "time": "2026-12-04T20:37:20+00:00",
    "symbol": "NVDA",
    "side": "sell",
    "status": "filled",
    "qty": 1.195006,
-   "price": 138.0128,
-   "dollars": 162.94,
+   "price": 137.5923,
+   "dollars": 162.43,
    "fee": 1.99
   }
  ],

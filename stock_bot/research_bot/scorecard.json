@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T16:25:43Z",
+ "generated": "2026-12-05T17:42:44Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -192,7 +192,7 @@
    },
    "hold_pnl": -347.33,
    "down_market_seen": true,
-   "max_drawdown_pct": 35.32,
+   "max_drawdown_pct": 32.73,
    "evidence_bar": {
     "(a) walk-forward on past prices passes the six-condition gate": false,
     "(b) 100+ graded FORWARD forecasts": false,

@@ -211,16 +211,6 @@
  "deposits": [],
  "events": [
   {
-   "time": "2026-12-03T17:26:01+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-03T18:27:40+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
    "time": "2026-12-03T19:29:18+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
@@ -409,6 +399,16 @@
    "time": "2026-12-04T23:07:39+00:00",
    "kind": "sell",
    "text": "Sold WIF-USD at 0.1099 (-16.7%): fell 15% from its best (0.1319), trailing stop"
+  },
+  {
+   "time": "2026-12-04T23:14:13+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-05T00:15:42+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
   }
  ],
  "bench_units": 0.01243555274788409

@@ -1,12 +1,12 @@
 # Research bot scorecard (PRACTICE MONEY ONLY)
 
-_Made by plain code (scorer.py), not the AI. 2026-12-05T13:25:25Z._
+_Made by plain code (scorer.py), not the AI. 2026-12-05T14:25:22Z._
 
 Lower Brier is better: 0 is perfect, 0.25 is a coin flip.
 
 ## Stock
 
-Ideas tried 16 · forecasts 96 · graded 84 · still open 12 · LATE (not counted) 0 · no-trade days 1 · span 24 days
+Ideas tried 16 · forecasts 96 · graded 84 · still open 12 · LATE (not counted) 0 · no-trade days 1 · span 25 days
 
 | Who | Brier |
 |---|---|
@@ -30,7 +30,7 @@ Paper trades 16 at $100 each, after fees + slippage: **$-40.66** · cash $+0.00 
 - NO  - (b) paper P&L after costs beats buy-and-hold
 - NO  - one idea meets ALL of the above
 
-Info, not gates: span 24 days, a down market during it: yes, chance a coin does this well: 0.46.
+Info, not gates: span 25 days, a down market during it: yes, chance a coin does this well: 0.46.
 
 | Idea | Graded | Brier | Coin | Base rate | Tomorrow=today | Paper P&L | Replay |
 |---|---|---|---|---|---|---|---|
@@ -38,7 +38,7 @@ Info, not gates: span 24 days, a down market during it: yes, chance a coin does 
 
 ## Crypto
 
-Ideas tried 19 · forecasts 68 · graded 28 · still open 5 · LATE (not counted) 35 · no-trade days 203 · span 24 days
+Ideas tried 19 · forecasts 68 · graded 28 · still open 5 · LATE (not counted) 35 · no-trade days 203 · span 25 days
 
 | Who | Brier |
 |---|---|
@@ -62,7 +62,7 @@ Paper trades 19 at $100 each, after fees + slippage: **$-57.89** · cash $+0.00 
 - yes - (b) paper P&L after costs beats buy-and-hold
 - NO  - one idea meets ALL of the above
 
-Info, not gates: span 24 days, a down market during it: yes, chance a coin does this well: 0.57.
+Info, not gates: span 25 days, a down market during it: yes, chance a coin does this well: 0.57.
 
 | Idea | Graded | Brier | Coin | Base rate | Tomorrow=today | Paper P&L | Replay |
 |---|---|---|---|---|---|---|---|

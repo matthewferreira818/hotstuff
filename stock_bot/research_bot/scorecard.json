@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T13:25:25Z",
+ "generated": "2026-12-05T14:25:22Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -31,7 +31,7 @@
     "end": "2026-12-04T14:30:00Z"
    },
    "benchmark": "SPY",
-   "span_days": 24,
+   "span_days": 25,
    "by_idea": {
     "I-20261110-133531-eda94a": {
      "ideas_tried": 15,
@@ -113,7 +113,7 @@
     "end": "2026-12-05T12:00:00Z"
    },
    "benchmark": "BTC-USD",
-   "span_days": 24,
+   "span_days": 25,
    "by_idea": {
     "I-20261110-133531-4443e5": {
      "ideas_tried": 17,
@@ -192,7 +192,7 @@
    },
    "hold_pnl": -347.33,
    "down_market_seen": true,
-   "max_drawdown_pct": 35.86,
+   "max_drawdown_pct": 33.3,
    "evidence_bar": {
     "(a) walk-forward on past prices passes the six-condition gate": false,
     "(b) 100+ graded FORWARD forecasts": false,

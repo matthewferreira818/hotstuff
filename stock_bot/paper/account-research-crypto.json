@@ -1,9 +1,18 @@
 {
  "started": "2026-11-14T22:28:48Z",
  "start_cash": 1000.0,
- "cash": 999.95,
+ "cash": 800.03,
  "spy_at_start": null,
- "positions": {},
+ "positions": {
+  "ETH-USD": {
+   "qty": 0.07460304941386363,
+   "avg_entry_price": 1340.2937
+  },
+  "BCH-USD": {
+   "qty": 0.63027293866839,
+   "avg_entry_price": 158.5504
+  }
+ },
  "orders": [
   {
    "time": "2026-11-14T22:28:49+00:00",
@@ -84,6 +93,26 @@
    "price": 0.00388711,
    "dollars": 98.24,
    "fee": 0.49
+  },
+  {
+   "time": "2026-12-05T14:25:21+00:00",
+   "symbol": "ETH-USD",
+   "side": "buy",
+   "status": "filled",
+   "qty": 0.074603,
+   "price": 1333.5923,
+   "dollars": 99.99,
+   "fee": 0.5
+  },
+  {
+   "time": "2026-12-05T14:25:21+00:00",
+   "symbol": "BCH-USD",
+   "side": "buy",
+   "status": "filled",
+   "qty": 0.630273,
+   "price": 157.7576,
+   "dollars": 99.93,
+   "fee": 0.5
   }
  ],
  "deposited": 1000.0,

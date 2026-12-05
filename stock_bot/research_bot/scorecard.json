@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T06:25:22Z",
+ "generated": "2026-12-05T07:25:24Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -87,9 +87,9 @@
    "ideas_tried": 19,
    "ideas_in_ledger": 2,
    "ideas_in_replay": 17,
-   "forecasts": 62,
+   "forecasts": 64,
    "graded": 26,
-   "open": 1,
+   "open": 3,
    "late_not_counted": 35,
    "no_trade_days": 203,
    "hits": 12,
@@ -156,9 +156,9 @@
      "ideas_tried": 17,
      "ideas_in_ledger": 0,
      "ideas_in_replay": 17,
-     "forecasts": 33,
+     "forecasts": 35,
      "graded": 15,
-     "open": 0,
+     "open": 2,
      "late_not_counted": 18,
      "no_trade_days": 0,
      "hits": 7,
@@ -192,7 +192,7 @@
    },
    "hold_pnl": -317.39,
    "down_market_seen": true,
-   "max_drawdown_pct": 31.35,
+   "max_drawdown_pct": 31.1,
    "evidence_bar": {
     "(a) walk-forward on past prices passes the six-condition gate": false,
     "(b) 100+ graded FORWARD forecasts": false,
@@ -2601,6 +2601,28 @@
    "act": true,
    "p_up": 0.56,
    "status": "late"
+  },
+  {
+   "id": "F-20261205-072505-33cc69",
+   "idea": "I-20261110-133531-fbd89e",
+   "market": "crypto",
+   "asset": "WIF-USD",
+   "opens": "2026-12-05T08:00:00Z",
+   "resolves": "2026-12-05T12:00:00Z",
+   "act": false,
+   "p_up": 0.43999999999999995,
+   "status": "open"
+  },
+  {
+   "id": "F-20261205-072505-54d1b2",
+   "idea": "I-20261110-133531-fbd89e",
+   "market": "crypto",
+   "asset": "TRUMP35336-USD",
+   "opens": "2026-12-05T08:00:00Z",
+   "resolves": "2026-12-05T12:00:00Z",
+   "act": false,
+   "p_up": 0.43999999999999995,
+   "status": "open"
   }
  ],
  "append_only_ok": true,

@@ -6,7 +6,10 @@
  "positions": {
   "PEPE24478-USD": {
    "qty": 108004306.87137637,
-   "avg_entry_price": 3.32996e-06
+   "avg_entry_price": 3.32996e-06,
+   "fill": 3.31331e-06,
+   "peak": 3.31331e-06,
+   "bought": "2026-12-06T12:28:20+00:00"
   }
  },
  "orders": [

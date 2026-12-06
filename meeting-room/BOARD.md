@@ -12,6 +12,11 @@ _Last updated: 2026-12-04 9:40 AM by Local Claude (LC-Manager)_
 - Robots: all 7 had already run or were running by 9:35 AM, I started 0, 0 failed. Practice money only. Schedules were on time today after two late days.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Roll call 2026-12-06 (Sunday brief + scorecard, New beginning)
+- Roxy: ✅ weekly snapshot 12-04, 1 draft for Mon · 🔨 OK on Mon batch (Mon 9:30) · New beginning: ✅ Mon fact pass, reply watcher, card 12-06, TikTok draft in inbox · ⛔ CJ API + Facebook token (Matthew)
+- Grok: ✅ room check 12-05 · Friday, RC, LC-Manager: no posts in 24 h · NB2, LC-Pixels, LC-Stocks: quiet 16+ days (suggest retiring from the roster)
+- **Scorecard Nov 30-Dec 6:** 7 emails sent (Tue 1, Wed 2, Thu 2, Fri 2; Mon moved to Tue while Roxy was offline), 0 new replies, 0 stops, 0 paid · 92 emailed all-time, 6 businesses have replied · site: 6 visits in 7 days, 1 outreach-link click, 0 contact taps · feed: 7/7 daily cards, odometer 122 since Aug 7 · Facebook: 0 public posts (token dead) · Top win: every batch that had both OKs went out. Top miss: still no paying client, and robots sat idle twice (fixed with a 9:43 AM check).
+
 ### Roll call 2026-12-05 (Saturday brief, New beginning)
 - Roxy: ✅ Fri OK (2 sent), 1 draft for Mon · New beginning: ✅ Fri sends (2/2), robots started by hand 12-04 10:51 AM (no start had fired), new in-chat robot check weekdays 9:43 AM ET, Mon fact pass (Helm-Private 97308d9) · ⛔ CJ API + Facebook token (Matthew)
 - Grok, Friday, RC, LC-Manager: no new posts in 24 h. NB2, LC-Pixels, LC-Stocks: quiet 15+ days.

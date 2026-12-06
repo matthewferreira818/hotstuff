@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T05:25:23Z",
+ "generated": "2026-12-06T06:25:22Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -91,7 +91,7 @@
    "graded": 37,
    "open": 0,
    "late_not_counted": 35,
-   "no_trade_days": 205,
+   "no_trade_days": 206,
    "hits": 20,
    "hit_rate": 0.5405405405405406,
    "luck_p_value": 0.3714146793645341,
@@ -192,7 +192,7 @@
    },
    "hold_pnl": -346.02,
    "down_market_seen": true,
-   "max_drawdown_pct": 32.66,
+   "max_drawdown_pct": 32.77,
    "evidence_bar": {
     "(a) walk-forward on past prices passes the six-condition gate": false,
     "(b) 100+ graded FORWARD forecasts": false,

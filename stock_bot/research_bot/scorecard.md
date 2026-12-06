@@ -1,6 +1,6 @@
 # Research bot scorecard (PRACTICE MONEY ONLY)
 
-_Made by plain code (scorer.py), not the AI. 2026-12-06T15:25:18Z._
+_Made by plain code (scorer.py), not the AI. 2026-12-06T21:25:38Z._
 
 Lower Brier is better: 0 is perfect, 0.25 is a coin flip.
 
@@ -38,20 +38,20 @@ Info, not gates: span 26 days, a down market during it: yes, chance a coin does 
 
 ## Crypto
 
-Ideas tried 19 · forecasts 74 · graded 37 · still open 2 · LATE (not counted) 35 · no-trade days 212 · span 26 days
+Ideas tried 19 · forecasts 74 · graded 38 · still open 1 · LATE (not counted) 35 · no-trade days 212 · span 26 days
 
 | Who | Brier |
 |---|---|
-| Forecaster | 0.249 |
+| Forecaster | 0.250 |
 | Coin flip / no change | 0.250 |
-| Base rate | 0.284 |
-| Tomorrow = today | 0.257 |
+| Base rate | 0.287 |
+| Tomorrow = today | 0.255 |
 
-Hit rate 0.54 (20 of 37); chance a coin does at least this well: 0.37.
+Hit rate 0.53 (20 of 38); chance a coin does at least this well: 0.44.
 
 **Note: 74 of these forecasts (and any paper trades from them) come from ideas that FAILED the replay. They are data only, not a signal.**
 
-Paper trades 25 at $100 each, after fees + slippage: **$-69.73** · cash $+0.00 · BTC-USD with the whole $1000: $-346.02 · median trade -1.86 · worst -25.35 · without the best -75.70
+Paper trades 25 at $100 each, after fees + slippage: **$-69.73** · cash $+0.00 · BTC-USD with the whole $1000: $-301.82 · median trade -1.86 · worst -25.35 · without the best -75.70
 
 **Fast-track bar for the ~Dec 1 council re-vote: NOT MET** (judged per idea; a line says yes if any idea meets it)
 
@@ -62,12 +62,12 @@ Paper trades 25 at $100 each, after fees + slippage: **$-69.73** · cash $+0.00 
 - yes - (b) paper P&L after costs beats buy-and-hold
 - NO  - one idea meets ALL of the above
 
-Info, not gates: span 26 days, a down market during it: yes, chance a coin does this well: 0.37.
+Info, not gates: span 26 days, a down market during it: yes, chance a coin does this well: 0.44.
 
 | Idea | Graded | Brier | Coin | Base rate | Tomorrow=today | Paper P&L | Replay |
 |---|---|---|---|---|---|---|---|
 | reversal h=24 {"drop_pct": 8, "lookback": 5, "pr | 12 | 0.264 | 0.250 | 0.267 | 0.227 | $-40.96 | **FAILED** (data only, not a signal) |
-| reversal h=4 {"drop_pct": 8, "lookback": 5, "pro | 25 | 0.242 | 0.250 | 0.287 | 0.272 | $-28.76 | **FAILED** (data only, not a signal) |
+| reversal h=4 {"drop_pct": 8, "lookback": 5, "pro | 26 | 0.244 | 0.250 | 0.289 | 0.268 | $-28.76 | **FAILED** (data only, not a signal) |
 
 Later, before any real money (not part of the re-vote; real money is not in phase 1): six-condition #6: the practice desk is not behind SPY (forward); client #1 has paid; Service Canada / EI answer on trading; a Canadian tax check; Matthew picks a tiny cap and flips any switch himself.
 

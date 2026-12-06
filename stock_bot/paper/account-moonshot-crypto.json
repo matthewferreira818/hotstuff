@@ -229,11 +229,6 @@
  "deposits": [],
  "events": [
   {
-   "time": "2026-12-05T04:58:06+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
    "time": "2026-12-05T05:59:26+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
@@ -427,6 +422,11 @@
    "time": "2026-12-06T12:26:25+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-06T12:28:21+00:00",
+   "kind": "buy",
+   "text": "Bought PEPE24478-USD $359.65 at 3.313e-06: up 10.3% in 10 days, the hottest on the list"
   }
  ],
  "bench_units": 0.01243555274788409

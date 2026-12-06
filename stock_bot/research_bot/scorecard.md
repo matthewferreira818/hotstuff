@@ -1,6 +1,6 @@
 # Research bot scorecard (PRACTICE MONEY ONLY)
 
-_Made by plain code (scorer.py), not the AI. 2026-12-06T07:25:20Z._
+_Made by plain code (scorer.py), not the AI. 2026-12-06T08:25:22Z._
 
 Lower Brier is better: 0 is perfect, 0.25 is a coin flip.
 
@@ -38,7 +38,7 @@ Info, not gates: span 25 days, a down market during it: yes, chance a coin does 
 
 ## Crypto
 
-Ideas tried 19 · forecasts 72 · graded 37 · still open 0 · LATE (not counted) 35 · no-trade days 207 · span 25 days
+Ideas tried 19 · forecasts 72 · graded 37 · still open 0 · LATE (not counted) 35 · no-trade days 208 · span 25 days
 
 | Who | Brier |
 |---|---|

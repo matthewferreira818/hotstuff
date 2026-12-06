@@ -165,11 +165,15 @@ def diff_alerts(prev: dict, cur: dict) -> list[tuple[str, str, str]]:
 
     age = catalog_age_days()
     if age is not None and age > STALE_DAYS:
-        marker = f"stale-{int(age)}"
-        if prev.get("stale_marker") != marker:
+        # Once when it first goes stale, then once a week (Matthew, 2026-12-06:
+        # a daily ping for the same known outage was just noise).
+        marker = f"stale-week-{int((age - STALE_DAYS) // 7)}"
+        old_marker = prev.get("stale_marker") or ""
+        already_daily = old_marker.startswith("stale-") and not old_marker.startswith("stale-week-")
+        if old_marker != marker and not already_daily:
             alerts.append(("⏰ Catalog stale",
-                           f"Last rotation was {age:.1f} days ago (cadence is 3). "
-                           f"Check the refresh workflow.", "high"))
+                           f"Last rotation was {age:.0f} days ago (cadence is 3). "
+                           f"Check the refresh workflow. Next reminder in 7 days.", "high"))
         cur["stale_marker"] = marker
     else:
         cur["stale_marker"] = None

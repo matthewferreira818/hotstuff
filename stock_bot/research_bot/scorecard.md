@@ -1,6 +1,6 @@
 # Research bot scorecard (PRACTICE MONEY ONLY)
 
-_Made by plain code (scorer.py), not the AI. 2026-12-06T22:25:19Z._
+_Made by plain code (scorer.py), not the AI. 2026-12-06T23:27:18Z._
 
 Lower Brier is better: 0 is perfect, 0.25 is a coin flip.
 
@@ -13,7 +13,7 @@ Ideas tried 16 · forecasts 96 · graded 84 · still open 12 · LATE (not counte
 | Forecaster | 0.250 |
 | Coin flip / no change | 0.250 |
 | Base rate | 0.263 |
-| Tomorrow = today | 0.250 |
+| Tomorrow = today | 0.252 |
 
 Hit rate 0.51 (43 of 84); chance a coin does at least this well: 0.46.
 
@@ -34,7 +34,7 @@ Info, not gates: span 26 days, a down market during it: yes, chance a coin does 
 
 | Idea | Graded | Brier | Coin | Base rate | Tomorrow=today | Paper P&L | Replay |
 |---|---|---|---|---|---|---|---|
-| momentum h=1 {"lookback": 20, "prob": 0.52} | 84 | 0.250 | 0.250 | 0.263 | 0.250 | $-40.66 | **FAILED** (data only, not a signal) |
+| momentum h=1 {"lookback": 20, "prob": 0.52} | 84 | 0.250 | 0.250 | 0.263 | 0.252 | $-40.66 | **FAILED** (data only, not a signal) |
 
 ## Crypto
 

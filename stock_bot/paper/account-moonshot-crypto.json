@@ -8,7 +8,7 @@
    "qty": 108004306.87137637,
    "avg_entry_price": 3.32996e-06,
    "fill": 3.31331e-06,
-   "peak": 3.51e-06,
+   "peak": 3.52e-06,
    "bought": "2026-12-06T12:28:20+00:00"
   }
  },
@@ -229,16 +229,6 @@
  "deposits": [],
  "events": [
   {
-   "time": "2026-12-05T05:59:26+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-05T06:38:22+00:00",
-   "kind": "start",
-   "text": "Checking 19 every 10 seconds."
-  },
-  {
    "time": "2026-12-05T06:38:22+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
@@ -427,6 +417,16 @@
    "time": "2026-12-06T12:28:21+00:00",
    "kind": "buy",
    "text": "Bought PEPE24478-USD $359.65 at 3.313e-06: up 10.3% in 10 days, the hottest on the list"
+  },
+  {
+   "time": "2026-12-06T13:28:11+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-06T14:29:48+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
   }
  ],
  "bench_units": 0.01243555274788409

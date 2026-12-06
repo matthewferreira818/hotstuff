@@ -1,8 +1,8 @@
 {
  "paper": true,
  "note": "PRACTICE MONEY ONLY. Numbers are the practice accounts, not real money.",
- "as_of": "2026-12-06T03:15:15+00:00",
- "as_of_moncton": "Sat Dec 05 11:15 PM",
+ "as_of": "2026-12-06T13:29:28+00:00",
+ "as_of_moncton": "Sun Dec 06 09:29 AM",
  "paused": false,
  "robots": [
   {
@@ -17,7 +17,7 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 1838,
+    "snapshot_age_min": 2453,
     "trades_today": 0
    },
    "score": {
@@ -47,7 +47,7 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 1838,
+    "snapshot_age_min": 2453,
     "trades_today": 0
    },
    "score": {
@@ -77,7 +77,7 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 1838,
+    "snapshot_age_min": 2453,
     "trades_today": 0
    },
    "score": {
@@ -88,7 +88,7 @@
     "fees": 376.43,
     "trades_total": 182,
     "started": "2026-10-08T13:19:40+00:00",
-    "days": 58,
+    "days": 59,
     "vs_hold": -358.29,
     "vs_hold_pct": -35.83,
     "beats_holding": false,
@@ -107,7 +107,7 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 1752,
+    "snapshot_age_min": 2366,
     "trades_today": 0
    },
    "score": {
@@ -138,19 +138,19 @@
     "failed_in_a_row": 0,
     "stale": false,
     "snapshot_age_min": 1,
-    "trades_today": 0
+    "trades_today": 1
    },
    "score": {
     "benchmark": "Bitcoin",
-    "value": 719.3,
-    "hold_value": 547.02,
+    "value": 735.5,
+    "hold_value": 578.48,
     "put_in": 1000.0,
-    "fees": 44.28,
-    "trades_total": 20,
+    "fees": 46.08,
+    "trades_total": 21,
     "started": "2026-11-04T16:58:34+00:00",
     "days": 31,
-    "vs_hold": 172.28,
-    "vs_hold_pct": 17.23,
+    "vs_hold": 157.02,
+    "vs_hold_pct": 15.7,
     "beats_holding": true,
     "too_early": false
    }
@@ -167,7 +167,7 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 1814,
+    "snapshot_age_min": 2428,
     "trades_today": 0
    },
    "score": {
@@ -197,7 +197,7 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 1814,
+    "snapshot_age_min": 2429,
     "trades_today": 0
    },
    "score": {
@@ -223,12 +223,12 @@
   "stale": 0,
   "beat_holding": 1,
   "beat_holding_but_too_early": 0,
-  "trades_today": 0,
-  "total_value": 5563.42
+  "trades_today": 1,
+  "total_value": 5579.62
  },
  "day_open": {
-  "date": "2026-12-05",
-  "total": 5563.42
+  "date": "2026-12-06",
+  "total": 5579.62
  },
  "limits": {
   "max_trades_per_day": 40,

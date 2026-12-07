@@ -1,13 +1,18 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 270.62,
+ "cash": 0.0,
  "spy_at_start": 777.22,
  "positions": {
   "SLS": {
    "qty": 15.88878853532495,
    "avg_entry_price": 17.0321,
    "fill": 16.9069
+  },
+  "LVWR": {
+   "qty": 126.28782981724159,
+   "avg_entry_price": 2.1429,
+   "fill": 2.1271
   }
  },
  "orders": [
@@ -1858,6 +1863,16 @@
    "status": "filled",
    "qty": 15.888789,
    "price": 16.9069,
+   "dollars": 270.62,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-07T14:45:49+00:00",
+   "symbol": "LVWR",
+   "side": "buy",
+   "status": "filled",
+   "qty": 126.28783,
+   "price": 2.1271,
    "dollars": 270.62,
    "fee": 1.99
   }

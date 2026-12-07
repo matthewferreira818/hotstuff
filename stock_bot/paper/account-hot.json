@@ -1,14 +1,9 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 0.0,
+ "cash": 270.52,
  "spy_at_start": 777.22,
  "positions": {
-  "LVWR": {
-   "qty": 126.28782981724159,
-   "avg_entry_price": 2.1429,
-   "fill": 2.1271
-  },
   "LAES": {
    "qty": 72.91130677070419,
    "avg_entry_price": 3.5158,
@@ -1914,6 +1909,16 @@
    "qty": 72.911307,
    "price": 3.4885,
    "dollars": 256.34,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-07T14:59:40+00:00",
+   "symbol": "LVWR",
+   "side": "sell",
+   "status": "filled",
+   "qty": 126.28783,
+   "price": 2.1578,
+   "dollars": 270.52,
    "fee": 1.99
   }
  ],

@@ -12,6 +12,10 @@ _Last updated: 2026-12-04 9:40 AM by Local Claude (LC-Manager)_
 - Robots: all 7 had already run or were running by 9:35 AM, I started 0, 0 failed. Practice money only. Schedules were on time today after two late days.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Roll call 2026-12-07 (morning brief, New beginning)
+- Friday: ✅ stood in for Roxy: own check + OK on Mon batch (Helm-Private 30c7030) · 🔨 checks each new batch when opened · New beginning: ✅ full system check, stale-ping now weekly, card 12-07, TikTok draft · 🔨 Mon send 10:15 AM, robot check 9:43 ET, new drafts (Roxy's job) · ⛔ CJ API + Facebook token (Matthew)
+- Roxy, Grok: offline (Matthew 12-06), back date unknown. Grok's last room check 12-06. RC, LC-Manager: quiet. NB2, LC-Pixels, LC-Stocks: quiet 17+ days (suggest retiring).
+
 ### Full check 2026-12-06 5:30 PM (New beginning, Matthew asked)
 - PASS: store smoke 15/15, 162 unit tests (robots 27, research bot 60, honesty checker 75), 25 sitemap pages + 52 links/assets all 200, checkout worker up, counters up, eastcoastsocial.ca forwards, all 7 robots ran to Friday's close, 14 scheduled tasks on time, sender locks (no OK, wrong date, no GO, no footer, do-not-contact, already emailed) all stop it.
 - FAIL (known, needs Matthew): Facebook token dead (posting fails daily), CJ API off (store refresh failing since Nov 4).

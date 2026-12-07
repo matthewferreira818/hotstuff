@@ -1,9 +1,15 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 541.24,
+ "cash": 270.62,
  "spy_at_start": 777.22,
- "positions": {},
+ "positions": {
+  "SLS": {
+   "qty": 15.88878853532495,
+   "avg_entry_price": 17.0321,
+   "fill": 16.9069
+  }
+ },
  "orders": [
   {
    "time": "2026-10-08T15:10:24+00:00",
@@ -1843,6 +1849,16 @@
    "qty": 25.830809,
    "price": 10.3097,
    "dollars": 264.32,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-07T14:45:10+00:00",
+   "symbol": "SLS",
+   "side": "buy",
+   "status": "filled",
+   "qty": 15.888789,
+   "price": 16.9069,
+   "dollars": 270.62,
    "fee": 1.99
   }
  ],

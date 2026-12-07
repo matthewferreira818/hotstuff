@@ -1,20 +1,9 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 0.53,
+ "cash": 541.24,
  "spy_at_start": 777.22,
- "positions": {
-  "IREN": {
-   "qty": 20.22926226316057,
-   "avg_entry_price": 14.8631,
-   "fill": 14.7647
-  },
-  "WULF": {
-   "qty": 25.830809471970426,
-   "avg_entry_price": 11.4584,
-   "fill": 11.3814
-  }
- },
+ "positions": {},
  "orders": [
   {
    "time": "2026-10-08T15:10:24+00:00",
@@ -1834,6 +1823,26 @@
    "qty": 25.830809,
    "price": 11.3814,
    "dollars": 295.98,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-07T14:30:12+00:00",
+   "symbol": "IREN",
+   "side": "sell",
+   "status": "filled",
+   "qty": 20.229262,
+   "price": 13.7612,
+   "dollars": 276.39,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-07T14:30:12+00:00",
+   "symbol": "WULF",
+   "side": "sell",
+   "status": "filled",
+   "qty": 25.830809,
+   "price": 10.3097,
+   "dollars": 264.32,
    "fee": 1.99
   }
  ],

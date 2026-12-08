@@ -144,7 +144,7 @@ class PaperBroker:
         from screener import fetch
         out = {}
         for s in symbols:
-            bars = fetch(s, "6mo")
+            bars = fetch(s, "6mo" if days <= 100 else "2y")
             if bars:
                 out[s] = [b["close"] for b in bars][-days:]
         return out

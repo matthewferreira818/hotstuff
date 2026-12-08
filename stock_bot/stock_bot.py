@@ -197,6 +197,14 @@ def bet_size(cfg, value):
     return bet, cap, float(z.get("min_bet", 100))
 
 
+def history_days(cfg):
+    """Daily closes to fetch: 40 by default, more when a long average is used."""
+    longest = max([int(cfg.get("trend_days") or 0),
+                   int((cfg.get("ride") or {}).get("days") or 0) if (cfg.get("ride") or {}).get("on") else 0]
+                  + [int(s.get("trend_days") or 0) for s in cfg.get("stocks", [])])
+    return max(40, longest + 10)
+
+
 def decide(cfg, prices, closes, positions, orders_today, cash=None,
            whole_shares=False):
     """Pure function: returns a list of (side, symbol, dollars, reason).
@@ -222,12 +230,18 @@ def decide(cfg, prices, closes, positions, orders_today, cash=None,
     orders_left = int(cfg.get("max_orders_per_day", 4)) - len(orders_today)
 
     watch = {s["symbol"].upper(): s for s in cfg.get("stocks", [])}
+    # "ride": hold while above the long average, sell under it (replaces dips).
+    ride = cfg.get("ride") if (cfg.get("ride") or {}).get("on") else None
+    trend_days = int(cfg.get("trend_days") or 0)
     for sym, pos in positions.items():
         price = prices.get(sym)
         if price is None or sym in pending:
             continue
         rules = watch.get(sym) or cfg.get("orphan_rules") or ORPHAN_RULES
-        hit = strategy.sell_reason(price, float(pos["avg_entry_price"]), rules)
+        if ride and sym in watch:
+            hit = strategy.ride_sell_reason(price, closes.get(sym), ride)
+        else:
+            hit = strategy.sell_reason(price, float(pos["avg_entry_price"]), rules)
         reason = hit and (hit[1] if sym in watch
                           else f"{hit[1]} — off the list, default exits")
         if reason:
@@ -243,12 +257,21 @@ def decide(cfg, prices, closes, positions, orders_today, cash=None,
         price = prices.get(sym)
         if price is None or sym in sold or sym in traded_today:
             continue
-        high = max(closes[sym][-20:]) if closes.get(sym) else None
-        hit = strategy.buy_reason(price, high, s)
+        held = float(positions.get(sym, {}).get("market_value", 0))
+        if ride:
+            if held:  # one position per stock, like the replay
+                continue
+            hit = strategy.ride_buy_reason(price, closes.get(sym), ride)
+        else:
+            high = max(closes[sym][-20:]) if closes.get(sym) else None
+            hit = strategy.buy_reason(price, high, s)
+            if hit and int(s.get("trend_days") or trend_days):
+                ok, why = strategy.trend_ok(price, closes.get(sym),
+                                            int(s.get("trend_days") or trend_days))
+                hit = hit and ok and (hit[0], f"{hit[1]}, {why}")
         if not hit:
             continue
         reason = hit[1]
-        held = float(positions.get(sym, {}).get("market_value", 0))
         if sizing:
             bet, cap, floor = sizing
             dollars = min(bet, cap - held, cash)
@@ -478,7 +501,7 @@ def run():
 
     if "--snapshot" in sys.argv:
         symbols = [s["symbol"].upper() for s in cfg.get("stocks", [])]
-        snapshot(broker.daily_closes(symbols),
+        snapshot(broker.daily_closes(symbols, history_days(cfg)),
                  bool(broker.clock().get("is_open")))
         print("Live page updated.")
         return 0
@@ -497,7 +520,7 @@ def run():
     once = "--once" in sys.argv or "--dry-run" in sys.argv or every <= 0
     if once:
         symbols = sorted({s["symbol"].upper() for s in cfg["stocks"]})
-        check(broker, cfg, broker.daily_closes(symbols), label, True, {})
+        check(broker, cfg, broker.daily_closes(symbols, history_days(cfg)), label, True, {})
         return 0
 
     # Loop mode: keep watching until the close (or, on GitHub, the 5h45m
@@ -543,7 +566,7 @@ def run():
             symbols = tuple(sorted({s["symbol"].upper()
                                     for s in cfg.get("stocks", [])}))
             if symbols != closes_for:  # daily bars: once, or on list change
-                closes, closes_for = broker.daily_closes(list(symbols)), symbols
+                closes, closes_for = broker.daily_closes(list(symbols), history_days(cfg)), symbols
             done = check(broker, cfg, closes, label, False, already)
             placed += done
             checks += 1
@@ -645,6 +668,34 @@ def selftest():
     assert [(a[0], a[1]) for a in acts] == [("SELL", "PFE")], acts
     assert "off the list" in acts[0][3], acts
     assert decide(cfg, {"PFE": 26.25}, closes, gone, []) == []
+    # Trend check (2026-12-08): a 12% dip under a falling 200-day average is
+    # skipped; the same dip above a rising average is bought; no history = skip.
+    tc = {"trend_days": 200, "max_orders_per_day": 4, "max_total_invested": 500,
+          "stocks": [{"symbol": "T", "buy_dip_pct": 12, "dollars_per_buy": 100,
+                      "max_position_dollars": 100}]}
+    falling = {"T": [200.0] * 180 + [100.0] * 20}   # average 190
+    rising = {"T": [50.0] * 180 + [100.0] * 20}     # average 55
+    assert decide(tc, {"T": 87}, falling, {}, []) == []
+    acts = decide(tc, {"T": 87}, rising, {}, [])
+    assert [(a[0], a[1]) for a in acts] == [("BUY", "T")] and "200-day" in acts[0][3], acts
+    assert decide(tc, {"T": 87}, {"T": [100.0] * 50}, {}, []) == []
+    # Ride the trend: buy over avg+1%, keep inside the gap, sell under avg-2%,
+    # never top up a holding, and keep (don't sell) when history is missing.
+    rc = {"ride": {"on": True, "days": 200, "buy_above_pct": 1, "sell_below_pct": 2},
+          "max_orders_per_day": 4, "max_total_invested": 500,
+          "stocks": [{"symbol": "R", "buy_dip_pct": 12, "dollars_per_buy": 100,
+                      "max_position_dollars": 200, "stop_loss_pct": 5}]}
+    flat = {"R": [100.0] * 200}
+    acts = decide(rc, {"R": 101.5}, flat, {}, [])
+    assert [(a[0], a[1]) for a in acts] == [("BUY", "R")], acts
+    assert decide(rc, {"R": 100.5}, flat, {}, []) == []
+    hr = {"R": {"avg_entry_price": "120", "market_value": "90"}}
+    assert decide(rc, {"R": 99}, flat, hr, []) == []   # 18% under entry, inside gap: keep
+    assert decide(rc, {"R": 110}, flat, hr, []) == []  # no top-up
+    acts = decide(rc, {"R": 97.5}, flat, hr, [])
+    assert [(a[0], a[1]) for a in acts] == [("SELL", "R")], acts
+    assert decide(rc, {"R": 50}, {}, hr, []) == []
+    assert history_days(rc) == 210 and history_days(tc) == 210 and history_days(cfg) == 40
     # Real watchlist parses and has sane caps.
     real = load_cfg()
     assert real["mode"] in ("paper", "live"), real["mode"]

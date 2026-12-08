@@ -10,6 +10,13 @@
   "mode": "paper",
   "live_auto_trade": false,
   "paused": false,
+  "ride": {
+    "on": true,
+    "days": 200,
+    "buy_above_pct": 1,
+    "sell_below_pct": 2
+  },
+  "_ride_2026_12_08": "NB2, 2026-12-08 (Matthew GO): the Dip robot now RIDES THE TREND instead of buying dips. It buys a stock once it is more than 1% over its 200-day average and sells when it falls more than 2% under it (the gap stops back-and-forth trading). While ride.on is true the dip / take-profit / stop-loss numbers below are ignored. Why: dip buying won 5 of 41 trades here and lost over 5 years of past prices too. 5-year replay, 21 stocks, $150 bets: +$6,474 on 188 trades, and both halves made money, vs about +$9,156 for just holding them (those stocks were partly picked for going up, which flatters holding). Practice money only. Set ride.on to false to undo.",
   "check_every_seconds": 10,
   "max_total_invested": 1000,
   "max_orders_per_day": 4,

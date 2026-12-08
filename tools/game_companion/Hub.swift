@@ -127,6 +127,9 @@ enum HubSection: Int, CaseIterable, Identifiable {
  @Published var simple = UserDefaults.standard.object(forKey:"hub.simple") as? Bool ?? true { didSet { UserDefaults.standard.set(simple,forKey:"hub.simple") } }
  // Base unit (2026-12-08): the dark "hardware" Helm with pads, a big screen and Friday on the right. The default; "Classic" brings back Simple/Advanced.
  @Published var baseUnit = UserDefaults.standard.object(forKey:"hub.baseUnit") as? Bool ?? true { didSet { UserDefaults.standard.set(baseUnit,forKey:"hub.baseUnit") } }
+ // Base unit rooms: false = the pad's calm front page, true = a full page opened from "more:". baseMore = an extra the front unfolded.
+ @Published var baseDeep = false
+ @Published var baseMore = ""
  // The "+" pad's little explainer.
  @Published var addPadOpen = false
  // The first-run tour: -1 means closed, otherwise the card showing.

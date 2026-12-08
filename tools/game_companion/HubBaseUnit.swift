@@ -33,15 +33,19 @@ enum BaseUnit {
   let help: String
  }
 
- // Six rooms. A pad owns every page listed in its rooms; the first is where a tap lands.
+ // Six rooms, fixed order and ⌘ numbers (calmer rooms, 2026-12-08). A pad owns every page listed in its rooms; the first is where a
+ // tap lands, on that room's calm front page (HubRooms.swift). Everything else is under the front's "more:" links.
  static let pads: [Pad] = [
-  Pad(id:"home",name:"home",icon:"house.fill",home:.home,rooms:[.home],dark:false,help:"Everything at a glance"),
-  Pad(id:"friday",name:"friday",icon:"waveform",home:.friday,rooms:[.friday],dark:false,help:"Talk to Friday"),
-  Pad(id:"core",name:"core",icon:"cpu",home:.hacking,rooms:[.hacking,.systems,.shield,.lab,.realFake,.crewStation],dark:false,help:"Your Mac, Guard, Lab and Verification"),
-  Pad(id:"crew",name:"crew",icon:"person.3.fill",home:.jobs,rooms:[.jobs,.meeting],dark:false,help:"Jobs and the crew's messages"),
+  Pad(id:"today",name:"today",icon:"sun.max.fill",home:.home,rooms:[.home],dark:false,help:"What needs you"),
+  Pad(id:"friday",name:"friday",icon:"waveform",home:.friday,rooms:[.friday,.helper],dark:false,help:"Talk to Friday"),
+  Pad(id:"money",name:"money",icon:"dollarsign",home:.ecs,rooms:[.ecs,.store,.stocks],dark:true,help:"Are we making money? Real money only; the practice robots sit apart"),
+  Pad(id:"crew",name:"crew",icon:"person.3.fill",home:.jobs,rooms:[.jobs,.meeting,.crewStation],dark:false,help:"Who's doing what"),
+  Pad(id:"mac",name:"mac",icon:"lock.shield",home:.shield,rooms:[.shield,.hacking,.systems,.realFake,.lab],dark:false,help:"Is everything safe?"),
   Pad(id:"memory",name:"memory",icon:"brain.head.profile",home:.memory,rooms:[.memory],dark:false,help:"What Friday remembers"),
-  Pad(id:"biz",name:"biz",icon:"dollarsign",home:.ecs,rooms:[.ecs,.store,.stocks],dark:true,help:"East Coast Social, the store and the practice stock bot"),
  ]
+
+ // Pages that open on a calm front when their pad is tapped.
+ static let frontSections: Set<HubSection> = [.home,.friday,.ecs,.jobs,.shield,.memory]
 
  static func pad(for section: HubSection) -> Pad? { pads.first { $0.rooms.contains(section) } }
 
@@ -49,7 +53,13 @@ enum BaseUnit {
   switch section {
   case .meeting: return "messages"
   case .ecs: return "east coast social"
-  case .stocks: return "stock bot"
+  case .stocks: return "practice robots"
+  case .crewStation: return "crew station"
+  case .systems: return "daily jobs"
+  case .hacking: return "command core"
+  case .shield: return "safety checks"
+  case .realFake: return "real or fake?"
+  case .lab: return "lessons"
   default: return section.title.lowercased()
   }
  }
@@ -87,7 +97,7 @@ extension CompanionInterfaceView {
 
  var baseTopBar: some View {
   HStack(spacing:12) {
-   Button { hubSelect(.home) } label: {
+   Button { hub.baseDeep = false; hubSelect(.home) } label: {
     HStack(alignment:.firstTextBaseline,spacing:8) {
      Text("helm").font(.system(size:23,weight:.heavy)).foregroundStyle(BaseUnit.ink)
      if !hub.compact { Text("base unit").font(.system(size:12,weight:.medium)).foregroundStyle(BaseUnit.sub) }
@@ -137,10 +147,10 @@ extension CompanionInterfaceView {
    .padding(.horizontal,16).padding(.top,10).padding(.bottom,8)
    baseSubTabs
    Group {
-    if hub.section == .home { simpleHome } else { hubContent }
+    if baseShowsFront { baseFront } else if hub.section == .home { simpleHome } else { hubContent }
    }
    .frame(maxWidth:.infinity,maxHeight:.infinity)
-   .id(hub.section)
+   .id("\(hub.section.rawValue)-\(baseShowsFront)")
    .transition(.opacity)
   }
   .background(BaseUnit.screen)
@@ -150,24 +160,26 @@ extension CompanionInterfaceView {
   .overlay(RoundedRectangle(cornerRadius:19).stroke(Color.black,lineWidth:1.5))
  }
 
- // Rooms with more than one page get a row of small tabs at the top of the screen.
+ // Inside a room's full pages (opened from "more:"), a slim row: back to the room's front, then the room's other pages.
  @ViewBuilder var baseSubTabs: some View {
-  if let pad = BaseUnit.pad(for:hub.section), pad.rooms.count > 1 {
-   if pad.id == "core" {
-    deckHackNav
-   } else {
+  if !baseShowsFront, let pad = BaseUnit.pad(for:hub.section), BaseUnit.frontSections.contains(pad.home) {
+   ScrollView(.horizontal,showsIndicators:false) {
     HStack(spacing:6) {
-     ForEach(pad.rooms) { section in baseSubTab(section) }
-     Spacer(minLength:0)
+     Button { hub.baseDeep = false; hubSelect(pad.home) } label: {
+      Label(pad.name,systemImage:"chevron.left").font(.system(size:12,weight:.bold,design:.monospaced)).foregroundStyle(BaseUnit.orange)
+       .padding(.horizontal,10).frame(minHeight:30)
+     }
+     .buttonStyle(.plain).accessibilityLabel("Back to \(pad.name)")
+     if pad.rooms.count > 1 { ForEach(pad.rooms) { section in baseSubTab(section) } }
     }
-    .padding(.horizontal,14).padding(.bottom,8)
    }
+   .padding(.horizontal,14).padding(.bottom,8)
   }
  }
 
  func baseSubTab(_ section: HubSection) -> some View {
   let on = hub.section == section
-  return Button { hubSelect(section) } label: {
+  return Button { hub.baseDeep = true; hubSelect(section) } label: {
    Text(BaseUnit.subTitle(section)).font(.system(size:12,weight:on ? .bold : .medium,design:.monospaced))
     .foregroundStyle(on ? Color.white : BaseUnit.sub)
     .padding(.horizontal,12).frame(minHeight:30)
@@ -264,7 +276,7 @@ extension CompanionInterfaceView {
 
  func basePad(_ pad: BaseUnit.Pad,number: Int) -> some View {
   let on = BaseUnit.pad(for:hub.section)?.id == pad.id
-  return Button { hubSelect(pad.home) } label: {
+  return Button { hub.baseDeep = false; hub.baseMore = ""; hubSelect(pad.home) } label: {
    VStack(alignment:.leading,spacing:0) {
     HStack {
      Text("⌘\(number)").font(.system(size:10,design:.monospaced)).foregroundStyle(on ? Color.white.opacity(0.8) : BaseUnit.sub)

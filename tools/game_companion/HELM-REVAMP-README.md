@@ -54,3 +54,20 @@ NOT on master. Goes to master only after Matthew's GO and LC-Manager's gate.
 - **Update note:** the base unit becomes the default for everyone on update (`hub.baseUnit` starts true), so the old Simple default is skipped until "Classic" is pressed. Matthew chose this look.
 - **Review fixes (New beginning, 12-08):** the Friday column steps aside on the friday and home pads (they already show her orb and Talk), and a narrow window gets a slim Talk + ask bar above the pads.
 - **Next:** "needs you" lamps on pads (only from real data), knobs once Matthew picks which real settings they turn.
+
+## Calmer rooms (branch helm/calm-rooms, 2026-12-08)
+
+Matthew: "inside the tabs are crowded ... make me the most effective, ready to use, user friendly tabs."
+- **What:** every pad opens on a calm front page that answers one question (today "What needs me?", money "Are we making money?",
+  crew "Who's doing what?", mac "Is everything safe?", friday = chat + Talk, memory = search/Keep/Forget). Same shape everywhere:
+  a "brief ▸" line from a fixed template on real data, at most three things, one orange button (in the brief line), at most
+  three "more:" links. Every full page is still one tap away under "more:" or ⌘K; inside one, a "‹ room" chip goes back.
+- **Pads (fixed order):** ⌘1 today · ⌘2 friday · ⌘3 money · ⌘4 crew · ⌘5 mac · ⌘6 memory · reserved · +.
+- **Data:** needs-you = the same CONFIRM:/URGENT: list as before (one source); real money = Stripe only, with "as of"; practice
+  robots sit apart under money's "more:"; the funnel (emailed → replied → said yes → paying) is read at run time from the send and
+  reply logs in Helm-Private on this Mac, so no prospect numbers or names live in this public repo. Paying shows "?" until it has
+  a real record. Crew shows only the Crew of 5, faded when its last post is over a day old.
+- **Files:** HubRooms.swift (new), HubBaseUnit.swift (pads, front switch, back chip), Hub.swift (baseDeep, baseMore), rebuild.sh.
+- **Tested:** compiled clean; test copy local.mattyb.helmrooms opened in the background, all six pads clicked, real numbers shown.
+- **Not tested:** the real app (not touched), the narrow-window layout, "Run a check now" end to end.
+- **Rollback:** revert this branch's commit; "Classic" in the top bar still switches to the old look.

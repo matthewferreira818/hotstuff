@@ -71,3 +71,7 @@ Matthew: "inside the tabs are crowded ... make me the most effective, ready to u
 - **Tested:** compiled clean; test copy local.mattyb.helmrooms opened in the background, all six pads clicked, real numbers shown.
 - **Not tested:** the real app (not touched), the narrow-window layout, "Run a check now" end to end.
 - **Rollback:** revert this branch's commit; "Classic" in the top bar still switches to the old look.
+- **Locked pad (same branch):** the taped pad becomes a locked pad when ~/Claude/friday-private/helm-pad.json exists (private,
+  on his Mac only; it holds the pad's label and which private folder it watches, so this public code never names the project).
+  Opens only after Touch ID or the Mac password (macOS asks), locks again when he leaves the room. Read-only inside: newest
+  checkpoint, newest log's progress line and last sample. No file = the old taped "reserved" pad. HubPrivatePad.swift.

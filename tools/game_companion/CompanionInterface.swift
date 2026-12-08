@@ -8,6 +8,7 @@ struct CompanionInterfaceView: View {
  @StateObject var live = LiveBuddy()
  @StateObject var clips = TwitchClips()
  @StateObject var hub = HubModel()
+ @ObservedObject var privatePad = PrivatePadModel.shared
  @Namespace var railNamespace
  @StateObject var stocks = StockHub()
  @StateObject var ventures = VentureHub()

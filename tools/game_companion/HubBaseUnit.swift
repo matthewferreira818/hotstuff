@@ -88,6 +88,7 @@ extension CompanionInterfaceView {
    .onAppear { hub.compact = geo.size.width < 900; hub.width = geo.size.width }
    .onChange(of:geo.size.width) { _,width in hub.compact = width < 900; hub.width = width }
    .sheet(isPresented:$hub.jumpPresented) { hubJumpSheet }
+   .onChange(of:hub.section) { _,_ in privatePad.lock() }   // leaving her room locks it again
   }
   .background(BaseUnit.page)
   .preferredColorScheme(.dark)
@@ -97,7 +98,7 @@ extension CompanionInterfaceView {
 
  var baseTopBar: some View {
   HStack(spacing:12) {
-   Button { hub.baseDeep = false; hubSelect(.home) } label: {
+   Button { privatePad.lock(); hub.baseDeep = false; hubSelect(.home) } label: {
     HStack(alignment:.firstTextBaseline,spacing:8) {
      Text("helm").font(.system(size:23,weight:.heavy)).foregroundStyle(BaseUnit.ink)
      if !hub.compact { Text("base unit").font(.system(size:12,weight:.medium)).foregroundStyle(BaseUnit.sub) }
@@ -133,7 +134,11 @@ extension CompanionInterfaceView {
 
  // MARK: screen
 
- var baseRoomName: String { (BaseUnit.pad(for:hub.section)?.name ?? hub.section.title.lowercased()).uppercased() }
+ var baseRoomName: String {
+  if privatePad.open && privatePad.unlocked { return "LOCKED ROOM" }
+  return (BaseUnit.pad(for:hub.section)?.name ?? hub.section.title.lowercased()).uppercased()
+ }
+ var basePrivateShowing: Bool { privatePad.open && privatePad.unlocked }
 
  var baseScreen: some View {
   VStack(spacing:0) {
@@ -147,10 +152,10 @@ extension CompanionInterfaceView {
    .padding(.horizontal,16).padding(.top,10).padding(.bottom,8)
    baseSubTabs
    Group {
-    if baseShowsFront { baseFront } else if hub.section == .home { simpleHome } else { hubContent }
+    if basePrivateShowing { basePrivateRoom } else if baseShowsFront { baseFront } else if hub.section == .home { simpleHome } else { hubContent }
    }
    .frame(maxWidth:.infinity,maxHeight:.infinity)
-   .id("\(hub.section.rawValue)-\(baseShowsFront)")
+   .id("\(hub.section.rawValue)-\(baseShowsFront)-\(basePrivateShowing)")
    .transition(.opacity)
   }
   .background(BaseUnit.screen)
@@ -162,7 +167,7 @@ extension CompanionInterfaceView {
 
  // Inside a room's full pages (opened from "more:"), a slim row: back to the room's front, then the room's other pages.
  @ViewBuilder var baseSubTabs: some View {
-  if !baseShowsFront, let pad = BaseUnit.pad(for:hub.section), BaseUnit.frontSections.contains(pad.home) {
+  if !baseShowsFront, !basePrivateShowing, let pad = BaseUnit.pad(for:hub.section), BaseUnit.frontSections.contains(pad.home) {
    ScrollView(.horizontal,showsIndicators:false) {
     HStack(spacing:6) {
      Button { hub.baseDeep = false; hubSelect(pad.home) } label: {
@@ -269,14 +274,14 @@ extension CompanionInterfaceView {
  var basePads: some View {
   LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:12),count:hub.compact ? 4 : 8),spacing:12) {
    ForEach(Array(BaseUnit.pads.enumerated()),id:\.element.id) { index,pad in basePad(pad,number:index + 1) }
-   baseReservedPad
+   if privatePad.config != nil { basePrivatePad } else { baseReservedPad }
    baseAddPad
   }
  }
 
  func basePad(_ pad: BaseUnit.Pad,number: Int) -> some View {
-  let on = BaseUnit.pad(for:hub.section)?.id == pad.id
-  return Button { hub.baseDeep = false; hub.baseMore = ""; hubSelect(pad.home) } label: {
+  let on = !basePrivateShowing && BaseUnit.pad(for:hub.section)?.id == pad.id
+  return Button { privatePad.lock(); hub.baseDeep = false; hub.baseMore = ""; hubSelect(pad.home) } label: {
    VStack(alignment:.leading,spacing:0) {
     HStack {
      Text("⌘\(number)").font(.system(size:10,design:.monospaced)).foregroundStyle(on ? Color.white.opacity(0.8) : BaseUnit.sub)

@@ -451,9 +451,15 @@ struct RunicConstellation: View {
 
  static let runes = Array("ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ").map(String.init)
  // Fixed star map: angle, distance from the centre (as a share of the radius), and a personal rhythm.
- static let stars: [(a: Double,r: Double,p: Double)] = (0..<16).map { i in
+ static let stars: [(a: Double,r: Double,p: Double)] = (0..<22).map { i in
   let x = Double(i)
-  return (a: x / 16 * 2 * .pi + sin(x * 12.9898) * 0.35,r: 0.34 + 0.5 * abs(sin(x * 78.233)),p: abs(sin(x * 3.71)) * 6.28)
+  return (a: x / 22 * 2 * .pi + sin(x * 12.9898) * 0.35,r: 0.34 + 0.5 * abs(sin(x * 78.233)),p: abs(sin(x * 3.71)) * 6.28)
+ }
+
+ // Faint star dust far behind (fixed spots, each twinkling on its own clock).
+ static let dust: [(x: Double,y: Double,p: Double)] = (0..<70).map { i in
+  let x = Double(i)
+  return (x: sin(x * 91.7) * 1.45,y: sin(x * 47.3 + 1) * 1.25,p: abs(sin(x * 7.1)) * 6.28)
  }
 
  var body: some View {
@@ -475,8 +481,42 @@ struct RunicConstellation: View {
    disc(c,R * (1.25 + 0.05 * sin(time * 0.9) + voice * 0.15),crimson,0.20 * glow + 0.15 * voice)
    disc(c,R * 0.9,violet,0.14 * glow)
 
+   // star dust
+   for d in RunicConstellation.dust {
+    let tw: Double = 0.25 + 0.25 * sin(time * 1.3 + d.p)
+    let dp = CGPoint(x:c.x + d.x * R,y:c.y + d.y * R)
+    ctx.fill(Path(ellipseIn:CGRect(x:dp.x - 0.8,y:dp.y - 0.8,width:1.6,height:1.6)),with:.color(Color.white.opacity(tw * (0.4 + 0.6 * glow))))
+   }
+
+   // the sigil: two interlocked triangles (a hexagram) turning very slowly inside the rings
+   let sig: Double = R * 0.52
+   for tri in 0..<2 {
+    var path = Path()
+    for v in 0...3 {
+     let ang: Double = Double(v) * 2 * .pi / 3 + Double(tri) * .pi - .pi / 2 - m.flowPhase * 0.08
+     let q = CGPoint(x:c.x + cos(ang) * sig,y:c.y + sin(ang) * sig)
+     if v == 0 { path.move(to:q) } else { path.addLine(to:q) }
+    }
+    ctx.stroke(path,with:.color(violet.opacity(0.10 + 0.14 * glow)),lineWidth:0.7)
+   }
+   let sigRing: Double = sig * 0.5
+   ctx.stroke(Path(ellipseIn:CGRect(x:c.x - sigRing,y:c.y - sigRing,width:sigRing * 2,height:sigRing * 2)),with:.color(violet.opacity(0.10 + 0.12 * glow)),lineWidth:0.6)
+
+   // astrolabe ticks around the outside, a long one every sixth
+   let tickR: Double = R * 1.04
+   for i in 0..<72 {
+    let ang: Double = Double(i) / 72 * 2 * .pi - m.flowPhase * 0.05
+    let long: Double = i % 6 == 0 ? R * 0.07 : R * 0.03
+    var tick = Path()
+    tick.move(to:CGPoint(x:c.x + cos(ang) * tickR,y:c.y + sin(ang) * tickR))
+    tick.addLine(to:CGPoint(x:c.x + cos(ang) * (tickR + long),y:c.y + sin(ang) * (tickR + long)))
+    ctx.stroke(tick,with:.color(crimson.opacity(i % 6 == 0 ? 0.35 * glow + 0.1 : 0.18 * glow + 0.05)),lineWidth:i % 6 == 0 ? 1.0 : 0.6)
+   }
+   let outer: Double = tickR + R * 0.1
+   ctx.stroke(Path(ellipseIn:CGRect(x:c.x - outer,y:c.y - outer,width:outer * 2,height:outer * 2)),with:.color(crimson.opacity(0.10 + 0.10 * glow)),lineWidth:0.6)
+
    // the two rune rings, turning opposite ways (flowPhase adds up, so speed changes never jump)
-   let rings: [(r: Double,dir: Double,n: Int,font: Double)] = [(0.92,1,22,R * 0.095),(0.62,-1,16,R * 0.085)]
+   let rings: [(r: Double,dir: Double,n: Int,font: Double)] = [(0.92,1,22,R * 0.095),(0.66,-1,16,R * 0.085),(0.40,1,10,R * 0.07)]
    for (k,ring) in rings.enumerated() {
     let rr = R * ring.r
     ctx.stroke(Path(ellipseIn:CGRect(x:c.x - rr,y:c.y - rr,width:rr * 2,height:rr * 2)),with:.color(crimson.opacity(0.18 + 0.18 * glow)),lineWidth:0.8)

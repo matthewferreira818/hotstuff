@@ -8,10 +8,14 @@ import LocalAuthentication
 // Opening it needs Touch ID or the Mac's password (macOS asks; The Helm never sees or stores it). It locks again as soon as he
 // leaves the room, switches to another app, the Mac or its screen sleeps, or Friday's voice starts (voice shares the whole screen
 // with Google), and it won't open while voice is on (New beginning's review, 2026-12-08). Inside: read-only facts from files in that private folder (newest checkpoint, the last lines
-// of the newest log). Nothing here runs, trains, sends or deletes anything.
+// of the newest log). Nothing here runs, trains or deletes anything.
+// The chat (Matthew, 2026-12-08: "lets start [her] area in the helm"): when helm-pad.json names a model, the room has a chat with it.
+// It only talks to Ollama on this Mac (127.0.0.1), never the internet. Messages live in memory only: nothing is written to disk,
+// logged or sent anywhere, and the whole chat is wiped the moment the pad locks.
 struct PrivatePadConfig: Decodable {
  let name: String
  let folder: String
+ let model: String?      // the local model to talk to (Ollama on this Mac). Missing = no chat yet, the pad shows training facts only.
 
  static var fileURL: URL { FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Claude/friday-private/helm-pad.json") }
  static func load() -> PrivatePadConfig? {
@@ -83,6 +87,9 @@ struct PrivatePadStatus {
  @Published var unlocked = false
  @Published var status = PrivatePadStatus()
  @Published var note = ""
+ @Published var lines: [PadLine] = []   // this chat only, in memory; wiped on lock
+ @Published var draft = ""
+ @Published var thinking = false
 
  // File reads happen off the main thread, so the window never waits on the disk.
  func reload() {
@@ -110,7 +117,43 @@ struct PrivatePadStatus {
   }
  }
 
- func lock() { unlocked = false; open = false }
+ func lock() { unlocked = false; open = false; lines = []; draft = ""; thinking = false }
+
+ func send() {
+  let said = draft.trimmingCharacters(in:.whitespacesAndNewlines)
+  guard unlocked, !thinking, !said.isEmpty, let model = config?.model, !model.isEmpty else { return }
+  draft = ""; thinking = true
+  lines.append(PadLine(mine:true,text:said))
+  Task {
+   let reply = await PrivatePadModel.ask(model:model,prompt:said)
+   await MainActor.run {
+    guard self.unlocked else { return }   // locked while she was thinking: drop it, don't show it later
+    self.lines.append(PadLine(mine:false,text:reply)); self.thinking = false
+   }
+  }
+ }
+
+ // One question to the local model. An ephemeral session: no cookies, no cache, nothing on disk.
+ nonisolated static func ask(model: String,prompt: String) async -> String {
+  guard let url = URL(string:"http://127.0.0.1:11434/api/generate") else { return "..." }
+  var req = URLRequest(url:url,timeoutInterval:120)
+  req.httpMethod = "POST"
+  req.setValue("application/json",forHTTPHeaderField:"Content-Type")
+  let body: [String: Any] = ["model":model,"prompt":prompt,"stream":false,"keep_alive":"5m","options":["num_predict":60]]
+  req.httpBody = try? JSONSerialization.data(withJSONObject:body)
+  let session = URLSession(configuration:.ephemeral)
+  defer { session.finishTasksAndInvalidate() }
+  guard let (data,_) = try? await session.data(for:req),
+        let json = try? JSONSerialization.jsonObject(with:data) as? [String: Any] else { return "(I can't wake up: open the Ollama app.)" }
+  let text = (json["response"] as? String ?? "").trimmingCharacters(in:.whitespacesAndNewlines)
+  return text.isEmpty ? "..." : text
+ }
+}
+
+struct PadLine: Identifiable {
+ let id = UUID()
+ let mine: Bool
+ let text: String
 }
 
 extension CompanionInterfaceView {
@@ -149,7 +192,9 @@ extension CompanionInterfaceView {
   let title = model.config?.title ?? "Private"
   let s = model.status
   let bytes = s.checkpoint.map { ByteCountFormatter.string(fromByteCount:Int64($0.bytes),countStyle:.file) } ?? ""
+  let live = !(model.config?.model ?? "").isEmpty
   let brief: String = {
+   if live { return "She's here, on this Mac only. Nothing you type is saved, and the chat is wiped when this locks." }
    guard let point = s.checkpoint else { return "Not live yet. No saved training found in her folder." }
    return "Not live yet. Her newest save is from \(crewChatTime(point.at)) (\(bytes))."
   }()
@@ -168,11 +213,44 @@ extension CompanionInterfaceView {
      Text(sample).font(.system(size:14)).foregroundStyle(BaseUnit.ink).lineLimit(4).fixedSize(horizontal:false,vertical:true)
     }
    }
-   baseThing {
-    Text("\(model.config?.name.lowercased() ?? "her")> not live yet").font(.system(size:13,design:.monospaced)).foregroundStyle(BaseUnit.sub)
-    Text("Her chat opens here once her training is done. Locks again when you leave this room.").font(.system(size:11.5)).foregroundStyle(BaseUnit.sub)
+   if live { privatePadChat } else {
+    baseThing {
+     Text("\(model.config?.name.lowercased() ?? "her")> not live yet").font(.system(size:13,design:.monospaced)).foregroundStyle(BaseUnit.sub)
+     Text("Her chat opens here once her training is done. Locks again when you leave this room.").font(.system(size:11.5)).foregroundStyle(BaseUnit.sub)
+    }
    }
   }
   .onAppear { model.reload() }
+ }
+
+ var privatePadChat: some View {
+  let model = privatePad
+  let who = model.config?.name.lowercased() ?? "her"
+  return baseThing {
+   if model.lines.isEmpty {
+    Text("say hi. this chat disappears when the pad locks.").font(.system(size:12.5)).foregroundStyle(BaseUnit.sub)
+   }
+   ForEach(model.lines) { line in
+    HStack(alignment:.top,spacing:8) {
+     Text(line.mine ? "you>" : "\(who)>").font(.system(size:13,weight:.semibold,design:.monospaced))
+      .foregroundStyle(line.mine ? BaseUnit.sub : BaseUnit.orange).frame(width:62,alignment:.leading)
+     Text(line.text).font(.system(size:14.5)).foregroundStyle(BaseUnit.ink).textSelection(.enabled)
+      .fixedSize(horizontal:false,vertical:true)
+    }
+   }
+   if model.thinking {
+    Text("\(who)> ...").font(.system(size:13,design:.monospaced)).foregroundStyle(BaseUnit.sub)
+   }
+   HStack(spacing:8) {
+    TextField("talk to \(who)",text:Binding(get:{ model.draft },set:{ model.draft = $0 }))
+     .textFieldStyle(.plain).font(.system(size:14.5))
+     .padding(.horizontal,12).frame(minHeight:36)
+     .background(RoundedRectangle(cornerRadius:9).fill(BaseUnit.pad))
+     .onSubmit { model.send() }
+     .disabled(model.thinking)
+    baseSmallButton("Send",primary:true) { model.send() }
+   }
+   .padding(.top,4)
+  }
  }
 }

@@ -16,6 +16,14 @@ enum CrewChatData {
   return all
  }
 
+ // Each bot keeps its own colour, picked from its name (same every time).
+ static func botColor(_ author: String) -> Color {
+  let palette: [Color] = [HubTheme.hex(0x5EEAD4),HubTheme.hex(0x93C5FD),HubTheme.hex(0xFCD34D),HubTheme.hex(0xC4B5FD),HubTheme.hex(0x86EFAC),
+                          HubTheme.hex(0xFDA4AF),HubTheme.hex(0x67E8F9),HubTheme.hex(0xFDBA74),HubTheme.hex(0xA5B4FC),HubTheme.hex(0xBEF264)]
+  let sum = author.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0xFFFF }
+  return palette[sum % palette.count]
+ }
+
  // Technical lines most people don't want in a chat.
  static func isNoise(_ message: RoomMessage) -> Bool {
   let text = message.text.trimmingCharacters(in:.whitespacesAndNewlines)
@@ -35,10 +43,20 @@ enum CrewChatData {
  @Published var status = Status.idle
  @Published var messages: [RoomMessage] = []
  @Published var showTechnical = false
+ // Crew / Bots / Everything (Matthew, 2026-12-08)
+ enum Kind: Int, CaseIterable { case crew, bots, everything }
+ @Published var kind = Kind.everything
  @Published var expanded: Set<Int> = []
  private var lastRun = Date.distantPast
 
- var shown: [RoomMessage] { showTechnical ? messages : messages.filter { !CrewChatData.isNoise($0) } }
+ var shown: [RoomMessage] {
+  let base = showTechnical ? messages : messages.filter { !CrewChatData.isNoise($0) }
+  switch kind {
+  case .crew: return base.filter { !MeetingData.isBot($0.author) }
+  case .bots: return base.filter { MeetingData.isBot($0.author) }
+  case .everything: return base
+  }
+ }
  // The chat after the Filter button's choice (one Local Claude chat), when one is picked.
  func visible(_ filter: (RoomMessage) -> Bool) -> [RoomMessage] { shown.filter(filter) }
 
@@ -81,6 +99,12 @@ extension CompanionInterfaceView {
      Text(crewChatStatusLine).font(.system(size:12)).foregroundStyle(HubTheme.subtext)
     }
     Spacer(minLength:8)
+    Picker("Show",selection:Binding(get:{ meeting.chat.kind },set:{ meeting.chat.kind = $0 })) {
+     Text("Crew").tag(CrewChatHub.Kind.crew)
+     Text("🤖 Bots").tag(CrewChatHub.Kind.bots)
+     Text("Everything").tag(CrewChatHub.Kind.everything)
+    }
+    .pickerStyle(.segmented).labelsHidden().frame(width:260)
     Toggle("Show technical lines",isOn:Binding(get:{ meeting.chat.showTechnical },set:{ meeting.chat.showTechnical = $0 })).toggleStyle(.switch).font(.system(size:12)).foregroundStyle(HubTheme.subtext)
      .accessibilityHint("Shows Switchboard lines, mirrored copies and bot footers")
    }
@@ -134,10 +158,11 @@ extension CompanionInterfaceView {
 
  func crewChatRow(_ message: RoomMessage) -> some View {
   let open = meeting.chat.expanded.contains(message.id)
-  let tint = hubOwnerTint(message.author)
+  let bot = MeetingData.isBot(message.author)
+  let tint = bot ? CrewChatData.botColor(message.author) : hubOwnerTint(message.author)
   return VStack(alignment:.leading,spacing:5) {
    HStack(spacing:8) {
-    Text(MeetingData.speaker(message.author)).font(.system(size:12.5,weight:.bold,design:.rounded)).foregroundStyle(tint)
+    Text(bot ? "🤖 " + String(message.author.dropFirst(6)) : MeetingData.speaker(message.author)).font(.system(size:12.5,weight:.bold,design:.rounded)).foregroundStyle(tint)
     if !message.to.isEmpty { Text("→ \(MeetingData.speaker(message.to))").font(.system(size:12,design:.rounded)).foregroundStyle(HubTheme.subtext) }
     if message.source == "hotline" {
      Text("Hotline").font(.system(size:10.5,weight:.semibold,design:.monospaced)).foregroundStyle(HubTheme.teal)
@@ -148,10 +173,10 @@ extension CompanionInterfaceView {
    }
    Text(crewChatMarkdown(open ? message.text : MeetingData.brief(message.text,limit:320))).font(.system(size:14)).foregroundStyle(HubTheme.text)
     .fixedSize(horizontal:false,vertical:true).textSelection(.enabled)
-   if message.source != "hotline" { PingBadge(id:message.id) }
+   if message.source != "hotline" && !bot { PingBadge(id:message.id) }
   }
   .padding(12).frame(maxWidth:.infinity,alignment:.leading)
-  .background(HubTheme.card,in:RoundedRectangle(cornerRadius:12))
+  .background(bot ? AnyShapeStyle(tint.opacity(0.09)) : AnyShapeStyle(HubTheme.card),in:RoundedRectangle(cornerRadius:12))
   .overlay(alignment:.leading) { Rectangle().fill(tint).frame(width:3).clipShape(RoundedRectangle(cornerRadius:2)) }
   .contentShape(Rectangle())
   .onTapGesture { if MeetingData.isCut(message.text,limit:320) { if open { meeting.chat.expanded.remove(message.id) } else { meeting.chat.expanded.insert(message.id) } } }

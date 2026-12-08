@@ -93,6 +93,9 @@ enum MeetingData {
  // Only comments from the repo owner's own account are shown. The thread is locked to people with write access, but anything
  // else that ever appeared there would not be part of the room, so it is ignored.
  static let trustedLogin = "matthewferreira818"
+ static let botLogin = "github-actions[bot]"
+ static let botTag = "**[Bot · "
+ static func isBot(_ author: String) -> Bool { author.hasPrefix("Bot · ") }
  static let threadPage = "https://github.com/matthewferreira818/hotstuff/issues/15"
  static let url = "https://api.github.com/repos/matthewferreira818/hotstuff/contents/meeting-room/BOARD.md?ref=master"
  static let page = "https://github.com/matthewferreira818/hotstuff/blob/master/meeting-room/BOARD.md"
@@ -169,11 +172,23 @@ enum MeetingData {
  static func parseMessages(_ data: Data) -> [RoomMessage]? {
   guard let rows = (try? JSONSerialization.jsonObject(with:data)) as? [[String:Any]] else { return nil }
   let iso = ISO8601DateFormatter()
-  return rows.compactMap { row in
+  return rows.flatMap { row -> [RoomMessage] in
    guard let id = row["id"] as? Int, let body = row["body"] as? String,
-         let user = row["user"] as? [String:Any], (user["login"] as? String) == trustedLogin else { return nil }
-   let parsed = parseMessage(body:body)
-   return RoomMessage(id:id,author:parsed.author,to:parsed.to,text:parsed.text,date:iso.date(from:(row["created_at"] as? String) ?? ""),url:(row["html_url"] as? String) ?? "")
+         let user = row["user"] as? [String:Any], let login = user["login"] as? String else { return [] }
+   let date = iso.date(from:(row["created_at"] as? String) ?? "")
+   let url = (row["html_url"] as? String) ?? ""
+   if login == trustedLogin {
+    let parsed = parseMessage(body:body)
+    return [RoomMessage(id:id,author:parsed.author,to:parsed.to,text:parsed.text,date:date,url:url)]
+   }
+   // The bot roll call (NB2, 2026-12-08): GitHub's own Actions account may speak ONLY in lines that start "**[Bot · ", one bubble per
+   // line. Everything else it posts stays hidden, so nobody can fake a crew member through a workflow.
+   guard login == botLogin else { return [] }
+   let lines = body.replacingOccurrences(of:"\r\n",with:"\n").components(separatedBy:"\n").filter { $0.hasPrefix(botTag) }
+   return lines.prefix(99).enumerated().map { i,line in
+    let parsed = parseMessage(body:line)
+    return RoomMessage(id:id * 100 + i,author:parsed.author,to:parsed.to,text:parsed.text,date:date,url:url)
+   }
   }
  }
 

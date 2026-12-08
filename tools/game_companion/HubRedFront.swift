@@ -29,6 +29,7 @@ enum RedFront {
   Tab(id:"crew",name:"Team",home:.jobs,key:"4"),
   Tab(id:"mac",name:"Mac",home:.shield,key:"5"),
   Tab(id:"memory",name:"Memory",home:.memory,key:"6"),
+  Tab(id:"chat",name:"Chat",home:.meeting,key:"9"),   // the crew chat as a main tab (Matthew, 2026-12-08: "you guys should be using this frequently")
  ]
 
  // Each crew desk gets its own colour and letter, the same every time.
@@ -37,7 +38,11 @@ enum RedFront {
  static let hidden: Set<HubSection> = [.game,.stream,.lab,.realFake,.council,.hacking,.crewStation]
  static func shows(_ section: HubSection) -> Bool { !BaseUnit.red || !hidden.contains(section) }
 
- static func tabID(for section: HubSection) -> String? { section == .stocks ? "robots" : BaseUnit.pad(for:section)?.id }
+ static func tabID(for section: HubSection) -> String? {
+  if section == .stocks { return "robots" }
+  if section == .meeting { return "chat" }
+  return BaseUnit.pad(for:section)?.id
+ }
 
  static func crewColor(_ name: String) -> Color {
   switch name {
@@ -169,7 +174,7 @@ extension CompanionInterfaceView {
 
  func redTab(_ tab: RedFront.Tab) -> some View {
   let on = !basePrivateShowing && RedFront.tabID(for:hub.section) == tab.id
-  return Button { privatePad.lock(); hub.baseDeep = false; hub.baseMore = ""; withAnimation(reduceMotion ? nil : .spring(response:0.42,dampingFraction:0.82)) { hubSelect(tab.home) } } label: {
+  return Button { privatePad.lock(); hub.baseDeep = false; hub.baseMore = ""; if tab.id == "chat" { meeting.tab = 6 }; withAnimation(reduceMotion ? nil : .spring(response:0.42,dampingFraction:0.82)) { hubSelect(tab.home) } } label: {
    Text(tab.name).font(.system(size:13.5,weight:on ? .semibold : .medium))
     .foregroundStyle(on ? Color.white : RedFront.ink.opacity(0.72))
     .padding(.horizontal,14).frame(minHeight:34)

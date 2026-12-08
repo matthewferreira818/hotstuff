@@ -1,7 +1,7 @@
 {
  "started": "2026-11-04T16:58:30+00:00",
  "start_cash": 1000.0,
- "cash": 0.0,
+ "cash": 304.39,
  "spy_at_start": 768.4,
  "positions": {
   "LABU": {
@@ -10,13 +10,6 @@
    "fill": 269.0488,
    "peak": 281.575,
    "bought": "2026-12-02T19:22:08+00:00"
-  },
-  "TSLL": {
-   "qty": 36.208079415391424,
-   "avg_entry_price": 12.047,
-   "fill": 12.047,
-   "peak": 12.253,
-   "bought": "2026-12-02T19:22:10+00:00"
   }
  },
  "orders": [
@@ -99,17 +92,22 @@
    "price": 12.047,
    "dollars": 436.2,
    "fee": 0.0
+  },
+  {
+   "time": "2026-12-08T14:44:13+00:00",
+   "symbol": "TSLL",
+   "side": "sell",
+   "status": "filled",
+   "qty": 36.208079,
+   "price": 8.4066,
+   "dollars": 304.39,
+   "fee": 0.0
   }
  ],
  "deposited": 1000.0,
  "spy_units": 1.3014055179593962,
  "deposits": [],
  "events": [
-  {
-   "time": "2026-11-11T20:08:19+00:00",
-   "kind": "start",
-   "text": "Checking 34 every 10 seconds."
-  },
   {
    "time": "2026-11-11T20:08:20+00:00",
    "kind": "quiet",
@@ -304,6 +302,11 @@
    "time": "2026-12-04T20:00:59+00:00",
    "kind": "quiet",
    "text": "Checked 34. Holding steady."
+  },
+  {
+   "time": "2026-12-08T14:44:13+00:00",
+   "kind": "start",
+   "text": "Checking 34 every 10 seconds."
   }
  ],
  "bench_units": 1.3014055179593962

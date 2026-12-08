@@ -19,6 +19,10 @@ struct PrivatePadConfig: Decodable {
  // Accounts she may use one day (Matthew, 2026-12-08: "add a accounts area, so she can eventually post"). Names and status only:
  // a password, key or token is NEVER stored here. Connecting one is Matthew's own step, outside this file.
  let accounts: [PadAccount]?
+ // Optional helper script (path under the home folder). Each line you send goes to it first; it answers with JSON
+ // {"handled": true|false, "reply": "..."}. Handled = the reply is shown and the model is not asked. The script holds a short,
+ // fixed list of safe Mac actions (open an app, find a file...): the code decides, never the model. Missing = chat only.
+ let helper: String?
 
  static var fileURL: URL { FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Claude/friday-private/helm-pad.json") }
  static func load() -> PrivatePadConfig? {
@@ -158,10 +162,41 @@ struct PrivatePadStatus {
   lines.append(PadLine(mine:true,text:said))
   saveHistory()
   Task {
-   let reply = await PrivatePadModel.ask(model:model,prompt:said)
+   let helper = self.config?.helper
+   let done = await PrivatePadModel.helperReply(helper,line:said)
+   let reply: String
+   if let done { reply = done } else { reply = await PrivatePadModel.ask(model:model,prompt:said) }
    await MainActor.run {
     guard self.unlocked else { return }   // locked while she was thinking: drop it, don't show it later
     self.lines.append(PadLine(mine:false,text:reply)); self.thinking = false; self.saveHistory(); self.speakingUntil = Date().addingTimeInterval(min(8,max(2,Double(reply.count) * 0.05)))
+   }
+  }
+ }
+
+ // The helper script, if helm-pad.json names one. It is run directly (no shell), with the line as one argument, and only when
+ // the file is a plain file of yours that nobody else can write. Nil = not handled, so the line goes to the model.
+ nonisolated static func helperReply(_ helper: String?,line: String) async -> String? {
+  guard let helper, !helper.isEmpty, !helper.contains("..") else { return nil }
+  let url = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(helper)
+  guard let attrs = try? FileManager.default.attributesOfItem(atPath:url.path),
+        attrs[.type] as? FileAttributeType == .typeRegular,
+        (attrs[.ownerAccountID] as? NSNumber)?.uint32Value == getuid(),
+        let mode = (attrs[.posixPermissions] as? NSNumber)?.intValue, mode & 0o022 == 0 else { return nil }
+  return await withCheckedContinuation { (done: CheckedContinuation<String?,Never>) in
+   DispatchQueue.global(qos:.userInitiated).async {
+    let task = Process()
+    task.executableURL = URL(fileURLWithPath:"/usr/bin/python3")
+    task.arguments = ["-I",url.path,line]
+    let out = Pipe()
+    task.standardOutput = out; task.standardError = FileHandle.nullDevice; task.standardInput = FileHandle.nullDevice
+    guard (try? task.run()) != nil else { done.resume(returning:nil); return }
+    let killer = DispatchWorkItem { if task.isRunning { task.terminate() } }
+    DispatchQueue.global().asyncAfter(deadline:.now() + 75,execute:killer)
+    let data = out.fileHandleForReading.readDataToEndOfFile()
+    task.waitUntilExit(); killer.cancel()
+    guard let json = try? JSONSerialization.jsonObject(with:data) as? [String: Any], json["handled"] as? Bool == true,
+          let reply = json["reply"] as? String, !reply.isEmpty else { done.resume(returning:nil); return }
+    done.resume(returning:String(reply.prefix(1200)))
    }
   }
  }

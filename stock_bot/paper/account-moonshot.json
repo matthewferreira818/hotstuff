@@ -1,16 +1,9 @@
 {
  "started": "2026-11-04T16:58:30+00:00",
  "start_cash": 1000.0,
- "cash": 0.0,
+ "cash": 387.5,
  "spy_at_start": 768.4,
  "positions": {
-  "LABU": {
-   "qty": 1.6212673404428746,
-   "avg_entry_price": 269.0488,
-   "fill": 269.0488,
-   "peak": 281.575,
-   "bought": "2026-12-02T19:22:08+00:00"
-  },
   "RGTI": {
    "qty": 29.043544802857127,
    "avg_entry_price": 10.4805,
@@ -118,6 +111,16 @@
    "qty": 29.043545,
    "price": 10.4805,
    "dollars": 304.39,
+   "fee": 0.0
+  },
+  {
+   "time": "2026-12-08T14:54:57+00:00",
+   "symbol": "LABU",
+   "side": "sell",
+   "status": "filled",
+   "qty": 1.621267,
+   "price": 239.0108,
+   "dollars": 387.5,
    "fee": 0.0
   }
  ],

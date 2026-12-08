@@ -320,9 +320,11 @@ extension CompanionInterfaceView {
   }()
   return baseRoom("\(title)'s office",brief:brief,action:("Lock",{ model.lock() }),
                   more:[("open her folder",{ if let c = model.config { NSWorkspace.shared.open(c.folderURL) } }),("refresh",{ model.reload() })],wide:true) {
-   HStack(alignment:.top,spacing:10) {
-    baseTile("training",s.progress ?? "no log yet",(s.logAt.map { "log updated \(crewChatTime($0))" } ?? "no log in her folder") + " · on this Mac")
-    baseTile("saves",String(s.checkpoints),s.checkpoint.map { "newest: \($0.name)" } ?? "none yet")
+   if !live || s.progress != nil {   // once she is live, "training: no log yet" is only noise
+    HStack(alignment:.top,spacing:10) {
+     baseTile("training",s.progress ?? "no log yet",(s.logAt.map { "log updated \(crewChatTime($0))" } ?? "no log in her folder") + " · on this Mac")
+     baseTile("saves",String(s.checkpoints),s.checkpoint.map { "newest: \($0.name)" } ?? "none yet")
+    }
    }
    privatePadAccounts
    if !model.note.isEmpty {

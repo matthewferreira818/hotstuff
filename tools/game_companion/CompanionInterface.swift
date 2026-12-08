@@ -8,6 +8,9 @@ struct CompanionInterfaceView: View {
  @StateObject var live = LiveBuddy()
  @StateObject var clips = TwitchClips()
  @StateObject var hub = HubModel()
+ @ObservedObject var redDM = FridayDM.shared            // the red front's Friday box redraws on new replies
+ @ObservedObject var redDraft = FridayMeModel.shared     // ...and when its draft changes (no double sends)
+ @Namespace var redTabSpace   // the red front's sliding tab pill (HubRedFront.swift)
  @ObservedObject var privatePad = PrivatePadModel.shared
  // The mac room redraws when Guard's checks finish (Matthew, 2026-12-08: "mac check isnt working": it ran, the screen never updated).
  @ObservedObject var guardWatch = GuardHub.shared

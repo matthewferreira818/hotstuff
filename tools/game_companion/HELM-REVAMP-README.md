@@ -75,3 +75,11 @@ Matthew: "inside the tabs are crowded ... make me the most effective, ready to u
   on his Mac only; it holds the pad's label and which private folder it watches, so this public code never names the project).
   Opens only after Touch ID or the Mac password (macOS asks), locks again when he leaves the room. Read-only inside: newest
   checkpoint, newest log's progress line and last sample. No file = the old taped "reserved" pad. HubPrivatePad.swift.
+
+## Red front (branch helm/red-front, 2026-12-08)
+- **What:** Matthew's own black-and-red design, mixed from his picks: Friday's orb in the middle (slow breathing, soft ripples, toned-down glow), frosted tiles on both sides: status (Mac checks, daily jobs, what needs you), the Crew of 5 (dots from their newest posts), the practice stock robots vs just holding SPY (crypto and benchmark-less robots left out and said so; oldest reading shown), and "while you were away" (needs-you first, then the crew's newest posts). Top tabs: Home, Friday, Money, Robots, Team, Mac, Memory, key (⌘ numbers match the base unit's pads; Robots ⌘8). Tiles fade in; the red tab pill slides. Grows with the window (side tiles ~a quarter of the width each; the crew list shows what each one is doing when wide).
+- **Files:** HubRedFront.swift (new, in rebuild.sh SOURCES); Hub.swift (hub.redFront, default true), HubShell.swift (hubShell picks it), HubBaseUnit.swift ("Red look" button), CompanionInterface.swift (observes FridayDM/FridayMeModel for the box; tab namespace).
+- **Sends nothing new:** the box sends a PRIVATE message (same inbox as the friday room); Talk is the same button; "Tune with Friday" only types a draft. Other tabs show the same real room pages.
+- **ROLLBACK:** "Base unit" (top bar) brings back the pads look (`hub.redFront` = false). Or revert the branch / restore the backup zip.
+- **Tested:** -Onone compile of all sources; test copy (app ID local.mattyb.helmred, background) at 900x640 with real data. An independent review found 7 bugs (double send, Bitcoin mixed into the SPY total, green "nothing needs you" before loading, unknown Mac checks shown as safe, stale robot time, Robots tab highlight, ⌘ numbers); all fixed.
+- **Not tested:** full screen by me (Matthew looked: "looking good"), Talk in a live session, Reduce Motion, VoiceOver, -O release build, the other tabs' pages in the red frame.

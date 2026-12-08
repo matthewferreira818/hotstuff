@@ -117,6 +117,8 @@ extension CompanionInterfaceView {
    baseBarButton("",icon:"slider.horizontal.3") { c.showPanel = true }
     .keyboardShortcut(",",modifiers:.command)
     .accessibilityLabel("Settings").help("Settings (Command-comma)")
+   baseBarButton(hub.compact ? "" : "Red look",icon:"sparkles") { hub.redFront = true }
+    .accessibilityLabel("Switch to the red look").help("The red Helm: Friday in the middle, tiles on the sides")
    baseBarButton(hub.compact ? "" : "Classic",icon:"arrow.uturn.backward") { hub.baseUnit = false }
     .accessibilityLabel("Switch to the classic Helm").help("Go back to the old Helm look. Switch back from More > Base unit.")
   }

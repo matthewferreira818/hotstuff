@@ -127,6 +127,8 @@ enum HubSection: Int, CaseIterable, Identifiable {
  @Published var simple = UserDefaults.standard.object(forKey:"hub.simple") as? Bool ?? true { didSet { UserDefaults.standard.set(simple,forKey:"hub.simple") } }
  // Base unit (2026-12-08): the dark "hardware" Helm with pads, a big screen and Friday on the right. The default; "Classic" brings back Simple/Advanced.
  @Published var baseUnit = UserDefaults.standard.object(forKey:"hub.baseUnit") as? Bool ?? true { didSet { UserDefaults.standard.set(baseUnit,forKey:"hub.baseUnit") } }
+ // Red front (2026-12-08): Matthew's black-and-red design: Friday's orb in the middle, glass tiles on the sides. The default; "Base unit" switches back.
+ @Published var redFront = UserDefaults.standard.object(forKey:"hub.redFront") as? Bool ?? true { didSet { UserDefaults.standard.set(redFront,forKey:"hub.redFront") } }
  // Base unit rooms: false = the pad's calm front page, true = a full page opened from "more:". baseMore = an extra the front unfolded.
  @Published var baseDeep = false
  @Published var baseMore = ""

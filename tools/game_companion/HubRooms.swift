@@ -277,17 +277,16 @@ extension CompanionInterfaceView {
   return (money.isEmpty ? "$0" : money,"\(s.month.orders) order\(s.month.orders == 1 ? "" : "s") in 30 days · " + when + "from Stripe" + (s.testMode ? " (test mode)" : ""))
  }
 
- // The Crew of 5 (crew-roster.md, 2026-11-10). Newest room post per desk; parked chats never show here.
+ // The crew today (Matthew, 2026-12-08: only Friday, NB2 and New beginning; Roxy and LC-Pixels are retired).
+ // Newest room post per desk; parked chats never show here. The name "Five" is history: the count is taken from this list.
  var baseCrewFive: [(name: String,what: String,at: Date?)] {
   func newest(_ match: (String) -> Bool) -> RoomMessage? {
    meeting.messages.filter { match($0.author) }.max { ($0.date ?? .distantPast) < ($1.date ?? .distantPast) }
   }
   let desks: [(String,(String) -> Bool)] = [
    ("Friday",{ $0.hasPrefix("Friday") }),
-   ("Roxy",{ $0.hasPrefix("Roxy") || $0.hasPrefix("GPT") }),
    ("NB2",{ $0.contains("NB2") }),
    ("New beginning",{ $0.localizedCaseInsensitiveContains("New beginning") }),
-   ("LC-Pixels",{ $0.contains("LC-Pixels") }),
   ]
   return desks.map { desk in
    if desk.0 == "Friday" && live.running { return (desk.0,"live with you now",Date()) }
@@ -329,7 +328,7 @@ extension CompanionInterfaceView {
    HStack(alignment:.top,spacing:10) {
     baseTile("earned · 30 days",money.value,money.foot)
     baseTile("emails sent",ledger.emailed.map { String($0) } ?? "unknown",ledger.emailed == nil ? "couldn't read the send logs on this Mac" : "all time · from the send logs on this Mac")
-    baseTile("crew active today","\(fresh) of 5",meeting.messages.isEmpty ? "loading the crew's messages…" : "posted in the last 24 h · from the crew's messages")
+    baseTile("crew active today","\(fresh) of \(crew.count)",meeting.messages.isEmpty ? "loading the crew's messages…" : "posted in the last 24 h · from the crew's messages")
    }
   }
   .onAppear { EcsLedgerModel.shared.load() }
@@ -413,7 +412,7 @@ extension CompanionInterfaceView {
   let working = crew.filter { ($0.at.map { Date().timeIntervalSince($0) < CrewData.workingWindow }) ?? false }.count
   let brief: String = {
    if meeting.messages.isEmpty { return meeting.loading ? "Reading the crew's messages…" : "The crew's messages haven't loaded yet." }
-   let w = working == 0 ? "Nobody posted in the last 30 minutes." : "\(working) of 5 posted in the last 30 minutes."
+   let w = working == 0 ? "Nobody posted in the last 30 minutes." : "\(working) of \(crew.count) posted in the last 30 minutes."
    return approvals == 0 ? w : w + " \(approvals == 1 ? "One thing waits" : "\(approvals) things wait") on you."
   }()
   return baseRoom("Who's doing what?",brief:brief,action:approvals > 0 ? ("Go to today",{ hub.baseDeep = false; hubSelect(.home) }) : nil,

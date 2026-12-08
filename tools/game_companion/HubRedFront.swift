@@ -260,7 +260,11 @@ extension CompanionInterfaceView {
    .frame(width:geo.size.width,height:geo.size.height)
   }
   .padding(.horizontal,hub.compact ? 12 : (hub.width > 1500 ? 36 : 24)).padding(.bottom,hub.compact ? 12 : 22).padding(.top,6)
-  .onAppear { EcsLedgerModel.shared.load(); FridayDM.shared.start() }
+  .onAppear {
+   EcsLedgerModel.shared.load(); FridayDM.shared.start()
+   // The Mac check runs by itself once per launch (read-only: FileVault, firewall, Gatekeeper, SIP, updates, startup items, apps online).
+   if guardWatch.results.isEmpty && !guardWatch.checking { Task { await guardWatch.runChecks() } }
+  }
  }
 
  func redTileTitle(_ text: String) -> some View {
@@ -317,6 +321,7 @@ extension CompanionInterfaceView {
      Text(crewChatTime(reply.at) + " · private, only on this Mac").font(.system(size:11)).foregroundStyle(RedFront.sub).padding(.leading,4)
     }
     redAskBar
+    redQuickJobsRow
     if !redDraft.draft.isEmpty && redSentNote.isEmpty {
      Text("Return sends it to Friday privately.").font(.system(size:11)).foregroundStyle(RedFront.sub).padding(.leading,18)
     } else if !redSentNote.isEmpty {
@@ -375,19 +380,24 @@ extension CompanionInterfaceView {
   let failing = newest.values.filter { $0.isFailing }.count
   let needs: Int? = (meeting.threadFailed || meeting.messages.isEmpty) ? nil : deckOkCards.count
   return VStack(alignment:.leading,spacing:10) {
-   redTileTitle("Status")
+   HStack {
+    redTileTitle("Status")
+    Spacer()
+    Button { hub.baseDeep = false; hubSelect(.shield) } label: { Text("Mac room →").font(.system(size:11,weight:.medium)).foregroundStyle(RedFront.red) }
+     .buttonStyle(.plain)
+   }
    redStatusLine(g.locked ? RedFront.warn : (g.results.isEmpty ? RedFront.sub : (shield.verdict == .warn ? RedFront.warn : (shield.verdict == .ok ? RedFront.good : RedFront.sub))),
-                 g.locked ? "Lockdown is on" : (g.results.isEmpty ? "Mac not checked yet" : (shield.verdict == .warn ? "Mac needs a look" : (shield.verdict == .ok ? "Mac safe" : "Mac: some checks couldn't be read"))))
+                 g.locked ? "Lockdown is on" : (g.results.isEmpty ? (g.checking ? "Checking your Mac…" : "Mac not checked yet") : (shield.verdict == .warn ? "Mac needs a look" : (shield.verdict == .ok ? "Mac safe" : "Mac: some checks couldn't be read"))))
    redStatusLine(ventures.runs == nil ? RedFront.sub : (failing == 0 ? RedFront.good : RedFront.warn),
                  ventures.runs == nil ? (ventures.failed ? "Daily jobs: couldn't reach GitHub" : "Daily jobs: loading…") : (failing == 0 ? "Daily jobs all passing" : "\(failing) daily job\(failing == 1 ? "" : "s") failing"))
    redStatusLine(needs == nil ? RedFront.sub : (needs == 0 ? RedFront.good : RedFront.red),
                  needs == nil ? (meeting.threadFailed ? "Can't see what needs you" : "Checking what needs you…") : (needs == 0 ? "Nothing needs you" : "\(needs!) thing\(needs == 1 ? " needs" : "s need") you"))
+   ForEach(redFailingRuns.prefix(3)) { run in redFailedJobRow(run) }
   }
+  .onChange(of:(ventures.runs ?? []).map { $0.name + $0.status + $0.conclusion + $0.url }) { _,_ in redSyncFixer() }
   .frame(maxWidth:.infinity,alignment:.leading)
   .padding(16).redGlass()
-  .contentShape(RoundedRectangle(cornerRadius:22))
-  .onTapGesture { hub.baseDeep = false; hubSelect(.shield) }
-  .help("Open the Mac room")
+
  }
 
  func redStatusLine(_ color: Color,_ text: String) -> some View {
@@ -559,5 +569,191 @@ extension CompanionInterfaceView {
   }
   .padding(.vertical,4)
   .accessibilityElement(children:.combine)
+ }
+}
+
+// MARK: fixing a failed daily job (red front, 2026-12-08: Matthew picked "fix buttons on problems")
+
+// Why each failed daily job failed (the failing step, read from GitHub), and the Re-run button's state.
+// Re-run asks GitHub to run the failed part of that run again, through Matthew's own `gh` login on this Mac (argument array, no shell).
+// It only repeats a job he already runs every day; it never edits anything. A job that posts (ECS daily post) posts its normal daily card.
+@MainActor final class RedJobFixer: ObservableObject {
+ static let shared = RedJobFixer()
+ @Published var why: [String:String] = [:]        // run id -> "failed at: <step>"
+ @Published var state: [String:String] = [:]      // run id -> "re-running…" / "started" / error words
+ private var asked: Set<String> = []
+
+ // Jobs that post, publish or send. GitHub re-runs a whole job, not just the failed step, so a re-run could post the same thing twice
+ // (review, 2026-12-08). These get "Ask Friday" only: she checks what already went out before trying again.
+ static func posts(_ run: AutomationRun) -> Bool {
+  let n = run.name.lowercased()
+  return ["post","tweet","publish","pin","push","send","outreach","buffer","tiktok","instagram","facebook","story","reel"].contains { n.contains($0) }
+ }
+
+ static func runID(_ run: AutomationRun) -> String? {
+  guard let id = run.url.split(separator:"/").last.map(String.init), Int(id) != nil else { return nil }
+  return id
+ }
+
+ func explain(_ run: AutomationRun) {
+  guard let id = Self.runID(run), !asked.contains(id) else { return }
+  asked.insert(id)
+  Task {
+   guard let r = await GitHubRead.get("/actions/runs/\(id)/jobs",token:nil), r.status == 200,
+         let json = try? JSONSerialization.jsonObject(with:r.body) as? [String:Any], let jobs = json["jobs"] as? [[String:Any]] else {
+    why[id] = "couldn't read why from GitHub"; asked.remove(id); return
+   }
+   let steps = jobs.flatMap { ($0["steps"] as? [[String:Any]]) ?? [] }.filter { ($0["conclusion"] as? String) == "failure" }.compactMap { $0["name"] as? String }
+   why[id] = steps.isEmpty ? "failed (no failing step named)" : "failed at: " + steps.joined(separator:", ")
+  }
+ }
+
+ var canRerun: Bool { FileManager.default.isExecutableFile(atPath:GitHubRead.ghPath) }
+ func busy(_ id: String) -> Bool { state[id].map { $0 == "re-running…" || $0.hasPrefix("started") } ?? false }
+
+ // Called with the runs that are failing right now: a run that stopped failing loses its old words, so a new failure is read fresh.
+ func forget(except failingIDs: Set<String>) {
+  for id in Set(state.keys).union(why.keys).union(asked) where !failingIDs.contains(id) { state[id] = nil; why[id] = nil; asked.remove(id) }
+ }
+ // A re-run that failed again (GitHub says it's completed and failed again after we started it): read the new reason.
+ // Only after GitHub showed the re-run actually running, so the old "failed" row read before it started doesn't count.
+ private var sawRunning: Set<String> = []
+ func sync(failing: Set<String>,running: Set<String>) {
+  forget(except:failing.union(running))
+  sawRunning.formUnion(running.filter { state[$0]?.hasPrefix("started") == true })
+  for id in failing where sawRunning.contains(id) {
+   sawRunning.remove(id); state[id] = "re-ran and failed again"; why[id] = nil; asked.remove(id)
+  }
+ }
+
+ func rerun(_ run: AutomationRun,then refresh: @escaping () async -> Void) {
+  guard let id = Self.runID(run), canRerun, !Self.posts(run), !busy(id) else { return }
+  state[id] = "re-running…"
+  let args = ["run","rerun",id,"--failed","-R","\(MeetingData.owner)/\(MeetingData.repo)"]
+  Task.detached {
+   let p = Process()
+   p.executableURL = URL(fileURLWithPath:GitHubRead.ghPath)
+   p.arguments = args
+   p.standardInput = FileHandle.nullDevice
+   p.standardOutput = FileHandle.nullDevice
+   let err = Pipe()
+   p.standardError = err
+   var ok = false
+   var words = ""
+   do {
+    try p.run()
+    let data = err.fileHandleForReading.readDataToEndOfFile()
+    p.waitUntilExit()
+    ok = p.terminationStatus == 0
+    words = String(data:data,encoding:.utf8)?.split(separator:"\n").first.map(String.init) ?? ""
+   } catch { words = "couldn't start gh" }
+   let done = ok, message = words
+   await MainActor.run {
+    self.state[id] = done ? "started on GitHub · checking back in a minute" : "didn't start: " + (message.isEmpty ? "GitHub said no" : String(message.prefix(80)))
+   }
+   if done {
+    // Check back a few times: a refresh that's already running skips, and the re-run takes a while.
+    for _ in 0..<4 { try? await Task.sleep(nanoseconds:60_000_000_000); await refresh() }
+   }
+  }
+ }
+}
+
+extension CompanionInterfaceView {
+ // The newest run of each daily job that failed, newest first.
+ var redFailingRuns: [AutomationRun] {
+  var newest: [String:AutomationRun] = [:]
+  for run in ventures.runs ?? [] where (newest[run.name]?.created ?? .distantPast) < (run.created ?? .distantPast) { newest[run.name] = run }
+  return newest.values.filter { $0.isFailing }.sorted { ($0.created ?? .distantPast) > ($1.created ?? .distantPast) }
+ }
+
+ // Keeps the fixer's words honest as the runs list changes (called when the list loads).
+ func redSyncFixer() {
+  guard let runs = ventures.runs else { return }
+  var newest: [String:AutomationRun] = [:]
+  for run in runs where (newest[run.name]?.created ?? .distantPast) < (run.created ?? .distantPast) { newest[run.name] = run }
+  let failing = Set(newest.values.filter { $0.isFailing }.compactMap { RedJobFixer.runID($0) })
+  let running = Set(newest.values.filter { $0.isRunning }.compactMap { RedJobFixer.runID($0) })
+  redFixer.sync(failing:failing,running:running)
+ }
+
+ func redFailedJobRow(_ run: AutomationRun) -> some View {
+  let fixer = redFixer
+  let id = RedJobFixer.runID(run) ?? run.name
+  return VStack(alignment:.leading,spacing:6) {
+   Text(run.name).font(.system(size:13,weight:.semibold)).foregroundStyle(RedFront.ink)
+   Text((fixer.why[id] ?? "reading why…") + (run.created.map { " · \(CrewData.ago($0))" } ?? ""))
+    .font(.system(size:11)).foregroundStyle(RedFront.sub).fixedSize(horizontal:false,vertical:true)
+   if let s = fixer.state[id] {
+    Text(s).font(.system(size:11)).foregroundStyle(s.hasPrefix("didn't") ? RedFront.warn : RedFront.good).fixedSize(horizontal:false,vertical:true)
+   }
+   HStack(spacing:6) {
+    if !RedJobFixer.posts(run) {
+     redMiniButton("Re-run",primary:true) { fixer.rerun(run) { await ventures.refresh(force:true) } }
+      .disabled(!fixer.canRerun || fixer.busy(id))
+      .opacity(fixer.canRerun && !fixer.busy(id) ? 1 : 0.5)
+      .help(fixer.canRerun ? "Runs this job again on GitHub, the same job it runs every day." : "Needs your gh login on this Mac (~/Claude/bin/gh)")
+    }
+    redMiniButton("Ask Friday",primary:RedJobFixer.posts(run)) {
+     redFillDraft("The daily job \"\(run.name)\" failed (\(fixer.why[id] ?? "reason not read yet")). Run: \(run.url). Find out why and fix it, then tell me what you did." + (RedJobFixer.posts(run) ? " It's a posting job: check what already went out today before running anything again, so nothing posts twice." : ""))
+    }
+    .help(RedJobFixer.posts(run) ? "This job posts, so there's no Re-run button (a re-run could post twice). Friday checks what went out first. Types the job into her box; Return sends." : "Types the job into Friday's box. It doesn't send until you press Return.")
+    redMiniButton("Open") { if let u = URL(string:run.url) { NSWorkspace.shared.open(u) } }
+     .help("Opens the run on GitHub in your browser")
+   }
+  }
+  .padding(10)
+  .frame(maxWidth:.infinity,alignment:.leading)
+  .background(RoundedRectangle(cornerRadius:12).fill(Color.white.opacity(0.04)))
+  .overlay(RoundedRectangle(cornerRadius:12).stroke(RedFront.warn.opacity(0.25),lineWidth:1))
+  .onAppear { fixer.explain(run) }
+ }
+
+ func redMiniButton(_ title: String,primary: Bool = false,_ action: @escaping () -> Void) -> some View {
+  Button(action:action) {
+   Text(title).font(.system(size:11.5,weight:.semibold)).foregroundStyle(primary ? Color.white : RedFront.ink)
+    .padding(.horizontal,10).frame(minHeight:26)
+    .background(Capsule().fill(primary ? AnyShapeStyle(LinearGradient(colors:[RedFront.redHi,RedFront.redLo],startPoint:.top,endPoint:.bottom)) : AnyShapeStyle(Color.white.opacity(0.08))))
+    .contentShape(Capsule())
+  }
+  .buttonStyle(.plain)
+ }
+
+ // MARK: quick jobs: one tap types a job into Friday's box (Return sends it). Built from what's really going on right now.
+
+ var redQuickJobs: [(String,String)] {
+  var jobs: [(String,String)] = []
+  let failing = redFailingRuns
+  if !failing.isEmpty {
+   jobs.append(("Fix the failing jobs","These daily jobs are failing: \(failing.map { $0.name }.joined(separator:", ")). Find out why, fix what you can, and tell me what needs me."))
+  }
+  if !meeting.threadFailed && !deckOkCards.isEmpty { jobs.append(("What needs me?","Go through what's waiting on me right now and tell me what each one needs, most important first.")) }
+  let robots = stocks.all.compactMap { $0 }.filter { $0.spyValue > 0 }
+  if robots.contains(where: { $0.vsHolding < 0 }) { jobs.append(("Tune the robots","Let's tune the practice robots. Which ones are behind just holding, why, and what one change would you test first?")) }
+  jobs.append(("Plan my day","Plan my day: what should I do first to get closer to the first paying client?"))
+  return Array(jobs.prefix(4))
+ }
+
+ // Never wipes what he already typed: a job is added after it.
+ func redFillDraft(_ text: String) {
+  let now = redDraft.draft.trimmingCharacters(in:.whitespacesAndNewlines)
+  redDraft.draft = now.isEmpty ? text : now + "\n\n" + text
+ }
+
+ var redQuickJobsRow: some View {
+  HStack(spacing:8) {
+   ForEach(Array(redQuickJobs.enumerated()),id:\.offset) { _,job in
+    Button { redFillDraft(job.1) } label: {
+     Text(job.0).font(.system(size:12,weight:.medium)).foregroundStyle(RedFront.ink.opacity(0.85))
+      .padding(.horizontal,12).frame(minHeight:28)
+      .background(Capsule().fill(Color.white.opacity(0.06)))
+      .overlay(Capsule().stroke(RedFront.red.opacity(0.25),lineWidth:1))
+      .contentShape(Capsule())
+    }
+    .buttonStyle(.plain)
+    .help("Types this into Friday's box: \"\(job.1)\" It doesn't send until you press Return.")
+   }
+  }
+  .frame(maxWidth:.infinity)
  }
 }

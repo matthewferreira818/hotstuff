@@ -1,13 +1,18 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 249.01,
+ "cash": 0.0,
  "spy_at_start": 777.22,
  "positions": {
   "ABCL": {
    "qty": 22.463837532330686,
    "avg_entry_price": 11.7803,
    "fill": 11.6917
+  },
+  "LYFT": {
+   "qty": 16.224406756951137,
+   "avg_entry_price": 15.3479,
+   "fill": 15.2252
   }
  },
  "orders": [
@@ -1978,6 +1983,16 @@
    "status": "filled",
    "qty": 17.75021,
    "price": 14.1408,
+   "dollars": 249.01,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-08T17:05:14+00:00",
+   "symbol": "LYFT",
+   "side": "buy",
+   "status": "filled",
+   "qty": 16.224407,
+   "price": 15.2252,
    "dollars": 249.01,
    "fee": 1.99
   }

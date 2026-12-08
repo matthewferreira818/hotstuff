@@ -455,6 +455,8 @@ struct RunicConstellation: View {
  let time: Double
  let state: OrbState
  let size: CGFloat
+ // The second look (the private pad's): same constellation in lavender and silver, stars drawn as a crescent moon instead of a loop.
+ var crescent = false
 
  static let runes = Array("ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ").map(String.init)
  static let count = 18
@@ -466,6 +468,21 @@ struct RunicConstellation: View {
   let ta: Double = a + sin(x * 5.17) * 0.9
   let tr: Double = 0.20 + 0.52 * abs(sin(x * 78.233))
   return (a: a,r: r,ta: ta,tr: tr,p: abs(sin(x * 3.71)) * 6.28)
+ }
+ // The crescent: 9 stars on the outer arc, 9 back along the inner arc, so the loop traces a moon opening to the right.
+ static let moon: [(a: Double,r: Double,ta: Double,tr: Double,p: Double)] = (0..<count).map { i in
+  var x: Double, y: Double
+  if i < 9 {
+   let phi: Double = .pi / 3 + Double(i) / 8 * (4 * .pi / 3)
+   x = cos(phi) * 0.72; y = sin(phi) * 0.72
+  } else {
+   let start: Double = 277.4 * .pi / 180, span: Double = 195.2 * .pi / 180
+   let psi: Double = start - Double(i - 9 + 1) / 10 * span
+   x = 0.28 + cos(psi) * 0.625; y = sin(psi) * 0.625
+  }
+  let a: Double = atan2(y,x), r: Double = hypot(x,y)
+  let k = Double(i)
+  return (a: a,r: r,ta: a + sin(k * 5.17) * 0.9,tr: 0.20 + 0.52 * abs(sin(k * 78.233)),p: abs(sin(k * 3.71)) * 6.28)
  }
  static let web: [(Int,Int)] = (0..<count).flatMap { i in [(i,(i + 5) % count),(i,(i + 8) % count)] }
  static let dust: [(x: Double,y: Double,p: Double)] = (0..<60).map { i in
@@ -482,9 +499,9 @@ struct RunicConstellation: View {
    let listen: Double = m.teal
    let think: Double = m.think
    let talk: Double = m.talk
-   let rose = Color(red:0.93,green:0.58,blue:0.55)
-   let gold = Color(red:0.98,green:0.80,blue:0.70)
-   let ember = Color(red:0.62,green:0.16,blue:0.20)
+   let rose = crescent ? Color(red:0.78,green:0.66,blue:1.0) : Color(red:0.93,green:0.58,blue:0.55)
+   let gold = crescent ? Color(red:0.90,green:0.88,blue:1.0) : Color(red:0.98,green:0.80,blue:0.70)
+   let ember = crescent ? Color(red:0.32,green:0.18,blue:0.55) : Color(red:0.62,green:0.16,blue:0.20)
 
    func disc(_ p: CGPoint,_ r: Double,_ color: Color,_ alpha: Double) {
     guard r > 0, alpha > 0.002 else { return }
@@ -557,7 +574,7 @@ struct RunicConstellation: View {
    let n = RunicConstellation.count
    var pts: [CGPoint] = []
    var bright: [Double] = []
-   for (i,s) in RunicConstellation.stars.enumerated() {
+   for (i,s) in (crescent ? RunicConstellation.moon : RunicConstellation.stars).enumerated() {
     let drift: Double = m.flowPhase * 0.10
     let a: Double = s.a + (s.ta - s.a) * think + drift
     let r: Double = R * (s.r + (s.tr - s.r) * think) * (1 + 0.03 * sin(time * 0.8 + s.p))
@@ -608,5 +625,22 @@ struct RunicConstellation: View {
   }
   .allowsHitTesting(false)
   .accessibilityHidden(true)
+ }
+}
+
+// The runic constellation on its own, with its own clock and motion state, for places outside Friday's orb (the private pad).
+struct PadOrb: View {
+ var state: OrbState
+ var size: CGFloat = 120
+ @StateObject private var dynamics = OrbDynamics()
+ @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+ var body: some View {
+  TimelineView(.animation(minimumInterval:1.0 / 20.0,paused:reduceMotion)) { tl in
+   let t = tl.date.timeIntervalSinceReferenceDate
+   let m = dynamics.step(t:t,state:state,level:state == .speaking ? 0.55 + 0.35 * abs(sin(t * 7)) : 0,moves:!reduceMotion)
+   RunicConstellation(m:m,time:reduceMotion ? 0 : t,state:state,size:size,crescent:true)
+  }
+  .frame(width:size * 1.7,height:size * 1.5)
  }
 }

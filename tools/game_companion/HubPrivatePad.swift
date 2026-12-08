@@ -90,6 +90,8 @@ struct PrivatePadStatus {
  @Published var lines: [PadLine] = []   // this chat only, in memory; wiped on lock
  @Published var draft = ""
  @Published var thinking = false
+ // The pad orb shows "speaking" for a moment after a reply arrives, longer for longer replies.
+ @Published var speakingUntil = Date.distantPast
 
  // File reads happen off the main thread, so the window never waits on the disk.
  func reload() {
@@ -117,7 +119,7 @@ struct PrivatePadStatus {
   }
  }
 
- func lock() { unlocked = false; open = false; lines = []; draft = ""; thinking = false }
+ func lock() { unlocked = false; open = false; lines = []; draft = ""; thinking = false; speakingUntil = .distantPast }
 
  func send() {
   let said = draft.trimmingCharacters(in:.whitespacesAndNewlines)
@@ -128,7 +130,7 @@ struct PrivatePadStatus {
    let reply = await PrivatePadModel.ask(model:model,prompt:said)
    await MainActor.run {
     guard self.unlocked else { return }   // locked while she was thinking: drop it, don't show it later
-    self.lines.append(PadLine(mine:false,text:reply)); self.thinking = false
+    self.lines.append(PadLine(mine:false,text:reply)); self.thinking = false; self.speakingUntil = Date().addingTimeInterval(min(8,max(2,Double(reply.count) * 0.05)))
    }
   }
  }
@@ -227,6 +229,8 @@ extension CompanionInterfaceView {
   let model = privatePad
   let who = model.config?.name.lowercased() ?? "her"
   return baseThing {
+   PadOrb(state:model.thinking ? .thinking : (model.speakingUntil > Date() ? .speaking : .idle))
+    .frame(maxWidth:.infinity)
    if model.lines.isEmpty {
     Text("say hi. this chat disappears when the pad locks.").font(.system(size:12.5)).foregroundStyle(BaseUnit.sub)
    }

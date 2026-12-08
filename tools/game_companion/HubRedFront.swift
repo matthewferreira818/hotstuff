@@ -112,9 +112,9 @@ extension CompanionInterfaceView {
    .onAppear { hub.compact = geo.size.width < 900; hub.width = geo.size.width }
    .onChange(of:geo.size.width) { _,width in hub.compact = width < 900; hub.width = width }
    .sheet(isPresented:$hub.jumpPresented) { hubJumpSheet }
-   .onChange(of:hub.section) { _,_ in privatePad.lock() }   // leaving her room locks it again
-   .onChange(of:live.running) { _,on in if on { privatePad.lock() } }   // voice shares the screen: lock first
-   .onChange(of:c.listening) { _,on in if on { privatePad.lock() } }
+   .onChange(of:hub.section) { _,_ in privatePad.close() }   // leaving her room hides it (stays unlocked)
+   .onChange(of:live.running) { _,on in if on { privatePad.close() } }   // voice shares the screen: hide first
+   .onChange(of:c.listening) { _,on in if on { privatePad.close() } }
   }
   .background(RedFront.bg)
   .preferredColorScheme(.dark)
@@ -138,7 +138,7 @@ extension CompanionInterfaceView {
 
  var redTopBar: some View {
   HStack(spacing:hub.compact ? 6 : 10) {
-   Button { privatePad.lock(); hub.baseDeep = false; hubSelect(.home) } label: {
+   Button { privatePad.close(); hub.baseDeep = false; hubSelect(.home) } label: {
     HStack(alignment:.firstTextBaseline,spacing:8) {
      Text("H").font(.system(size:26,weight:.heavy)).foregroundStyle(RedFront.red)
      if !hub.compact { Text("THE HELM").font(.system(size:12,weight:.semibold)).tracking(5).foregroundStyle(RedFront.ink.opacity(0.85)) }
@@ -174,7 +174,7 @@ extension CompanionInterfaceView {
 
  func redTab(_ tab: RedFront.Tab) -> some View {
   let on = !basePrivateShowing && RedFront.tabID(for:hub.section) == tab.id
-  return Button { privatePad.lock(); hub.baseDeep = false; hub.baseMore = ""; if tab.id == "chat" { meeting.tab = 6 }; withAnimation(reduceMotion ? nil : .spring(response:0.42,dampingFraction:0.82)) { hubSelect(tab.home) } } label: {
+  return Button { privatePad.close(); hub.baseDeep = false; hub.baseMore = ""; if tab.id == "chat" { meeting.tab = 6 }; withAnimation(reduceMotion ? nil : .spring(response:0.42,dampingFraction:0.82)) { hubSelect(tab.home) } } label: {
    Text(tab.name).font(.system(size:13.5,weight:on ? .semibold : .medium))
     .foregroundStyle(on ? Color.white : RedFront.ink.opacity(0.72))
     .padding(.horizontal,14).frame(minHeight:34)

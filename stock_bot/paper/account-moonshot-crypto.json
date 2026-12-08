@@ -1,17 +1,9 @@
 {
  "started": "2026-11-04T16:58:34+00:00",
  "start_cash": 1000.0,
- "cash": 359.65,
+ "cash": 752.58,
  "spy_at_start": 768.43,
- "positions": {
-  "PEPE24478-USD": {
-   "qty": 108004306.87137637,
-   "avg_entry_price": 3.32996e-06,
-   "fill": 3.31331e-06,
-   "peak": 3.83e-06,
-   "bought": "2026-12-06T12:28:20+00:00"
-  }
- },
+ "positions": {},
  "orders": [
   {
    "time": "2026-11-05T08:06:30+00:00",
@@ -222,52 +214,22 @@
    "price": 3.31331e-06,
    "dollars": 359.65,
    "fee": 1.8
+  },
+  {
+   "time": "2026-12-08T07:42:46+00:00",
+   "symbol": "PEPE24478-USD",
+   "side": "sell",
+   "status": "filled",
+   "qty": 108004306.871376,
+   "price": 3.65634e-06,
+   "dollars": 392.93,
+   "fee": 1.97
   }
  ],
  "deposited": 1000.0,
  "spy_units": 1.3013547102533738,
  "deposits": [],
  "events": [
-  {
-   "time": "2026-12-06T18:11:44+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-06T19:13:14+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-06T20:14:47+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-06T21:16:21+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-06T22:17:54+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-06T22:55:37+00:00",
-   "kind": "start",
-   "text": "Checking 19 every 10 seconds."
-  },
-  {
-   "time": "2026-12-06T22:55:37+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
-   "time": "2026-12-06T23:56:51+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
   {
    "time": "2026-12-07T00:57:51+00:00",
    "kind": "quiet",
@@ -425,6 +387,46 @@
   },
   {
    "time": "2026-12-08T03:03:42+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-08T03:42:22+00:00",
+   "kind": "start",
+   "text": "Checking 19 every 10 seconds."
+  },
+  {
+   "time": "2026-12-08T03:42:22+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-08T04:43:32+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-08T05:44:44+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-08T06:45:56+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-08T07:42:48+00:00",
+   "kind": "sell",
+   "text": "Sold PEPE24478-USD at 3.656e-06 (+10.4%): stopped climbing"
+  },
+  {
+   "time": "2026-12-08T07:47:16+00:00",
+   "kind": "quiet",
+   "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-08T08:48:31+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
   }

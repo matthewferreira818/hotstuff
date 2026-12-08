@@ -462,9 +462,9 @@ struct RunicConstellation: View {
  static let stars: [(a: Double,r: Double,ta: Double,tr: Double,p: Double)] = (0..<count).map { i in
   let x = Double(i)
   let a: Double = x / Double(count) * 2 * .pi + sin(x * 12.9898) * 0.12
-  let r: Double = 0.78 + 0.06 * sin(x / Double(count) * 4 * .pi + 1)
+  let r: Double = 0.70 + 0.05 * sin(x / Double(count) * 4 * .pi + 1)
   let ta: Double = a + sin(x * 5.17) * 0.9
-  let tr: Double = 0.20 + 0.65 * abs(sin(x * 78.233))
+  let tr: Double = 0.20 + 0.52 * abs(sin(x * 78.233))
   return (a: a,r: r,ta: ta,tr: tr,p: abs(sin(x * 3.71)) * 6.28)
  }
  static let web: [(Int,Int)] = (0..<count).flatMap { i in [(i,(i + 5) % count),(i,(i + 8) % count)] }

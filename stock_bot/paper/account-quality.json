@@ -1,7 +1,7 @@
 {
  "started": "2026-11-05T18:06:16+00:00",
  "start_cash": 1000.0,
- "cash": 313.16,
+ "cash": 127.26,
  "spy_at_start": 735.08,
  "positions": {
   "GOOGL": {
@@ -15,6 +15,10 @@
   "AMZN": {
    "qty": 0.7687349557583235,
    "avg_entry_price": 248.0439
+  },
+  "MSFT": {
+   "qty": 0.3924098114614988,
+   "avg_entry_price": 473.7394
   }
  },
  "orders": [
@@ -206,6 +210,16 @@
    "qty": 0.409507,
    "price": 415.2493,
    "dollars": 168.06,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-08T16:13:55+00:00",
+   "symbol": "MSFT",
+   "side": "buy",
+   "status": "filled",
+   "qty": 0.39241,
+   "price": 468.6682,
+   "dollars": 185.9,
    "fee": 1.99
   }
  ],

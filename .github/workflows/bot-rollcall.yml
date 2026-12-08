@@ -1,0 +1,35 @@
+name: Bot roll call (crew chat)
+
+# Once a day every bot says one line in the crew chat (Meeting Room, issue 15): what it did today, from real run
+# history and reports only. Plain script, no AI, no secrets (the workflow's own token). Matthew, 2026-12-08: "I just
+# want you all communicating." One comment per day; a re-run the same day doesn't post twice.
+
+on:
+  schedule:
+    - cron: "30 22 * * *"   # 6:30 PM Moncton in winter (7:30 PM in summer), after the stock market closes
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read    # read each bot's run history
+  issues: write    # post the roll call in issue 15
+
+concurrency:
+  group: bot-rollcall
+  cancel-in-progress: false
+
+jobs:
+  rollcall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Self-test
+        run: python tools/crew/rollcall.py --selftest
+      - name: Post the roll call
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/crew/rollcall.py --post

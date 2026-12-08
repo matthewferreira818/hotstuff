@@ -289,19 +289,10 @@ extension CompanionInterfaceView {
     let t = now.timeIntervalSinceReferenceDate
     // Slow breathing (about 6 s a breath) and two soft ripples drifting out. Quiet on purpose: Matthew, "the glow is a bit much".
     let breath = reduceMotion ? 0.5 : (sin(t * 2 * .pi / 6) + 1) / 2
+    // The old red glow and ripple rings were removed (2026-12-08): the runic orb has its own glow and ring, and the old glow was
+    // clipped flat at the top in full screen.
     ZStack {
-     Circle().fill(RadialGradient(colors:[RedFront.red.opacity(0.10 + 0.05 * breath),RedFront.red.opacity(0.03),.clear],center:.center,startRadius:30,endRadius:170))
-      .frame(width:340,height:340).frame(width:0,height:0)
-     if !reduceMotion {
-      ForEach(0..<2,id:\.self) { i in
-       let phase = (t / 7 + Double(i) / 2).truncatingRemainder(dividingBy:1)
-       Circle().stroke(RedFront.red.opacity(0.22 * (1 - phase)),lineWidth:1)
-        .frame(width:170 + 120 * phase,height:170 + 120 * phase).frame(width:0,height:0)
-      }
-     } else {
-      Circle().stroke(RedFront.red.opacity(0.18),lineWidth:1).frame(width:182,height:182)
-     }
-     FridayOrb(state:state,t:t,level:orbLevel(at:now),size:hub.compact ? 104 : 136,animated:!reduceMotion,showsPicker:false)
+     FridayOrb(state:state,t:t,level:orbLevel(at:now),size:hub.compact ? 150 : 210,animated:!reduceMotion,showsPicker:false)
       .scaleEffect((1 + 0.018 * breath) * (hub.compact ? 1 : redScale))
     }
     .frame(maxWidth:.infinity).frame(height:hub.compact ? 230 : 290 * redScale)   // the glow never sets the column's width

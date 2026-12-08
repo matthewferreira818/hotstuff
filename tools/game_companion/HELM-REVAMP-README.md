@@ -51,4 +51,6 @@ NOT on master. Goes to master only after Matthew's GO and LC-Manager's gate.
 - **ROLLBACK:** "Classic" in the base unit's top bar brings back Simple/Advanced at once (saved as `hub.baseUnit` = false). Or revert the merge, or restore outputs/GameCompanion-backup.zip as above. No saved data changes.
 - **Tested:** -Onone compile of all 98 sources (exit 0); a test copy (own app ID local.mattyb.helmbase, launched in the background) showed home, core and biz with real data, pads and sub-tabs switching.
 - **Not tested:** Talk button in a live session (not pressed: it shares mic and screen with Google), ⌘1-⌘6 keys, the "+" popover, narrow window (compact: 4 pads a row), Classic ↔ Base unit switch round trip, VoiceOver, High contrast, -O release build.
+- **Update note:** the base unit becomes the default for everyone on update (`hub.baseUnit` starts true), so the old Simple default is skipped until "Classic" is pressed. Matthew chose this look.
+- **Review fixes (New beginning, 12-08):** the Friday column steps aside on the friday and home pads (they already show her orb and Talk), and a narrow window gets a slim Talk + ask bar above the pads.
 - **Next:** "needs you" lamps on pads (only from real data), knobs once Matthew picks which real settings they turn.

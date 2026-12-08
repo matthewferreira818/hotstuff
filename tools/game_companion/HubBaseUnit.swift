@@ -62,9 +62,10 @@ extension CompanionInterfaceView {
     baseTopBar
     HStack(alignment:.top,spacing:18) {
      baseScreen
-     if !hub.compact { baseFridayColumn.frame(width:262) }
+     if baseShowsColumn { baseFridayColumn.frame(width:262) }
     }
     .frame(maxHeight:.infinity)
+    if hub.compact && hub.section != .friday { baseCompactBar }
     basePads
    }
    .padding(hub.compact ? 12 : 20)
@@ -178,6 +179,35 @@ extension CompanionInterfaceView {
 
  // MARK: Friday column
 
+ // Home and Friday's own page already show her orb and Talk button, so the column steps aside there (as the old dock did).
+ // New beginning's review, 2026-12-08: the friday pad showed two orbs and two Talk buttons.
+ var baseShowsColumn: Bool { !hub.compact && hub.section != .friday && hub.section != .home }
+
+ // Narrow window: no room for the column, so Talk and the ask line sit in one slim bar above the pads.
+ var baseCompactBar: some View {
+  HStack(spacing:10) {
+   Button { mainAction() } label: {
+    Image(systemName:mainIcon).font(.system(size:14,weight:.bold)).foregroundStyle(Color.white)
+     .frame(width:52,height:40)
+     .background(RoundedRectangle(cornerRadius:10).fill(live.running || c.listening ? BaseUnit.orangeDeep : BaseUnit.orange))
+   }
+   .buttonStyle(.plain).disabled(DesignPreview.enabled)
+   .accessibilityLabel(baseTalkWords).help(baseTalkWords)
+   baseAskLine
+  }
+ }
+
+ var baseAskLine: some View {
+  HStack(spacing:8) {
+   Text("friday>").font(.system(size:12,weight:.bold,design:.monospaced)).foregroundStyle(BaseUnit.orange).accessibilityHidden(true)
+   TextField("ask anything",text:$hub.query).textFieldStyle(.plain).font(.system(size:13,design:.monospaced)).onSubmit { hubAskFromBar() }
+    .accessibilityLabel("Ask Friday")
+  }
+  .padding(.horizontal,12).frame(height:40)
+  .background(BaseUnit.screen,in:RoundedRectangle(cornerRadius:10))
+  .overlay(RoundedRectangle(cornerRadius:10).stroke(Color.black,lineWidth:1))
+ }
+
  var baseTalkWords: String {
   c.tab == 0 ? (live.running ? "Stop Friday" : "Talk to Friday") : (c.listening ? "Stop listening" : "Talk to Friday")
  }
@@ -214,14 +244,7 @@ extension CompanionInterfaceView {
     }
    }
    Spacer(minLength:0)
-   HStack(spacing:8) {
-    Text("friday>").font(.system(size:12,weight:.bold,design:.monospaced)).foregroundStyle(BaseUnit.orange).accessibilityHidden(true)
-    TextField("ask anything",text:$hub.query).textFieldStyle(.plain).font(.system(size:13,design:.monospaced)).onSubmit { hubAskFromBar() }
-     .accessibilityLabel("Ask Friday")
-   }
-   .padding(.horizontal,12).frame(height:40)
-   .background(BaseUnit.screen,in:RoundedRectangle(cornerRadius:10))
-   .overlay(RoundedRectangle(cornerRadius:10).stroke(Color.black,lineWidth:1))
+   baseAskLine
   }
   .padding(14)
   .background(BaseUnit.bodyLo.opacity(0.35),in:RoundedRectangle(cornerRadius:16))

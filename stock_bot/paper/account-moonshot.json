@@ -1,7 +1,7 @@
 {
  "started": "2026-11-04T16:58:30+00:00",
  "start_cash": 1000.0,
- "cash": 387.5,
+ "cash": 0.0,
  "spy_at_start": 768.4,
  "positions": {
   "RGTI": {
@@ -10,6 +10,10 @@
    "fill": 10.4805,
    "peak": 10.946,
    "bought": "2026-12-08T14:44:17+00:00"
+  },
+  "QBTS": {
+   "qty": 39.34074056025276,
+   "avg_entry_price": 9.8498
   }
  },
  "orders": [
@@ -122,17 +126,22 @@
    "price": 239.0108,
    "dollars": 387.5,
    "fee": 0.0
+  },
+  {
+   "time": "2026-12-08T14:54:58+00:00",
+   "symbol": "QBTS",
+   "side": "buy",
+   "status": "filled",
+   "qty": 39.340741,
+   "price": 9.8498,
+   "dollars": 387.5,
+   "fee": 0.0
   }
  ],
  "deposited": 1000.0,
  "spy_units": 1.3014055179593962,
  "deposits": [],
  "events": [
-  {
-   "time": "2026-11-11T20:35:36+00:00",
-   "kind": "buy",
-   "text": "Bought APP $469.07 at 405.8: up 54.3% in 10 days, the hottest on the list"
-  },
   {
    "time": "2026-11-11T21:00:48+00:00",
    "kind": "stop",
@@ -327,6 +336,11 @@
    "time": "2026-12-08T14:44:19+00:00",
    "kind": "buy",
    "text": "Bought RGTI $304.39 at 10.48: up 46.3% in 10 days, the hottest on the list"
+  },
+  {
+   "time": "2026-12-08T14:54:58+00:00",
+   "kind": "sell",
+   "text": "Sold LABU at 239 (-11.2%): fell 15% from its best (281.6), trailing stop"
   }
  ],
  "bench_units": 1.3014055179593962

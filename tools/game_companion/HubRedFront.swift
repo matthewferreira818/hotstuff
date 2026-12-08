@@ -123,6 +123,7 @@ extension CompanionInterfaceView {
                          .init(color:HubTheme.hex(0x170506),location:0.58),.init(color:RedFront.bg.opacity(0),location:1)],
                   center:UnitPoint(x:0.5,y:0.44),startRadius:0,endRadius:620)
    RadialGradient(colors:[.clear,.black.opacity(0.7)],center:UnitPoint(x:0.5,y:0.45),startRadius:420,endRadius:900)
+   StarChartBackdrop()
   }
   .ignoresSafeArea()
   .accessibilityHidden(true)
@@ -1033,5 +1034,58 @@ extension CompanionInterfaceView {
   }
   .padding(.horizontal,16).padding(.vertical,13)
   .redGlass(16)
+ }
+}
+
+// A faint star chart behind everything (Matthew, 2026-12-08: "make the backgrounds look cool too"; look from his Gemini board):
+// giant astrolabe circles around Friday's spot, spokes and a few long diagonals with small nodes, and scattered stars.
+// Drawn still (no clock), so it costs nothing per frame.
+struct StarChartBackdrop: View {
+ static let stars: [(x: Double,y: Double,s: Double)] = (0..<160).map { i in
+  let k = Double(i)
+  return (x: abs(sin(k * 12.9898 + 1.3)),y: abs(sin(k * 78.233 + 0.7)),s: 0.5 + abs(sin(k * 3.17)) * 1.1)
+ }
+ var body: some View {
+  Canvas { ctx,box in
+   let c = CGPoint(x:box.width * 0.5,y:box.height * 0.44)
+   let rose = Color(red:0.93,green:0.58,blue:0.55)
+   let unit = max(box.width,box.height)
+   func ring(_ r: Double,_ a: Double,_ w: Double = 0.8) {
+    ctx.stroke(Path(ellipseIn:CGRect(x:c.x - r,y:c.y - r,width:r * 2,height:r * 2)),with:.color(rose.opacity(a)),lineWidth:w)
+   }
+   func line(_ p: CGPoint,_ q: CGPoint,_ a: Double,dashed: Bool = false) {
+    var path = Path(); path.move(to:p); path.addLine(to:q)
+    ctx.stroke(path,with:.color(rose.opacity(a)),style:StrokeStyle(lineWidth:0.7,dash:dashed ? [4,7] : []))
+   }
+   // giant astrolabe circles
+   let radii: [Double] = [0.22,0.34,0.47,0.62,0.80]
+   for (i,r) in radii.enumerated() { ring(unit * r,i % 2 == 0 ? 0.16 : 0.11) }
+   // spokes every 30 degrees, from the second circle out
+   for k in 0..<12 {
+    let a = Double(k) / 12 * 2 * .pi
+    let p = CGPoint(x:c.x + cos(a) * unit * 0.34,y:c.y + sin(a) * unit * 0.34)
+    let q = CGPoint(x:c.x + cos(a) * unit * 0.95,y:c.y + sin(a) * unit * 0.95)
+    line(p,q,k % 3 == 0 ? 0.13 : 0.08,dashed:k % 3 != 0)
+   }
+   // long diagonals across the chart, like the board's
+   line(CGPoint(x:0,y:box.height * 0.18),CGPoint(x:box.width,y:box.height * 0.82),0.09,dashed:true)
+   line(CGPoint(x:0,y:box.height * 0.82),CGPoint(x:box.width,y:box.height * 0.18),0.09,dashed:true)
+   line(CGPoint(x:0,y:c.y),CGPoint(x:box.width,y:c.y),0.08)
+   // small nodes where spokes meet circles
+   for (i,r) in radii.enumerated() where i > 0 {
+    for k in stride(from:(i % 2),to:12,by:3) {
+     let a = Double(k) / 12 * 2 * .pi
+     let p = CGPoint(x:c.x + cos(a) * unit * r,y:c.y + sin(a) * unit * r)
+     ctx.fill(Path(ellipseIn:CGRect(x:p.x - 3,y:p.y - 3,width:6,height:6)),with:.color(rose.opacity(0.28)))
+    }
+   }
+   // scattered stars
+   for s in StarChartBackdrop.stars {
+    let p = CGPoint(x:s.x * box.width,y:s.y * box.height)
+    ctx.fill(Path(ellipseIn:CGRect(x:p.x - s.s / 2,y:p.y - s.s / 2,width:s.s,height:s.s)),with:.color(Color.white.opacity(0.22 + 0.25 * (s.s - 0.5))))
+   }
+  }
+  .allowsHitTesting(false)
+  .accessibilityHidden(true)
  }
 }

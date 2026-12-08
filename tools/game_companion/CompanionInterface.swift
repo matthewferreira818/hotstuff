@@ -57,7 +57,7 @@ struct CompanionInterfaceView: View {
     live.sendSuggestion(conversation.initiativePrompt)
    }
   }
-  .sheet(isPresented:$c.showPanel) { panel }
+  .sheet(isPresented:$c.showPanel) { settingsSheet }
  }
 
  // The main screen: Friday's orb in the middle, a few round buttons underneath, everything else behind Settings.

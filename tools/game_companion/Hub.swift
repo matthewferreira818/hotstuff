@@ -130,6 +130,8 @@ enum HubSection: Int, CaseIterable, Identifiable {
  // Base unit rooms: false = the pad's calm front page, true = a full page opened from "more:". baseMore = an extra the front unfolded.
  @Published var baseDeep = false
  @Published var baseMore = ""
+ // Which Settings section is open (base unit style); "old" shows the full old panel.
+ @Published var settingsTab = "voice"
  // The "+" pad's little explainer.
  @Published var addPadOpen = false
  // The first-run tour: -1 means closed, otherwise the card showing.

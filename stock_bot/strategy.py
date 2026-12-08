@@ -32,6 +32,50 @@ def buy_reason(price, high20, rules):
     return None
 
 
+def average(closes, days):
+    """Average of the last `days` daily closes, or None if there aren't
+    that many (no history = no trend = no buy)."""
+    if not closes or days <= 0 or len(closes) < days:
+        return None
+    return sum(closes[-days:]) / days
+
+
+def trend_ok(price, closes, days):
+    """Dip buys only in a healthy stock (NB2, 2026-12-08): the price must
+    be above its `days`-day average. A 5-year replay on the robots' 21
+    stocks: plain 12% dips lost $647 on 793 trades; with this check
+    $261 on 313 trades (fewer trades, smaller loss, still no edge)."""
+    avg = average(closes, days)
+    if avg is None:
+        return False, f"not enough history for a {days}-day average"
+    if price <= avg:
+        return False, f"below its {days}-day average {avg:.2f}: falling knife, skip"
+    return True, f"above its {days}-day average {avg:.2f}"
+
+
+def ride_buy_reason(price, closes, ride):
+    """Ride the trend (NB2, 2026-12-08): buy when the price is more than
+    buy_above_pct over its long average. The gap on both sides keeps it
+    from buying and selling back and forth around the line all day."""
+    days = int(ride.get("days", 200))
+    avg = average(closes, days)
+    above = float(ride.get("buy_above_pct", 1))
+    if avg and price > avg * (1 + above / 100):
+        return "trend_up", f"{(price / avg - 1) * 100:.1f}% over its {days}-day average {avg:.2f}"
+    return None
+
+
+def ride_sell_reason(price, closes, ride):
+    """Sell when the price falls more than sell_below_pct under the long
+    average. No history = keep (never sell on missing data)."""
+    days = int(ride.get("days", 200))
+    avg = average(closes, days)
+    below = float(ride.get("sell_below_pct", 2))
+    if avg and price < avg * (1 - below / 100):
+        return "trend_down", f"{(1 - price / avg) * 100:.1f}% under its {days}-day average {avg:.2f}"
+    return None
+
+
 def rules_from(dip, take_profit, stop_loss):
     """Short form (dip/TP/SL %) to watchlist-style rules."""
     return {"buy_dip_pct": dip, "take_profit_pct": take_profit,

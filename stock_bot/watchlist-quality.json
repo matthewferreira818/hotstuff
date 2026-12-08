@@ -2,6 +2,8 @@
   "_read_me": "Quality Dip robot (Grok, 2026-11-04). Practice money only. Idea: fewer, larger dips on liquid large-cap / mid-cap names so the ~$4 round-trip fee is a smaller percentage of each bet. Expectation: lower trade frequency than the main Dip bot; whether it covers costs better is unknown until paper results accumulate. No projected return claimed. Stocks chosen for liquidity and reasonable daily range, not for any backtest edge.",
   "broker": "practice",
   "paused": false,
+  "trend_days": 200,
+  "_trend_2026_12_08": "NB2, 2026-12-08 (Matthew GO): buy a dip only while the stock is above its 200-day average, so it stops catching falling knives. 5-year replay on 21 stocks: plain dips -$647 on 793 trades; with this check -$261 on 313 trades. Fewer trades and smaller losses, still no proven edge. Remove trend_days to undo.",
   "check_every_seconds": 60,
   "max_orders_per_day": 3,
   "stocks": [

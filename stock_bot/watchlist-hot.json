@@ -1,7 +1,8 @@
 {
   "_read_me": "Robot 3 (hot hands), practice money. Same-day trading of cheap, wide-swinging stocks (Matthew's mission, 2026-10-07). Rule: EXP-0004's VWAP snap-back, which LOST money after fees in that test; this is a live experiment. Stocks = EXP-0004's pre-declared filter ($2-$25, typical day swing 5%+). Out of everything before the close, every day. Changed 2026-11-04 (Matthew: 'i want them hot trading all day. high risk high reward'): aggressive mode, practice money only. Buys 2.5%+ under the day average, up to 3 trips per stock and 30 orders a day, wider 5% stop, and sells at the average only once the gain covers costs (1.5%). EXP-0004 found no setting that made money after fees; this is his live experiment.",
   "broker": "practice",
-  "paused": false,
+  "paused": true,
+  "_retired_2026_12_08": "Retired by NB2 (Matthew: 'Yes, build all 4', 2026-12-08). Oct 8-Dec 8: 98 closed trades, 16 wins, -$891 after $408 in fees. EXP-0004 had already found no setting that beats fees. Practice money only. To restart: set paused to false.",
   "stocks": [
     "ONDS",
     "MARA",

@@ -20,16 +20,20 @@ extension CompanionInterfaceView {
   let cutoff = Date().addingTimeInterval(-3 * 86400)
   let lastMine = meeting.messages.filter { MeetingData.canonical($0.author) == "Matthew" }.compactMap { $0.date }.max() ?? .distantPast
   return meeting.messages.filter { message in
-   guard let date = message.date, date > cutoff, date > lastMine else { return false }
-   let text = message.text.trimmingCharacters(in:.whitespaces).uppercased()
-   guard text.hasPrefix("CONFIRM:") || text.hasPrefix("URGENT:"), !hub.dismissed.contains(message.id) else { return false }
-   // Old pings that only tested the alert, and ones that say there is nothing to approve, are not real requests.
-   let flat = text.lowercased()
-   let body = flat.drop { $0 != ":" }.dropFirst().trimmingCharacters(in:.whitespaces)
-   if flat.contains("nothing to approve") || flat.contains("nothing happened") || flat.contains("this only checks") { return false }
-   if body.hasPrefix("test") || body.hasPrefix("second test") || body.hasPrefix("third test") { return false }
-   return true
+   guard let date = message.date, date > cutoff, date > lastMine, !hub.dismissed.contains(message.id) else { return false }
+   return deckIsAsk(message)
   }.sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
+ }
+
+ // A real CONFIRM:/URGENT: request. Old pings that only tested the alert, and ones that say there is nothing to approve, are not.
+ func deckIsAsk(_ message: RoomMessage) -> Bool {
+  let text = message.text.trimmingCharacters(in:.whitespaces).uppercased()
+  guard text.hasPrefix("CONFIRM:") || text.hasPrefix("URGENT:") else { return false }
+  let flat = text.lowercased()
+  let body = flat.drop { $0 != ":" }.dropFirst().trimmingCharacters(in:.whitespaces)
+  if flat.contains("nothing to approve") || flat.contains("nothing happened") || flat.contains("this only checks") { return false }
+  if body.hasPrefix("test") || body.hasPrefix("second test") || body.hasPrefix("third test") { return false }
+  return true
  }
 
  // Test copies only (defaults write ... crew.testStates -bool true): forces one away and one failing desk so those pictures can be checked. Never set in the real app.

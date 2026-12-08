@@ -11,6 +11,8 @@ struct CompanionInterfaceView: View {
  @ObservedObject var redDM = FridayDM.shared            // the red front's Friday box redraws on new replies
  @ObservedObject var redDraft = FridayMeModel.shared     // ...and when its draft changes (no double sends)
  @ObservedObject var redFixer = RedJobFixer.shared     // the red front's Re-run buttons
+ @ObservedObject var redWaiting = RedWaiting.shared     // the red front's "Waiting on you" box
+ @ObservedObject var redLedger = EcsLedgerModel.shared  // ...and the prospect replies it reads
  @Namespace var redTabSpace   // the red front's sliding tab pill (HubRedFront.swift)
  @ObservedObject var privatePad = PrivatePadModel.shared
  // The mac room redraws when Guard's checks finish (Matthew, 2026-12-08: "mac check isnt working": it ran, the screen never updated).

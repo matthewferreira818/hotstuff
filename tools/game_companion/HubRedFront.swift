@@ -248,13 +248,16 @@ extension CompanionInterfaceView {
  var redHome: some View {
   GeometryReader { geo in
    let rows = max(4,min(14,Int((geo.size.height - 360) / 50)))
+   let waits = redWaitItems
+   let fits = rows <= 6 ? 1 : (rows <= 9 ? 2 : 3)                       // waiting cards that fit beside the robots tile
+   let awayRows = max(2,rows - 2 - 3 * min(fits,waits.count))           // each card is about 3 away rows tall
    HStack(alignment:.top,spacing:hub.width > 1500 ? 28 : 20) {
     if !hub.compact {
      VStack(spacing:14) { redStatusTile.redAppear(0.05); redCrewTile(wide:redSideWidth >= 340).redAppear(0.12) }.frame(width:redSideWidth)
     }
     redCentre.frame(maxWidth:.infinity,maxHeight:.infinity).redAppear(0)
     if !hub.compact {
-     VStack(spacing:14) { redRobotsTile.redAppear(0.08); redAwayTile(rows:rows).redAppear(0.15) }.frame(width:redSideWidth)
+     VStack(spacing:14) { redWaitingTile(waits,fits:fits).redAppear(0.06); redRobotsTile.redAppear(0.1); redAwayTile(rows:awayRows,asks:Set(waits.compactMap { $0.message?.id })).redAppear(0.15) }.frame(width:redSideWidth)
     }
    }
    .frame(width:geo.size.width,height:geo.size.height)
@@ -265,6 +268,7 @@ extension CompanionInterfaceView {
    // The Mac check runs by itself once per launch (read-only: FileVault, firewall, Gatekeeper, SIP, updates, startup items, apps online).
    if guardWatch.results.isEmpty && !guardWatch.checking { Task { await guardWatch.runChecks() } }
   }
+  .onChange(of:meeting.threadAt) { _,_ in EcsLedgerModel.shared.reloadIfChanged() }   // prospect replies re-read with every room refresh
  }
 
  func redTileTitle(_ text: String) -> some View {
@@ -378,7 +382,6 @@ extension CompanionInterfaceView {
   var newest: [String:AutomationRun] = [:]
   for run in runs where (newest[run.name]?.created ?? .distantPast) < (run.created ?? .distantPast) { newest[run.name] = run }
   let failing = newest.values.filter { $0.isFailing }.count
-  let needs: Int? = (meeting.threadFailed || meeting.messages.isEmpty) ? nil : deckOkCards.count
   return VStack(alignment:.leading,spacing:10) {
    HStack {
     redTileTitle("Status")
@@ -390,8 +393,6 @@ extension CompanionInterfaceView {
                  g.locked ? "Lockdown is on" : (g.results.isEmpty ? (g.checking ? "Checking your Mac…" : "Mac not checked yet") : (shield.verdict == .warn ? "Mac needs a look" : (shield.verdict == .ok ? "Mac safe" : "Mac: some checks couldn't be read"))))
    redStatusLine(ventures.runs == nil ? RedFront.sub : (failing == 0 ? RedFront.good : RedFront.warn),
                  ventures.runs == nil ? (ventures.failed ? "Daily jobs: couldn't reach GitHub" : "Daily jobs: loading…") : (failing == 0 ? "Daily jobs all passing" : "\(failing) daily job\(failing == 1 ? "" : "s") failing"))
-   redStatusLine(needs == nil ? RedFront.sub : (needs == 0 ? RedFront.good : RedFront.red),
-                 needs == nil ? (meeting.threadFailed ? "Can't see what needs you" : "Checking what needs you…") : (needs == 0 ? "Nothing needs you" : "\(needs!) thing\(needs == 1 ? " needs" : "s need") you"))
    ForEach(redFailingRuns.prefix(3)) { run in redFailedJobRow(run) }
   }
   .onChange(of:(ventures.runs ?? []).map { $0.name + $0.status + $0.conclusion + $0.url }) { _,_ in redSyncFixer() }
@@ -537,18 +538,16 @@ extension CompanionInterfaceView {
   .padding(16).redGlass()
  }
 
- // What needs him first, then the crew's newest posts, each with where and when.
- func redAwayTile(rows: Int) -> some View {
-  let needs = meeting.threadFailed ? [] : Array(deckOkCards.prefix(3))
-  let posts = Array(meeting.messages.filter { m in !needs.contains { $0.id == m.id } }
-                    .sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }.prefix(max(0,rows - needs.count)))
+ // The crew's newest posts, each with who and when (their asks are in "Waiting on you" above).
+ func redAwayTile(rows: Int,asks: Set<Int>) -> some View {
+  let posts = Array(meeting.messages.filter { !asks.contains($0.id) }
+                    .sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }.prefix(rows))
   return VStack(alignment:.leading,spacing:4) {
    redTileTitle("While you were away").padding(.bottom,6)
-   if needs.isEmpty && posts.isEmpty {
+   if posts.isEmpty {
     Text(meeting.threadFailed ? (GitHubRead.limitMessage() ?? "Couldn't reach the crew's messages.") : (meeting.loading ? "Reading…" : "Nothing new yet."))
      .font(.system(size:13)).foregroundStyle(RedFront.sub)
    }
-   ForEach(needs) { m in redAwayRow(color:RedFront.red,title:MeetingData.brief(m.text.drop { $0 != ":" }.dropFirst().trimmingCharacters(in:.whitespacesAndNewlines),limit:60),who:m.author,at:m.date) }
    ForEach(posts) { m in redAwayRow(color:RedFront.crewColor(m.author.hasPrefix("Friday") ? "Friday" : (m.author.localizedCaseInsensitiveContains("New beginning") ? "New beginning" : (m.author.hasPrefix("Roxy") ? "Roxy" : (m.author.contains("NB2") ? "NB2" : "x")))),
                                     title:MeetingData.brief(m.text,limit:60),who:m.author,at:m.date) }
    Spacer(minLength:0)
@@ -727,7 +726,7 @@ extension CompanionInterfaceView {
   if !failing.isEmpty {
    jobs.append(("Fix the failing jobs","These daily jobs are failing: \(failing.map { $0.name }.joined(separator:", ")). Find out why, fix what you can, and tell me what needs me."))
   }
-  if !meeting.threadFailed && !deckOkCards.isEmpty { jobs.append(("What needs me?","Go through what's waiting on me right now and tell me what each one needs, most important first.")) }
+  if !redWaitItems.isEmpty { jobs.append(("What needs me?","Go through what's waiting on me right now and tell me what each one needs, most important first.")) }
   let robots = stocks.all.compactMap { $0 }.filter { $0.spyValue > 0 }
   if robots.contains(where: { $0.vsHolding < 0 }) { jobs.append(("Tune the robots","Let's tune the practice robots. Which ones are behind just holding, why, and what one change would you test first?")) }
   jobs.append(("Plan my day","Plan my day: what should I do first to get closer to the first paying client?"))
@@ -755,5 +754,198 @@ extension CompanionInterfaceView {
    }
   }
   .frame(maxWidth:.infinity)
+ }
+}
+
+// MARK: waiting on you (red front, 2026-12-08: Matthew, "this is supposed to be my main hub and access point")
+
+// Everything waiting on Matthew in one place: the crew's CONFIRM/URGENT asks from the room, and prospects whose newest reply
+// (ecs/replies-log.csv in Helm-Private on this Mac) is a yes or a question from the last 7 days. Nothing goes to a prospect from here.
+struct RedWaitItem: Identifiable {
+ enum Kind { case urgent, reply, ask }
+ let id: String
+ let kind: Kind
+ let title: String
+ let who: String
+ let at: Date?
+ let message: RoomMessage?     // room asks only: what "Yes" answers
+ let ask: String               // what "Ask Friday" adds to her box
+}
+
+@MainActor final class RedWaiting: ObservableObject {
+ static let shared = RedWaiting()
+ static let yesStart = "Yes, go ahead (re: "
+ // id -> hidden until (seconds since 1970). "Not now" hides until 6 AM tomorrow; a yes he posted hides it for good (4 days > the 3-day window).
+ @Published private(set) var hiddenUntil: [String:Double] = (UserDefaults.standard.dictionary(forKey:"red.waitHidden") as? [String:Double]) ?? [:]
+ @Published var confirming: String?
+ @Published var posting: String?
+ @Published var note: [String:String] = [:]
+
+ func hidden(_ id: String) -> Bool { (hiddenUntil[id] ?? 0) > Date().timeIntervalSince1970 }
+
+ func hide(_ id: String,until: Date) {
+  let now = Date().timeIntervalSince1970
+  hiddenUntil = hiddenUntil.filter { $0.value > now }
+  hiddenUntil[id] = until.timeIntervalSince1970
+  UserDefaults.standard.set(hiddenUntil,forKey:"red.waitHidden")
+  if confirming == id { confirming = nil }
+ }
+
+ static var tomorrowMorning: Date {
+  var cal = Calendar.current
+  cal.timeZone = TimeZone(identifier:"America/Moncton") ?? cal.timeZone
+  let start = cal.startOfDay(for:Date().addingTimeInterval(86400))
+  return cal.date(byAdding:.hour,value:6,to:start) ?? Date().addingTimeInterval(12 * 3600)
+ }
+
+ // The tag a yes is addressed to: a Local Claude chat keeps its name (its filter reads it), the rest use the posted tags.
+ static func target(_ m: RoomMessage) -> String? {
+  if MeetingData.lcName(m.author) != nil { return m.author }
+  return MeetingData.canonical(m.author)
+ }
+ // The room composer's "to" for the asker (same picker indexes as the thread's Reply button).
+ static func composeIndex(_ m: RoomMessage,meeting: MeetingHub) -> Int {
+  switch MeetingData.canonical(m.author) {
+  case "GPT"?: return 1
+  case "Local Claude"?: return MeetingData.lcName(m.author).flatMap { meeting.lcTag($0) } ?? 3
+  default: return 0
+  }
+ }
+
+ static func body(_ m: RoomMessage) -> String { m.text.drop { $0 != ":" }.dropFirst().trimmingCharacters(in:.whitespacesAndNewlines) }
+ static func yesWords(_ m: RoomMessage) -> String { yesStart + MeetingData.brief(body(m),limit:80) + ")" }
+
+ // Posts his yes to the room, as him, addressed to whoever asked. Only after he pressed "Post yes" on the card.
+ func sayYes(_ m: RoomMessage,id: String,meeting: MeetingHub) async {
+  guard posting == nil else { return }
+  guard meeting.hasToken, let token = meeting.savedToken() else { note[id] = "Room posting isn't connected on this Mac."; return }
+  posting = id
+  defer { posting = nil }
+  guard let who = RedWaiting.target(m) else { note[id] = "Can't tell who asked, so there's no one to answer."; return }
+  switch await MeetingData.post(RedWaiting.yesWords(m),from:"Matthew",to:who,token:token) {
+  case .ok:
+   note[id] = nil
+   hide(id,until:Date().addingTimeInterval(4 * 86400))
+   await meeting.refresh(force:true)
+  case .failed(let reason):
+   note[id] = "Didn't post: \(reason)"
+   await meeting.refresh(force:true)   // if it landed anyway, the thread shows it and the card goes
+  }
+ }
+}
+
+extension CompanionInterfaceView {
+ var redWaitItems: [RedWaitItem] {
+  var items: [RedWaitItem] = []
+  if !meeting.threadFailed {
+   let cutoff = Date().addingTimeInterval(-3 * 86400)
+   // His own posts answer what came before them, except yeses posted from this box (those answer one ask each).
+   let mine = meeting.messages.filter { MeetingData.canonical($0.author) == "Matthew" }
+   let lastMine = mine.filter { !$0.text.trimmingCharacters(in:.whitespaces).hasPrefix(RedWaiting.yesStart) }.compactMap { $0.date }.max() ?? .distantPast
+   for m in meeting.messages {
+    guard let date = m.date, date > cutoff, date > lastMine, !hub.dismissed.contains(m.id), deckIsAsk(m) else { continue }
+    // Already answered from this box (on any Mac, or a post that landed even though GitHub timed out): his yes is in the thread.
+    let yes = RedWaiting.yesWords(m)
+    if mine.contains(where:{ ($0.date ?? .distantPast) >= date && $0.text.contains(yes) }) { continue }
+    let id = "m\(m.id)"
+    guard !redWaiting.hidden(id) else { continue }
+    let urgent = m.text.trimmingCharacters(in:.whitespaces).uppercased().hasPrefix("URGENT")
+    let body = RedWaiting.body(m)
+    items.append(RedWaitItem(id:id,kind:urgent ? .urgent : .ask,title:MeetingData.brief(body,limit:140),who:MeetingData.display(MeetingData.canonical(m.author) ?? m.author),at:date,message:m,
+                             ask:"\(m.author) is asking me: \"\(MeetingData.brief(body,limit:400))\". What do you think, and what happens if I say yes?"))
+   }
+  }
+  // Prospects: the newest line for each business decides (a later "samples-sent" means it's handled).
+  let weekAgo = Date().addingTimeInterval(-7 * 86400)
+  for (name,rows) in Dictionary(grouping:Array(redLedger.ledger.replies.enumerated()),by:{ $0.element.name }) {
+   guard let last = rows.max(by:{ (($0.element.at ?? .distantPast),$0.offset) < (($1.element.at ?? .distantPast),$1.offset) })?.element, let at = last.at, at > weekAgo,
+         ["YES","QUESTION"].contains(last.kind.uppercased()) else { continue }
+   let id = "r\(name)|\(Int(at.timeIntervalSince1970))"
+   guard !redWaiting.hidden(id) else { continue }
+   let what = EcsLedger.kindWords(last.kind)
+   items.append(RedWaitItem(id:id,kind:.reply,title:"\(name) \(what)" + (last.summary.isEmpty ? "" : ": \(MeetingData.brief(last.summary,limit:100))"),who:"prospect reply",at:at,message:nil,
+                            ask:"\(name) \(what) (logged \(crewChatTime(at))). Their note: \"\(last.summary)\". Help me answer them: draft a reply I can send, honest and short."))
+  }
+  let rank: (RedWaitItem.Kind) -> Int = { $0 == .urgent ? 0 : ($0 == .reply ? 1 : 2) }
+  return items.sorted { rank($0.kind) != rank($1.kind) ? rank($0.kind) < rank($1.kind) : ($0.at ?? .distantPast) > ($1.at ?? .distantPast) }
+ }
+
+ func redWaitingTile(_ items: [RedWaitItem],fits: Int) -> some View {
+  let roomUnknown = meeting.threadFailed || meeting.messages.isEmpty
+  return VStack(alignment:.leading,spacing:8) {
+   HStack {
+    redTileTitle("Waiting on you")
+    Spacer()
+    if !items.isEmpty {
+     Text("\(items.count)").font(.system(size:11,weight:.bold)).foregroundStyle(.white)
+      .padding(.horizontal,7).padding(.vertical,2).background(RedFront.red,in:Capsule())
+    }
+   }
+   if items.isEmpty {
+    if roomUnknown {
+     Text(meeting.threadFailed ? (GitHubRead.limitMessage() ?? "Can't see the crew's asks right now.") : "Checking what's waiting on you…")
+      .font(.system(size:13)).foregroundStyle(RedFront.sub)
+    } else {
+     HStack(spacing:8) {
+      Image(systemName:"checkmark.circle.fill").foregroundStyle(RedFront.good)
+      Text("Nothing's waiting on you.").font(.system(size:13.5)).foregroundStyle(RedFront.ink)
+     }
+    }
+   }
+   ForEach(items.prefix(fits)) { item in redWaitCard(item).transition(.opacity.combined(with:.move(edge:.top))) }
+   if items.count > fits {
+    Button { hubHomeOpenRoom(6) } label: { Text("+ \(items.count - fits) more in the messages →").font(.system(size:11.5,weight:.medium)).foregroundStyle(RedFront.red) }
+     .buttonStyle(.plain)
+   }
+  }
+  .animation(reduceMotion ? nil : .spring(response:0.4,dampingFraction:0.85),value:items.map { $0.id })
+  .frame(maxWidth:.infinity,alignment:.leading)
+  .padding(16).redGlass()
+ }
+
+ func redWaitCard(_ item: RedWaitItem) -> some View {
+  let tint = item.kind == .urgent ? RedFront.red : (item.kind == .reply ? RedFront.good : RedFront.warn)
+  let label = item.kind == .urgent ? "URGENT" : (item.kind == .reply ? "REPLY" : "YOUR OK?")
+  let w = redWaiting
+  return VStack(alignment:.leading,spacing:6) {
+   HStack(spacing:6) {
+    Text(label).font(.system(size:9,weight:.bold)).tracking(0.8).foregroundStyle(tint)
+     .padding(.horizontal,5).padding(.vertical,2).background(tint.opacity(0.15),in:RoundedRectangle(cornerRadius:4))
+    Text(item.who + (item.at.map { " · \(CrewData.ago($0))" } ?? "")).font(.system(size:10.5)).foregroundStyle(RedFront.sub).lineLimit(1)
+   }
+   Text(item.title).font(.system(size:13,weight:.semibold)).foregroundStyle(RedFront.ink).lineLimit(3).fixedSize(horizontal:false,vertical:true)
+   if let m = item.message, w.confirming == item.id {
+    Text("Posts \"\(RedWaiting.yesWords(m))\" in the room, as you, to \(item.who).").font(.system(size:11)).foregroundStyle(RedFront.sub)
+     .fixedSize(horizontal:false,vertical:true)
+    HStack(spacing:6) {
+     redMiniButton(w.posting == item.id ? "Posting…" : "Post yes",primary:true) { Task { await w.sayYes(m,id:item.id,meeting:meeting) } }
+      .disabled(w.posting != nil)
+     redMiniButton("Cancel") { w.confirming = nil }
+    }
+   } else {
+    HStack(spacing:6) {
+     if let m = item.message, RedWaiting.target(m) != nil {
+      redMiniButton("Yes",primary:true) {
+       if meeting.hasToken { w.confirming = item.id }
+       else {   // no posting key on this Mac: open the reply box to whoever asked, with the yes typed in; he presses Post
+        hubHomeOpenRoom(5)
+        meeting.compose(to:RedWaiting.composeIndex(m,meeting:meeting))
+        meeting.draft = RedWaiting.yesWords(m)
+       }
+      }
+      .help("Shows the exact words first; nothing posts until you press Post yes.")
+     }
+     redMiniButton("Ask Friday",primary:item.message.flatMap { RedWaiting.target($0) } == nil) { redFillDraft(item.ask) }
+      .help("Puts this in Friday's box. Nothing sends until you press send.")
+     redMiniButton("Not now") { w.hide(item.id,until:RedWaiting.tomorrowMorning) }
+      .help("Hides it until 6 AM tomorrow.")
+    }
+   }
+   if let n = w.note[item.id] { Text(n).font(.system(size:11)).foregroundStyle(RedFront.warn).fixedSize(horizontal:false,vertical:true) }
+  }
+  .padding(10).frame(maxWidth:.infinity,alignment:.leading)
+  .background(tint.opacity(0.06),in:RoundedRectangle(cornerRadius:10))
+  .overlay(alignment:.leading) { RoundedRectangle(cornerRadius:2).fill(tint).frame(width:3).padding(.vertical,8) }
+  .overlay(RoundedRectangle(cornerRadius:10).stroke(tint.opacity(0.18),lineWidth:1))
  }
 }

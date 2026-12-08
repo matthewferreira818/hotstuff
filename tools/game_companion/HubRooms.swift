@@ -17,7 +17,7 @@ import AppKit
 // replies-log.csv: the same records tools/pipeline_count.py counts, by the same rule (send_batch.sent_in_batch). Missing files mean
 // "unknown", never zero. New beginning's review, 2026-12-08: the send log alone said 59 while the real all-time count was 94.
 struct EcsLedger {
- struct Reply { let at: Date?; let name: String; let kind: String }
+ struct Reply { let at: Date?; let name: String; let kind: String; var summary: String = "" }
  var emailed: Int?
  var replies: [Reply] = []
  var readAt: Date?
@@ -84,7 +84,7 @@ struct EcsLedger {
   }
   if found { ledger.emailed = emailed.count }
   if let replies = table("replies-log.csv") {
-   ledger.replies = replies.map { Reply(at:date($0["logged_at"] ?? ""),name:$0["name"] ?? "?",kind:($0["kind"] ?? "").trimmingCharacters(in:.whitespaces)) }
+   ledger.replies = replies.map { Reply(at:date($0["logged_at"] ?? ""),name:$0["name"] ?? "?",kind:($0["kind"] ?? "").trimmingCharacters(in:.whitespaces),summary:$0["summary"] ?? "") }
   }
   ledger.readAt = Date()
   return ledger
@@ -133,6 +133,14 @@ struct EcsLedger {
  static let shared = EcsLedgerModel()
  @Published var ledger = EcsLedger()
  func load() { ledger = EcsLedger.read() }
+ // The red Home re-reads with every room refresh: off the main thread, and only publishes when something changed (no redraw a minute).
+ func reloadIfChanged() {
+  Task {
+   let fresh = await Task.detached(priority:.utility) { EcsLedger.read() }.value
+   let key: (EcsLedger) -> [String] = { l in [String(l.emailed ?? -1)] + l.replies.map { "\($0.at?.timeIntervalSince1970 ?? 0)|\($0.name)|\($0.kind)|\($0.summary)" } }
+   if key(fresh) != key(ledger) { ledger = fresh }
+  }
+ }
 }
 
 // MARK: the room fronts

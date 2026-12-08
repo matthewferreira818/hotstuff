@@ -21,6 +21,7 @@ concurrency:
 permissions:
   contents: write   # push desk.json to stock-live-desk; add stock_bot/PAUSE on a STOP rule
   actions: read     # read the robots' run history
+  issues: write     # say it in the crew chat (issue 15) when a STOP rule trips
 
 jobs:
   desk:
@@ -38,6 +39,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python stock_bot/desk.py --publish
       - name: Save a new PAUSE (only if the desk just created one)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -f stock_bot/PAUSE ] && ! git ls-files --error-unmatch stock_bot/PAUSE >/dev/null 2>&1; then
             git config user.name "robot-desk"
@@ -46,4 +49,7 @@ jobs:
             git commit -m "Robot Desk: PAUSE all practice robots (STOP rule; reason inside the file)"
             git pull --rebase origin master || { git rebase --abort; echo "PAUSE already changed on master; leaving it"; exit 0; }
             git push origin HEAD:master
+            # Speak up right away in the crew chat (NB2, 2026-12-08). Practice numbers only; the reason is the desk's own text.
+            { printf '**[Bot · Robot Desk]** ⛔ I just hit the stop switch: every practice robot stands still until Matthew removes stock_bot/PAUSE.\n\n'; cat stock_bot/PAUSE; } \
+              | gh api repos/${{ github.repository }}/issues/15/comments -F body=@- >/dev/null || echo "crew chat post failed (PAUSE is still on)"
           fi

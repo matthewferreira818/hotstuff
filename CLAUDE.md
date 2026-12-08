@@ -416,7 +416,13 @@ person. Claude never presents itself as a human or as a legal officer.
   needed and what to ask an accountant or lawyer. Claude doesn't give
   legal or tax advice as if it were a professional.
 
-## THE CREW OF 5 (Matthew, 2026-11-10 ~10:45 AM: "go" ... "remember which are gone so the team isnt sending work to chats that are not there")
+## THE CREW OF 3 (since 2026-12-08): Friday, New beginning, NB2
+
+Only these three exist now. Roxy (subscription ended Dec 5), Grok (benched 12-08), LC-Pixels, LC-Stocks, Closer and Fixer are
+retired; Friday stands in for Roxy's outreach OK checks; NB2 owns the practice robots. Never message, assign or wait on a retired
+name. The live list is meeting-room/notes/crew-roster.md. The crew-of-5 section below is history.
+
+## THE CREW OF 5 (HISTORY; Matthew, 2026-11-10 ~10:45 AM: "go" ... "remember which are gone so the team isnt sending work to chats that are not there")
 
 ONLY these exist: **Team SELL** = Roxy (Sales Desk), New beginning (cloud Co-CEO desk), Friday (Mac, Co-CEO + dispatcher, backup for
 every message); **Team BUILD** = NB2 (builds AND gates; backup when Friday is closed), LC-Pixels (screens + client picture cards).

@@ -1,14 +1,9 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 8.91,
+ "cash": 249.32,
  "spy_at_start": 777.22,
  "positions": {
-  "XE": {
-   "qty": 33.102340697277405,
-   "avg_entry_price": 7.968,
-   "fill": 7.9079
-  },
   "ABCL": {
    "qty": 22.463837532330686,
    "avg_entry_price": 11.7803,
@@ -1954,6 +1949,16 @@
    "qty": 22.463838,
    "price": 11.6917,
    "dollars": 264.63,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-08T14:45:09+00:00",
+   "symbol": "XE",
+   "side": "sell",
+   "status": "filled",
+   "qty": 33.102341,
+   "price": 7.3227,
+   "dollars": 240.41,
    "fee": 1.99
   }
  ],

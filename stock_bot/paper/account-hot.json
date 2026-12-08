@@ -1,18 +1,13 @@
 {
  "started": "2026-10-08T13:19:40+00:00",
  "start_cash": 1000.0,
- "cash": 0.0,
+ "cash": 249.01,
  "spy_at_start": 777.22,
  "positions": {
   "ABCL": {
    "qty": 22.463837532330686,
    "avg_entry_price": 11.7803,
    "fill": 11.6917
-  },
-  "AVTR": {
-   "qty": 17.75020956055439,
-   "avg_entry_price": 14.046,
-   "fill": 13.9339
   }
  },
  "orders": [
@@ -1974,6 +1969,16 @@
    "qty": 17.75021,
    "price": 13.9339,
    "dollars": 249.32,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-08T17:05:08+00:00",
+   "symbol": "AVTR",
+   "side": "sell",
+   "status": "filled",
+   "qty": 17.75021,
+   "price": 14.1408,
+   "dollars": 249.01,
    "fee": 1.99
   }
  ],

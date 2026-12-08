@@ -88,12 +88,13 @@ struct PrivatePadStatus {
  private var watchers: [NSObjectProtocol] = []
 
  init() {
-  // Lock on: another app in front, Mac asleep, screen asleep or locked, fast user switch.
+  // Matthew, 2026-12-08: ask for Touch ID only when the app first opens or he presses Lock. So these only HIDE the room
+  // (it stays unlocked): another app in front, Mac asleep, screen asleep or locked, fast user switch.
   let app = NotificationCenter.default
   let ws = NSWorkspace.shared.notificationCenter
-  watchers.append(app.addObserver(forName:NSApplication.didResignActiveNotification,object:nil,queue:.main) { [weak self] _ in Task { @MainActor in self?.lock() } })
+  watchers.append(app.addObserver(forName:NSApplication.didResignActiveNotification,object:nil,queue:.main) { [weak self] _ in Task { @MainActor in self?.close() } })
   for name in [NSWorkspace.willSleepNotification,NSWorkspace.screensDidSleepNotification,NSWorkspace.sessionDidResignActiveNotification] {
-   watchers.append(ws.addObserver(forName:name,object:nil,queue:.main) { [weak self] _ in Task { @MainActor in self?.lock() } })
+   watchers.append(ws.addObserver(forName:name,object:nil,queue:.main) { [weak self] _ in Task { @MainActor in self?.close() } })
   }
  }
  @Published var config = PrivatePadConfig.load()
@@ -120,7 +121,7 @@ struct PrivatePadStatus {
  func tap(voiceOn: Bool) {
   config = PrivatePadConfig.load()
   guard config != nil else { return }
-  if voiceOn { lock(); note = "Locked while Friday's voice is on: voice shares your screen with Google."; return }
+  if voiceOn { close(); note = "Hidden while Friday's voice is on: voice shares your screen with Google."; return }
   reload()
   if unlocked { open = true; return }
   let context = LAContext()
@@ -153,7 +154,10 @@ struct PrivatePadStatus {
   }
  }
 
+ // Lock: only the Lock button (and quitting the app). Asks for Touch ID again next time.
  func lock() { unlocked = false; open = false; lines = []; draft = ""; thinking = false; speakingUntil = .distantPast }
+ // Close: the room leaves the screen but stays unlocked, so coming back needs no Touch ID.
+ func close() { open = false }
 
  func send() {
   let said = draft.trimmingCharacters(in:.whitespacesAndNewlines)
@@ -286,7 +290,7 @@ extension CompanionInterfaceView {
    if live { privatePadChat } else {
     baseThing {
      Text("\(model.config?.name.lowercased() ?? "her")> not live yet").font(.system(size:13,design:.monospaced)).foregroundStyle(BaseUnit.sub)
-     Text("Her chat opens here once her training is done. Locks again when you leave this room.").font(.system(size:11.5)).foregroundStyle(BaseUnit.sub)
+     Text("Her chat opens here once her training is done. Stays unlocked until you press Lock or quit the app.").font(.system(size:11.5)).foregroundStyle(BaseUnit.sub)
     }
    }
   }

@@ -93,9 +93,9 @@ extension CompanionInterfaceView {
    .onAppear { hub.compact = geo.size.width < 900; hub.width = geo.size.width }
    .onChange(of:geo.size.width) { _,width in hub.compact = width < 900; hub.width = width }
    .sheet(isPresented:$hub.jumpPresented) { hubJumpSheet }
-   .onChange(of:hub.section) { _,_ in privatePad.lock() }   // leaving her room locks it again
-   .onChange(of:live.running) { _,on in if on { privatePad.lock() } }   // voice shares the screen: lock first
-   .onChange(of:c.listening) { _,on in if on { privatePad.lock() } }
+   .onChange(of:hub.section) { _,_ in privatePad.close() }   // leaving her room hides it (stays unlocked)
+   .onChange(of:live.running) { _,on in if on { privatePad.close() } }   // voice shares the screen: hide first
+   .onChange(of:c.listening) { _,on in if on { privatePad.close() } }
   }
   .background(BaseUnit.page)
   .preferredColorScheme(.dark)
@@ -105,7 +105,7 @@ extension CompanionInterfaceView {
 
  var baseTopBar: some View {
   HStack(spacing:12) {
-   Button { privatePad.lock(); hub.baseDeep = false; hubSelect(.home) } label: {
+   Button { privatePad.close(); hub.baseDeep = false; hubSelect(.home) } label: {
     HStack(alignment:.firstTextBaseline,spacing:8) {
      Text("helm").font(.system(size:23,weight:.heavy)).foregroundStyle(BaseUnit.ink)
      if !hub.compact { Text("base unit").font(.system(size:12,weight:.medium)).foregroundStyle(BaseUnit.sub) }
@@ -290,7 +290,7 @@ extension CompanionInterfaceView {
 
  func basePad(_ pad: BaseUnit.Pad,number: Int) -> some View {
   let on = !basePrivateShowing && BaseUnit.pad(for:hub.section)?.id == pad.id
-  return Button { privatePad.lock(); hub.baseDeep = false; hub.baseMore = ""; hubSelect(pad.home) } label: {
+  return Button { privatePad.close(); hub.baseDeep = false; hub.baseMore = ""; hubSelect(pad.home) } label: {
    VStack(alignment:.leading,spacing:0) {
     HStack {
      Text("⌘\(number)").font(.system(size:10,design:.monospaced)).foregroundStyle(on ? Color.white.opacity(0.8) : BaseUnit.sub)

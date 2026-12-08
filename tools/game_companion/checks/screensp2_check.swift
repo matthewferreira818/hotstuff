@@ -2,7 +2,7 @@ import Foundation
 // Offline check of the Phase 2 screen rules (ScreensP2Data.swift). Run: zsh checks/run.sh
 var fails = 0
 func check(_ n: String,_ c: Bool){ print(c ? "PASS" : "FAIL", n); if !c {fails+=1} }
-check("targets: 4 fixed doors first", ComposerRules.targets(openChats:[]) == ["Everyone","Claude","Friday","LC-Manager"])
+check("targets: 3 fixed doors first", ComposerRules.targets(openChats:[]) == ["Everyone","Claude","Friday"])
 check("targets: open LCs added once, sorted, plain", ComposerRules.targets(openChats:["LC-Trends","Local Claude (LC-Pixels)","LC-Manager","lc-trends"]) == ["Everyone","Claude","Friday","LC-Manager","LC-Pixels","LC-Trends"])
 check("body keeps the arrow even for Everyone", ComposerRules.body(to:"Everyone",text:" hi there ") == "**[Matthew → Everyone]** hi there")
 check("body to an LC", ComposerRules.body(to:"LC-Manager",text:"go") == "**[Matthew → LC-Manager]** go")

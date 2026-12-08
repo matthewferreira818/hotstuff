@@ -25,7 +25,7 @@ enum PingRoute: Equatable {
 enum PingRules {
  static let wakeFor = "new room message for you: "
  static let dmWakeText = "new DM, read ~/Claude/friday-dm/inbox.jsonl"   // NEVER takes the message: it is fixed text
- static let everyoneWakes = ["LC-Manager","Friday"]                      // "→ Everyone" from Matthew wakes only these two
+ static let everyoneWakes = ["Friday"]                                   // "→ Everyone" from Matthew wakes Friday only (LC-Manager retired, 2026-12-08)
 
  // "**[Sender → Target]** words" -> (Sender, Target). Only the tag is read here, never the words.
  static func tag(_ body: String) -> (sender: String,target: String)? {
@@ -82,9 +82,9 @@ enum PingRules {
 
  // MARK: closed chats: hand off at once, keep one copy for when the chat reopens (Co-CEO, Matthew: "i dont want them getting stuck")
 
- // Who has it when the target is closed: Friday, or LC-Manager when Friday is the one that is closed (and as the second choice).
+ // Who has it when the target is closed: Friday. Nobody when Friday is the one that is closed (LC-Manager, the old second choice, is retired).
  static func backups(for chat: String) -> [String] {
-  SwitchboardRules.NameMatch.loose(chat) == SwitchboardRules.NameMatch.loose("Friday") ? ["LC-Manager"] : ["Friday","LC-Manager"]
+  SwitchboardRules.NameMatch.loose(chat) == SwitchboardRules.NameMatch.loose("Friday") ? [] : ["Friday"]
  }
 
  static func handOffText(chat: String,original: String) -> String { "for \(chat), whose chat is closed; handle it or reassign: \(original)" }
@@ -170,7 +170,7 @@ struct RoomPingLedger: Codable, Equatable {
 struct PingResult: Codable, Equatable {
  var id: Int64                       // the issue-15 comment id (RoomMessage.id on the screen)
  var at: Date
- var targets: [String: String]       // chat name -> "pending" | "delivered" | "not open" | "cooldown" | "limit" | "unconfirmed" | "failed"
+ var targets: [String: String]       // chat name -> "pending" | "delivered" | "not open" | "cooldown" | "limit" | "unconfirmed" | "sign-in expired" | "failed"
  var pointer: String? = nil          // for "→ Claude": "posted" | "failed"
 
  var allOK: Bool { (pointer == nil || pointer == "posted") && targets.values.allSatisfy { $0 == "delivered" } && !(targets.isEmpty && pointer == nil) }

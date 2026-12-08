@@ -27,7 +27,7 @@ import Foundation
    ("→ Friday",msg("**[Matthew → Friday]** hello"),.wake(["Friday"]),""),
    ("→ Friday from an LC chat",msg("**[Local Claude (LC-Manager) → Friday]** hello"),.wake(["Friday"]),""),
    ("→ LC-Pixels",msg("**[Claude → Local Claude (LC-Pixels)]** hello"),.wake(["LC-Pixels"]),""),
-   ("→ Everyone from Matthew wakes LC-Manager + Friday only",msg("**[Matthew → Everyone]** morning"),.wake(["LC-Manager","Friday"]),""),
+   ("→ Everyone from Matthew wakes Friday only",msg("**[Matthew → Everyone]** morning"),.wake(["Friday"]),""),
    ("→ Everyone from Claude does NOT wake anyone",msg("**[Claude → Everyone]** fyi"),nil,"Everyone"),
    ("→ Everyone from an LC chat does NOT wake anyone",msg("**[Local Claude (LC-Helm) → Everyone]** fyi"),nil,"Everyone"),
    ("→ Claude = one pointer on the Hotline",msg("**[Local Claude (LC-TikTok) → Claude]** question"),.hotlinePointer,""),
@@ -182,9 +182,9 @@ import Foundation
   expect(SwitchboardRules.relayPrompt(for:msg("**[Claude → Local Claude (LC-Pixels)]** x",thread:35),name:"LC-Pixels").contains("LC-Pixels\" = \"LC-Pixel\""),"the relay prompt teaches the same matching rules")
 
   print("\n== Closed chat: hand off at once, keep one copy (no retry loop)")
-  expect(PingRules.backups(for:"LC-Pixels") == ["Friday","LC-Manager"],"closed chat -> Friday first, LC-Manager second")
-  expect(PingRules.backups(for:"Friday") == ["LC-Manager"],"Friday closed -> LC-Manager")
-  expect(PingRules.backups(for:"friday") == ["LC-Manager"],"friday (any spelling) closed -> LC-Manager")
+  expect(PingRules.backups(for:"LC-Pixels") == ["Friday"],"closed chat -> Friday")
+  expect(PingRules.backups(for:"Friday") == [],"Friday closed -> nobody (LC-Manager retired)")
+  expect(PingRules.backups(for:"friday") == [],"friday (any spelling) closed -> nobody")
   expect(PingRules.handOffText(chat:"LC-Pixels",original:"new room message for LC-Pixels: https://x") == "for LC-Pixels, whose chat is closed; handle it or reassign: new room message for LC-Pixels: https://x","hand-off label is exactly 'for <name>, whose chat is closed; handle it or reassign: …'")
   let hl = PingRules.hotlineLine(chat:"LC-Pixels",backup:"Friday",ref:"room message 123")
   expect(hl == "**[Friday (LC-Switchboard) → Claude]** LC-Pixels is closed; Friday has it (room message 123)." && !SwitchboardRules.isTrigger(hl) && SwitchboardRules.relayTarget(hl) == nil,"one Hotline line per hand-off, under Friday's tag, can't trigger a job or relay")

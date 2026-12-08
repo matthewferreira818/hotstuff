@@ -5,7 +5,7 @@ import Foundation
 // No network and no UI here. The memory and DM files are private to this Mac: nothing in this file sends them anywhere.
 
 enum ComposerRules {
- static let fixedTargets = ["Everyone","Claude","Friday","LC-Manager"]
+ static let fixedTargets = ["Everyone","Claude","Friday"]
 
  // The To: picker: the four fixed doors, then every other open Local Claude chat seen in the room (plain "LC-Name").
  static func targets(openChats: [String]) -> [String] {

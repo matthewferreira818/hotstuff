@@ -432,7 +432,7 @@ extension CompanionInterfaceView {
   let model = privatePad
   let who = model.config?.name.lowercased() ?? "her"
   return baseThing {
-   PadOrb(state:model.thinking ? .thinking : (model.speakingUntil > Date() ? .speaking : .idle),size:hub.compact ? 120 : 200)
+   PadOrb(state:model.thinking ? .thinking : (model.speakingUntil > Date() ? .speaking : .idle),size:(hub.compact || model.config?.desk != nil) ? 120 : 200)   // smaller when the desk shares the row, so the chat lines get the room
     .frame(maxWidth:.infinity)
    if model.lines.isEmpty {
     Text("say hi. your chat stays on this Mac only.").font(.system(size:12.5)).foregroundStyle(BaseUnit.sub)

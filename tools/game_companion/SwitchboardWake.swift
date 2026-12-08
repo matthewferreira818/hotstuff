@@ -240,6 +240,9 @@ import AppKit
   // Ledger "ok" = delivery PROVEN (New beginning, rule 1). A wake that only finished, or is unproven, is not a green check.
   UsageLedger.shared.record(who:"Wake",job:job.chat,started:began,ok:!out.timedOut && r.delivered,data:out.data)
   if out.timedOut { return "failed" }
+  // The wake runs Claude Code's own command-line sign-in, which is separate from the desktop app's and can expire by itself.
+  // Say so plainly: the fix is Matthew's own step (`claude auth login`), never something this app does.
+  if !r.delivered, String(decoding:out.data,as:UTF8.self).contains("Failed to authenticate") { return "sign-in expired" }
   if r.delivered { return "delivered" }
   if r.unproven { return "unconfirmed" }
   return r.detail.contains("isn't open") ? "not open" : "failed"

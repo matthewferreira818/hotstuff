@@ -147,7 +147,7 @@ extension CompanionInterfaceView {
      .foregroundStyle(HubTheme.text)
      .onSubmit {
       if let first = HubSection.allCases.first(where: {
-       hub.jumpQuery.isEmpty || $0.title.localizedCaseInsensitiveContains(hub.jumpQuery)
+       RedFront.shows($0) && (hub.jumpQuery.isEmpty || $0.title.localizedCaseInsensitiveContains(hub.jumpQuery))
       }) {
        hub.jumpPresented = false
        hubSelect(first)
@@ -160,7 +160,7 @@ extension CompanionInterfaceView {
    ScrollView {
     VStack(spacing:3) {
      ForEach(HubSection.allCases.filter {
-      hub.jumpQuery.isEmpty || $0.title.localizedCaseInsensitiveContains(hub.jumpQuery)
+      RedFront.shows($0) && (hub.jumpQuery.isEmpty || $0.title.localizedCaseInsensitiveContains(hub.jumpQuery))
      }) { section in
       Button {
        hub.jumpPresented = false

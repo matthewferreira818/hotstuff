@@ -384,7 +384,7 @@ extension CompanionInterfaceView {
    return approvals == 0 ? w : w + " \(approvals == 1 ? "One thing waits" : "\(approvals) things wait") on you."
   }()
   return baseRoom("Who's doing what?",brief:brief,action:approvals > 0 ? ("Go to today",{ hub.baseDeep = false; hubSelect(.home) }) : nil,
-                  more:[("messages",{ hubHomeOpenRoom(6) }),("jobs",{ baseOpen(.jobs) }),("crew station",{ baseOpen(.crewStation) })]) {
+                  more:[("messages",{ hubHomeOpenRoom(6) }),("jobs",{ baseOpen(.jobs) })] + (RedFront.shows(.crewStation) ? [("crew station",{ baseOpen(.crewStation) })] : [])) {
    baseThing {
     ForEach(Array(crew.enumerated()),id:\.offset) { index,desk in
      let age = desk.at.map { Date().timeIntervalSince($0) }
@@ -428,7 +428,7 @@ extension CompanionInterfaceView {
    return "\(shield.line) (\(when))" + jobsWords
   }()
   return baseRoom("Is everything safe?",brief:brief,action:(g.checking ? "Checking…" : "Run a check now",{ Task { await g.runChecks() } }),
-                  more:[("safety checks",{ baseOpen(.shield) }),("daily jobs",{ baseOpen(.systems) }),("more tools",{ baseOpen(.hacking) })]) {
+                  more:[("safety checks",{ baseOpen(.shield) }),("daily jobs",{ baseOpen(.systems) })] + (RedFront.shows(.hacking) ? [("more tools",{ baseOpen(.hacking) })] : [("accounts & keys",{ baseOpen(.accounts) })])) {
    HStack(alignment:.center,spacing:22) {
     ZStack {
      Circle().stroke(ringColor.opacity(0.25),lineWidth:10)

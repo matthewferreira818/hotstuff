@@ -32,6 +32,11 @@ enum RedFront {
  ]
 
  // Each crew desk gets its own colour and letter, the same every time.
+ // Pages Matthew doesn't use, cleared from the red look (2026-12-08: "clear useless tabs"). Hidden, not deleted: the base unit still
+ // has every one, and "Base unit" in the top bar brings them back.
+ static let hidden: Set<HubSection> = [.game,.stream,.lab,.realFake,.council,.hacking,.crewStation]
+ static func shows(_ section: HubSection) -> Bool { !BaseUnit.red || !hidden.contains(section) }
+
  static func tabID(for section: HubSection) -> String? { section == .stocks ? "robots" : BaseUnit.pad(for:section)?.id }
 
  static func crewColor(_ name: String) -> Color {

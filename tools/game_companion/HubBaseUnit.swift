@@ -176,7 +176,7 @@ extension CompanionInterfaceView {
 
  // Inside a room's full pages (opened from "more:"), a slim row: back to the room's front, then the room's other pages.
  @ViewBuilder var baseSubTabs: some View {
-  if !baseShowsFront, !basePrivateShowing, let pad = BaseUnit.pad(for:hub.section), BaseUnit.frontSections.contains(pad.home) {
+  if !baseShowsFront, !basePrivateShowing, !(BaseUnit.red && hub.section == .stocks), let pad = BaseUnit.pad(for:hub.section), BaseUnit.frontSections.contains(pad.home) {
    ScrollView(.horizontal,showsIndicators:false) {
     HStack(spacing:6) {
      Button { hub.baseDeep = false; hubSelect(pad.home) } label: {
@@ -184,7 +184,7 @@ extension CompanionInterfaceView {
        .padding(.horizontal,10).frame(minHeight:30)
      }
      .buttonStyle(.plain).accessibilityLabel("Back to \(pad.name)")
-     if pad.rooms.count > 1 { ForEach(pad.rooms) { section in baseSubTab(section) } }
+     if pad.rooms.count > 1 { ForEach(pad.rooms.filter { RedFront.shows($0) && !(BaseUnit.red && $0 == .stocks) }) { section in baseSubTab(section) } }
     }
    }
    .padding(.horizontal,14).padding(.bottom,8)

@@ -10,18 +10,14 @@ import Foundation
 struct CrewSignal { var chat: String; var date: Date; var what: String; var to: String = "" }   // chat = canonical key (CrewSignals.canon); to = the tag's "→ name" (Hotline posts), used by the pixel station
 
 enum CrewSignals {
- // Every chat in meeting-room/notes/crew-roster.md that is a chat (display name, canonical key, role).
+ // Every chat in meeting-room/notes/crew-roster.md that is a chat (display name, canonical key, role). Crew of three since 2026-12-08:
+ // Friday has her own tile, New beginning is "Cloud Claude", so NB2 is the only Mac chat listed here.
  static let roster: [(name: String,key: String,role: String)] = [
-  ("LC-Manager","lc-manager","Local Claude chat on Matthew's Mac"),
-  ("LC-TikTok","lc-tiktok","Local Claude chat on Matthew's Mac"),
-  ("LC-Helm: build revamp (B v2)","lc-helm-build","Local Claude chat on Matthew's Mac"),
-  ("LC_Helm","lc-helm","Local Claude chat on Matthew's Mac"),
-  ("LC-Makeover","lc-makeover","Local Claude chat on Matthew's Mac"),
-  ("LC-Trends","lc-trends","Local Claude chat on Matthew's Mac"),
-  ("LC-Work","lc-work","Local Claude chat on Matthew's Mac"),
-  ("LC-CrewState","lc-crewstate","Local Claude chat on Matthew's Mac"),
-  ("LC-Pixels","lc-pixels","Local Claude chat on Matthew's Mac"),
+  ("NB2","nb2","Builds and gates The Helm · owns the practice robots"),
  ]
+ // Retired chats (crew-roster.md): an old room post from one of these no longer puts it on the station.
+ static let retired: Set<String> = ["lc-manager","lc-tiktok","lc-helm-build","lc-helm","lc-makeover","lc-trends","lc-work",
+  "lc-crewstate","lc-pixels","lc-stocks","lc-research","closer","fixer"]
  // Branch -> owner key (BOARD.md / crew-roster.md).
  static let branchOwners: [(branch: String,key: String)] = [
   ("friday-phase1-chat","lc-tiktok"),("friday-phase1-crew","lc-helm-build"),

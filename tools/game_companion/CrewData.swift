@@ -104,8 +104,13 @@ enum CrewData {
    last[name] = message
   }
   var order: [String] = []
-  for name in last.keys.sorted() where name.hasPrefix("LC-") || name == "Local Claude" { order.append(name) }
-  for name in ["Cloud Claude","Roxy","Grok","Browser Claude"] where last[name] != nil || name != "Browser Claude" { order.append(name) }
+  for name in last.keys.sorted() where (name.hasPrefix("LC-") || name == "Local Claude") && !CrewSignals.retired.contains(CrewSignals.canon(name)) { order.append(name) }
+  // Crew of three (2026-12-08): Cloud Claude always has a desk; Roxy, Grok and the browser helper only while they have posted in the last week.
+  let week: TimeInterval = 7 * 86400
+  for name in ["Cloud Claude","Roxy","Grok","Browser Claude"] {
+   let fresh = last[name]?.date.map { now.timeIntervalSince($0) < week } ?? false
+   if name == "Cloud Claude" || fresh { order.append(name) }
+  }
   for name in order {
    let kind: CrewKind = (name.hasPrefix("LC-") || name == "Local Claude") ? .chat : (name == "Cloud Claude" ? .cloud : .agent)
    let role: String

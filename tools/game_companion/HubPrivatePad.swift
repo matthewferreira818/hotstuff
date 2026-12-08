@@ -114,7 +114,8 @@ struct PrivatePadStatus {
 }
 
 extension CompanionInterfaceView {
- var privatePadLabel: String? { privatePad.config?.name.lowercased() }
+ // Matthew, 2026-12-08: the pad is called "key", with the lock, so her name never shows on the pads.
+ var privatePadLabel: String? { privatePad.config == nil ? nil : "key" }
 
  var basePrivatePad: some View {
   let model = privatePad
@@ -129,17 +130,17 @@ extension CompanionInterfaceView {
     Spacer(minLength:6)
     Text(privatePadLabel ?? "").font(.system(size:14,weight:.bold))
    }
-   .foregroundStyle(on ? Color.white : BaseUnit.tapeInk)
+   .foregroundStyle(on ? Color.white : BaseUnit.keyInk)
    .padding(10)
    .frame(maxWidth:.infinity,minHeight:basePadHeight,maxHeight:basePadHeight)
-   .background(RoundedRectangle(cornerRadius:12).fill(on ? BaseUnit.orange : BaseUnit.tape))
+   .background(RoundedRectangle(cornerRadius:12).fill(on ? BaseUnit.orange : BaseUnit.key))
    .overlay(RoundedRectangle(cornerRadius:12).stroke(on ? BaseUnit.orangeDeep : BaseUnit.bodyLo,lineWidth:1.5))
    .shadow(color:.black.opacity(0.45),radius:2,y:2)
    .contentShape(RoundedRectangle(cornerRadius:12))
   }
   .buttonStyle(.plain)
   .keyboardShortcut("7",modifiers:.command)
-  .accessibilityLabel("\(privatePadLabel ?? "private"), locked pad")
+  .accessibilityLabel("Key, locked pad")
   .help("Locked. Opens with Touch ID or your Mac's password (Command-7)")
  }
 

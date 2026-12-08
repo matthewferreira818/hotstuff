@@ -22,6 +22,9 @@ enum BaseUnit {
  static let orangeDeep = HubTheme.hex(0xC23D0C)
  static let tape = HubTheme.hex(0xEFE3B8)
  static let tapeInk = HubTheme.hex(0x6B5A28)
+ // The locked "key" pad: deep steel blue, so it never looks like a normal pad or like orange ("you are here").
+ static let key = HubTheme.hex(0x24405F)
+ static let keyInk = HubTheme.hex(0xCFE0F2)
 
  struct Pad: Identifiable {
   let id: String

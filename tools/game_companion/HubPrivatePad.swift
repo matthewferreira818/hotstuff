@@ -23,6 +23,9 @@ struct PrivatePadConfig: Decodable {
  // {"handled": true|false, "reply": "..."}. Handled = the reply is shown and the model is not asked. The script holds a short,
  // fixed list of safe Mac actions (open an app, find a file...): the code decides, never the model. Missing = chat only.
  let helper: String?
+ // Optional second desk, shown beside the chat in the same locked room (Matthew, 2026-12-08: "beside"). It is read-only:
+ // a helper that rates news headlines writes a daily notebook in its folder, and the desk shows the newest day. No chat.
+ let desk: PadDesk?
 
  static var fileURL: URL { FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Claude/friday-private/helm-pad.json") }
  static func load() -> PrivatePadConfig? {
@@ -32,6 +35,47 @@ struct PrivatePadConfig: Decodable {
  }
  var folderURL: URL { FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Claude/friday-private",isDirectory:true).appendingPathComponent(folder,isDirectory:true) }
  var title: String { name.prefix(1).uppercased() + name.dropFirst() }
+}
+
+struct PadDesk: Decodable {
+ let name: String
+ let folder: String        // under the private folder, like `folder` above
+ let note: String?         // one line you want shown, e.g. the latest test result
+ let schedule: String?     // plain words, e.g. "weekdays 4:30 PM"
+ var folderURL: URL { FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Claude/friday-private",isDirectory:true).appendingPathComponent(folder,isDirectory:true) }
+ var title: String { name.prefix(1).uppercased() + name.dropFirst() }
+}
+
+// One rating from the desk's notebook (one JSON object per line). Unknown fields are ignored.
+struct DeskRating: Decodable, Identifiable {
+ let kind: String?         // "buy" (a robot bought it today) or "watch"
+ let symbol: String
+ let mood: String          // positive / negative / neutral
+ let headline: String?
+ let robot: String?
+ var id: String { (kind ?? "") + symbol + (robot ?? "") + (headline ?? "") }
+}
+
+struct PadDeskStatus {
+ var day: String?           // the notebook file's date, "2026-12-09"
+ var at: Date?
+ var ratings: [DeskRating] = []
+ var days = 0
+
+ // The newest notebook/YYYY-MM-DD.jsonl in the desk's folder. At most the last 256 KB of it is read.
+ static func read(_ folder: URL) -> PadDeskStatus {
+  var status = PadDeskStatus()
+  let book = folder.appendingPathComponent("notebook",isDirectory:true)
+  let files = ((try? FileManager.default.contentsOfDirectory(at:book,includingPropertiesForKeys:[.contentModificationDateKey],options:[.skipsHiddenFiles])) ?? [])
+   .filter { $0.pathExtension == "jsonl" }.sorted { $0.lastPathComponent < $1.lastPathComponent }
+  status.days = files.count
+  guard let newest = files.last, let text = PrivatePadStatus.tail(newest,bytes:262_144) else { return status }
+  status.day = newest.deletingPathExtension().lastPathComponent
+  status.at = (try? newest.resourceValues(forKeys:[.contentModificationDateKey]))?.contentModificationDate
+  let decoder = JSONDecoder()
+  status.ratings = text.split(separator:"\n").compactMap { try? decoder.decode(DeskRating.self,from:Data($0.utf8)) }
+  return status
+ }
 }
 
 struct PadAccount: Decodable, Identifiable {
@@ -101,6 +145,7 @@ struct PrivatePadStatus {
  @Published var open = false          // the room is on the screen
  @Published var unlocked = false
  @Published var status = PrivatePadStatus()
+ @Published var desk = PadDeskStatus()
  @Published var note = ""
  @Published var lines: [PadLine] = []   // on screen only while unlocked; kept in her private folder on this Mac (Matthew, 2026-12-08)
  @Published var draft = ""
@@ -112,9 +157,11 @@ struct PrivatePadStatus {
  func reload() {
   config = PrivatePadConfig.load()
   guard let folder = config?.folderURL else { return }
+  let deskFolder = config?.desk?.folderURL
   Task.detached(priority:.userInitiated) {
    let fresh = PrivatePadStatus.read(folder)
-   await MainActor.run { self.status = fresh }
+   let freshDesk = deskFolder.map { PadDeskStatus.read($0) } ?? PadDeskStatus()
+   await MainActor.run { self.status = fresh; self.desk = freshDesk }
   }
  }
 
@@ -287,12 +334,18 @@ extension CompanionInterfaceView {
      Text(sample).font(.system(size:14)).foregroundStyle(BaseUnit.ink).lineLimit(4).fixedSize(horizontal:false,vertical:true)
     }
    }
-   if live { privatePadChat } else {
-    baseThing {
-     Text("\(model.config?.name.lowercased() ?? "her")> not live yet").font(.system(size:13,design:.monospaced)).foregroundStyle(BaseUnit.sub)
-     Text("Her chat opens here once her training is done. Stays unlocked until you press Lock or quit the app.").font(.system(size:11.5)).foregroundStyle(BaseUnit.sub)
+   let chat = Group {
+    if live { privatePadChat } else {
+     baseThing {
+      Text("\(model.config?.name.lowercased() ?? "her")> not live yet").font(.system(size:13,design:.monospaced)).foregroundStyle(BaseUnit.sub)
+      Text("Her chat opens here once her training is done. Stays unlocked until you press Lock or quit the app.").font(.system(size:11.5)).foregroundStyle(BaseUnit.sub)
+     }
     }
    }
+   if let desk = model.config?.desk {
+    if hub.compact { chat; privatePadDesk(desk) }
+    else { HStack(alignment:.top,spacing:10) { chat; privatePadDesk(desk).frame(width:360) } }
+   } else { chat }
   }
   .onAppear { model.reload() }
  }
@@ -318,6 +371,58 @@ extension CompanionInterfaceView {
       Text(a.status ?? "not connected").font(.system(size:12,design:.monospaced))
        .foregroundStyle((a.status ?? "").contains("post") ? BaseUnit.orange : BaseUnit.sub)
      }
+    }
+   }
+  }
+ }
+
+ // The second desk: read-only. The newest day of headline ratings, robot buys first, then the bad-news ones.
+ func privatePadDesk(_ desk: PadDesk) -> some View {
+  let d = privatePad.desk
+  let count: (String) -> Int = { mood in d.ratings.filter { $0.mood == mood }.count }
+  let buys = d.ratings.filter { $0.kind == "buy" }
+  let bad = d.ratings.filter { $0.kind != "buy" && $0.mood == "negative" }
+  let tint: (String) -> Color = { $0 == "negative" ? BaseUnit.orange : ($0 == "positive" ? BaseUnit.ink : BaseUnit.sub) }
+  func row(_ r: DeskRating,_ lead: String) -> some View {
+   VStack(alignment:.leading,spacing:2) {
+    HStack(spacing:8) {
+     Text(lead).font(.system(size:13,weight:.semibold,design:.monospaced)).foregroundStyle(BaseUnit.ink)
+     Spacer()
+     Text(r.mood).font(.system(size:12,weight:.semibold,design:.monospaced)).foregroundStyle(tint(r.mood))
+    }
+    if let h = r.headline { Text(h).font(.system(size:12)).foregroundStyle(BaseUnit.sub).lineLimit(2).fixedSize(horizontal:false,vertical:true) }
+   }
+  }
+  return VStack(alignment:.leading,spacing:10) {
+   baseThing {
+    HStack {
+     Text("\(desk.title)'s desk").font(.system(size:15,weight:.heavy)).foregroundStyle(BaseUnit.ink)
+     Spacer()
+     Text("reads news · never trades").font(.system(size:11,design:.monospaced)).foregroundStyle(BaseUnit.sub)
+    }
+    if d.ratings.isEmpty {
+     Text("No ratings yet." + (desk.schedule.map { " Runs \($0), with the Mac awake." } ?? ""))
+      .font(.system(size:13)).foregroundStyle(BaseUnit.sub).fixedSize(horizontal:false,vertical:true)
+    } else {
+     Text("\(d.ratings.count) headlines rated" + (d.day.map { " · \($0)" } ?? "")).font(.system(size:13)).foregroundStyle(BaseUnit.ink)
+     Text("\(count("negative")) bad · \(count("neutral")) neutral · \(count("positive")) good" + (d.at.map { " · ran \(crewChatTime($0))" } ?? ""))
+      .font(.system(size:12,design:.monospaced)).foregroundStyle(BaseUnit.sub)
+     if d.days > 1 { Text("\(d.days) days in the notebook").font(.system(size:11.5)).foregroundStyle(BaseUnit.sub) }
+    }
+    if let note = desk.note { Text(note).font(.system(size:12)).foregroundStyle(BaseUnit.sub).fixedSize(horizontal:false,vertical:true) }
+    HStack(spacing:8) { baseSmallButton("open folder") { NSWorkspace.shared.open(desk.folderURL) } }.padding(.top,2)
+   }
+   if !d.ratings.isEmpty {
+    baseThing {
+     Text("today's robot buys").font(.system(size:11.5,design:.monospaced)).foregroundStyle(BaseUnit.sub)
+     if buys.isEmpty { Text("None today.").font(.system(size:13)).foregroundStyle(BaseUnit.sub) }
+     ForEach(buys) { r in row(r,"\(r.symbol)" + (r.robot.map { " · \($0)" } ?? "")) }
+    }
+    baseThing {
+     Text("bad news on the watchlist").font(.system(size:11.5,design:.monospaced)).foregroundStyle(BaseUnit.sub)
+     if bad.isEmpty { Text("None today.").font(.system(size:13)).foregroundStyle(BaseUnit.sub) }
+     ForEach(bad.prefix(8)) { r in row(r,r.symbol) }
+     if bad.count > 8 { Text("+\(bad.count - 8) more in the folder").font(.system(size:11.5)).foregroundStyle(BaseUnit.sub) }
     }
    }
   }

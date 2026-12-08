@@ -25,7 +25,7 @@
   "channels": {
     "site_feed": "active",
     "x": "off",
-    "facebook": "off",
+    "facebook": "active",
     "instagram": "pending",
     "tiktok": "drafts_only",
     "pinterest": "packs_only"
@@ -137,7 +137,7 @@
     }
   ],
   "channel_notes": {
-    "facebook": "OFF since 2026-11-19: the Page token was invalidated (Graph API error 190/460); every daily post since has failed. Earlier: one public card confirmed Nov 5. No Facebook posting or frequency claim until a new token is in and ~7 public days are observed.",
+    "facebook": "Token renewed 2026-12-08 (it was dead 2026-11-19 to 12-07, Graph API 190/460; every daily post in that gap failed). One public ECS post confirmed logged out on 2026-12-08. No daily-frequency claim until ~7 public days in a row are observed (earliest ~Dec 15).",
     "others": "Public CLAUDE.md remains the status source; code schedules alone do not prove posting."
   },
   "posting_frequencies": {},
@@ -165,5 +165,5 @@
     ".github/workflows/traffic-report.yml",
     ".github/workflows/watch-changes.yml"
   ],
-  "catalog_note": "Configured */3 calendar-day cron with backup fires; month boundary may yield a shorter interval. It is a schedule, not guaranteed observed refresh. PAUSED: CJ disabled our API access; every refresh since 2026-11-04 has failed, so the live lineup dates from 2026-11-04. No 'every 3 days' / 'fresh lineup' claim until refreshes succeed again (site copy changed 2026-11-25)."
+  "catalog_note": "Configured */3 calendar-day cron with backup fires; month boundary may yield a shorter interval. It is a schedule, not guaranteed observed refresh. Refreshes failed 2026-11-04 to 12-07 (CJ froze our API access); resumed 2026-12-08 (run 48041733848, 200 products). Site copy restored 2026-12-08."
 }

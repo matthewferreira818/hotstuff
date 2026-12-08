@@ -188,6 +188,7 @@ extension CompanionInterfaceView {
 
  // One room: the question, the brief line (with at most one button), the things, then "more:".
  func baseRoom<Content: View>(_ question: String,brief: String,action: (String,() -> Void)? = nil,more: [(String,() -> Void)] = [],
+                               wide: Bool = false,
                                @ViewBuilder _ content: () -> Content) -> some View {
   ScrollView {
    VStack(alignment:.leading,spacing:14) {
@@ -215,8 +216,9 @@ extension CompanionInterfaceView {
     if !more.isEmpty { baseMoreRow(more) }
    }
    .padding(.horizontal,hub.compact ? 14 : 22).padding(.top,4).padding(.bottom,18)
-   .frame(maxWidth:BaseUnit.red ? 1180 : 860,alignment:.leading)
-   .frame(maxWidth:.infinity,alignment:.leading)
+   // wide rooms (the private pad) grow with the window and sit in the middle, so full screen isn't half empty (2026-12-08)
+   .frame(maxWidth:wide ? 1180 : (BaseUnit.red ? 1180 : 860),alignment:.leading)
+   .frame(maxWidth:.infinity,alignment:wide ? .center : .leading)
   }
   .scrollIndicators(.hidden)
  }

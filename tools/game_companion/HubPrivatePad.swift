@@ -201,7 +201,7 @@ extension CompanionInterfaceView {
    return "Not live yet. Her newest save is from \(crewChatTime(point.at)) (\(bytes))."
   }()
   return baseRoom("\(title)'s office",brief:brief,action:("Lock",{ model.lock() }),
-                  more:[("open her folder",{ if let c = model.config { NSWorkspace.shared.open(c.folderURL) } }),("refresh",{ model.reload() })]) {
+                  more:[("open her folder",{ if let c = model.config { NSWorkspace.shared.open(c.folderURL) } }),("refresh",{ model.reload() })],wide:true) {
    HStack(alignment:.top,spacing:10) {
     baseTile("training",s.progress ?? "no log yet",(s.logAt.map { "log updated \(crewChatTime($0))" } ?? "no log in her folder") + " · on this Mac")
     baseTile("saves",String(s.checkpoints),s.checkpoint.map { "newest: \($0.name)" } ?? "none yet")
@@ -229,7 +229,7 @@ extension CompanionInterfaceView {
   let model = privatePad
   let who = model.config?.name.lowercased() ?? "her"
   return baseThing {
-   PadOrb(state:model.thinking ? .thinking : (model.speakingUntil > Date() ? .speaking : .idle))
+   PadOrb(state:model.thinking ? .thinking : (model.speakingUntil > Date() ? .speaking : .idle),size:hub.compact ? 120 : 200)
     .frame(maxWidth:.infinity)
    if model.lines.isEmpty {
     Text("say hi. this chat disappears when the pad locks.").font(.system(size:12.5)).foregroundStyle(BaseUnit.sub)

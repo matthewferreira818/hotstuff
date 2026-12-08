@@ -493,7 +493,7 @@ struct RunicConstellation: View {
  var body: some View {
   Canvas { ctx,box in
    let c = CGPoint(x:box.width / 2,y:box.height / 2)
-   let R = Double(size) * 0.5
+   let R = Double(size) * 0.44   // outer ring about the old sphere's size, so it fits the same tight spots (small mode cut the top off, 2026-12-08)
    let glow: Double = m.glow
    let voice: Double = m.level
    let listen: Double = m.teal

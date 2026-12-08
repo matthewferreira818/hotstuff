@@ -11,17 +11,18 @@ enum HubTheme {
  }
 
  // Surfaces: layered blacks instead of shadows.
- static var background: Color { hex(highContrast ? 0x000000 : 0x141817) }
- static var sidebar: Color { hex(highContrast ? 0x000000 : 0x101413) }
- static var card: Color { hex(highContrast ? 0x0A0C0B : 0x1D2420) }
- static var line: Color { hex(highContrast ? 0x33403A : 0x2C3631) }
+ static var red: Bool { UserDefaults.standard.object(forKey:"hub.redFront") as? Bool ?? true }   // Matthew's black-and-red look (2026-12-08)
+ static var background: Color { hex(highContrast ? 0x000000 : (red ? 0x0D0607 : 0x141817)) }
+ static var sidebar: Color { hex(highContrast ? 0x000000 : (red ? 0x0A0405 : 0x101413)) }
+ static var card: Color { hex(highContrast ? 0x0A0C0B : (red ? 0x1A0F11 : 0x1D2420)) }
+ static var line: Color { hex(highContrast ? 0x33403A : (red ? 0x342023 : 0x2C3631)) }
  // Controls: black with a visible outline (white in High contrast).
- static var control: Color { hex(highContrast ? 0x000000 : 0x101413) }
- static var controlOutline: Color { hex(highContrast ? 0xFFFFFF : 0x76897E) }
+ static var control: Color { hex(highContrast ? 0x000000 : (red ? 0x120809 : 0x101413)) }
+ static var controlOutline: Color { hex(highContrast ? 0xFFFFFF : (red ? 0x7A5559 : 0x76897E)) }
 
  // Text: off-white by default (pure white on pure black glares), pure white in High contrast.
- static var text: Color { hex(highContrast ? 0xFFFFFF : 0xE8ECE5) }
- static var subtext: Color { hex(highContrast ? 0xB8C4BC : 0x9CAC9D) }   // 8.4:1 on the card (Midnight), 9.6:1 (High contrast)
+ static var text: Color { hex(highContrast ? 0xFFFFFF : (red ? 0xF4F1F1 : 0xE8ECE5)) }
+ static var subtext: Color { hex(highContrast ? 0xB8C4BC : (red ? 0xB0A6A7 : 0x9CAC9D)) }   // 8.4:1 on the card (Midnight), 9.6:1 (High contrast)
 
  // Small highlights only. Never the only signal: every status also has a word or an icon.
  static let crimson = hex(0xD94A63)

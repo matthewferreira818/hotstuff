@@ -8,18 +8,20 @@ import AppKit
 // new reads, sends, posts, spends or trades. Pages that lost their pad (Launchpad, Game, Accounts, Stream, Helper, Council)
 // are still one ⌘K away. "Classic" in the top bar (or More > Base unit in the old look) switches between the two.
 enum BaseUnit {
- static let body = HubTheme.hex(0x262624)
- static let bodyHi = HubTheme.hex(0x3A3A37)
- static let bodyLo = HubTheme.hex(0x0D0D0C)
- static let pad = HubTheme.hex(0x3A3A37)
- static let padDark = HubTheme.hex(0x161615)
- static let screen = HubTheme.hex(0x050505)
- static let bezel = HubTheme.hex(0x1A1A19)
- static let page = HubTheme.hex(0x151514)
- static let ink = HubTheme.hex(0xEEECE6)
- static let sub = HubTheme.hex(0xA9A7A1)
- static let orange = HubTheme.hex(0xFF5A1F)
- static let orangeDeep = HubTheme.hex(0xC23D0C)
+ // Red front (2026-12-08): the same rooms in Matthew's black-and-red glass look. Read on every draw, like High contrast.
+ static var red: Bool { UserDefaults.standard.object(forKey:"hub.redFront") as? Bool ?? true }
+ static var body: Color { red ? HubTheme.hex(0x0D0607) : HubTheme.hex(0x262624) }
+ static var bodyHi: Color { red ? Color.white.opacity(0.14) : HubTheme.hex(0x3A3A37) }
+ static var bodyLo: Color { red ? Color.black.opacity(0.5) : HubTheme.hex(0x0D0D0C) }
+ static var pad: Color { red ? Color.white.opacity(0.08) : HubTheme.hex(0x3A3A37) }
+ static var padDark: Color { red ? Color.white.opacity(0.04) : HubTheme.hex(0x161615) }
+ static var screen: Color { red ? Color.black.opacity(0.35) : HubTheme.hex(0x050505) }
+ static var bezel: Color { red ? Color.white.opacity(0.045) : HubTheme.hex(0x1A1A19) }
+ static var page: Color { red ? HubTheme.hex(0x060304) : HubTheme.hex(0x151514) }
+ static var ink: Color { red ? HubTheme.hex(0xF4F1F1) : HubTheme.hex(0xEEECE6) }
+ static var sub: Color { red ? HubTheme.hex(0xA8A0A1) : HubTheme.hex(0xA9A7A1) }
+ static var orange: Color { red ? HubTheme.hex(0xFF3B41) : HubTheme.hex(0xFF5A1F) }
+ static var orangeDeep: Color { red ? HubTheme.hex(0xC81E26) : HubTheme.hex(0xC23D0C) }
  static let tape = HubTheme.hex(0xEFE3B8)
  static let tapeInk = HubTheme.hex(0x6B5A28)
  // The locked "key" pad: deep steel blue, so it never looks like a normal pad or like orange ("you are here").

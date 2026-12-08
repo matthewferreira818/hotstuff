@@ -226,8 +226,8 @@ struct FridayMeSection: View {
      .onDrop(of:[.fileURL,.image],isTargeted:nil) { providers in pasteImages(providers); return true }
      .accessibilityLabel("Message Friday")
     Button { sendNow() } label: {
-     Text("Send").font(.system(size:13,weight:.semibold)).foregroundStyle(HubTheme.background).padding(.horizontal,14).frame(height:HubTheme.minTarget)
-      .background(HubTheme.green.opacity(canSend ? 1 : 0.4),in:RoundedRectangle(cornerRadius:8))
+     Text("Send").font(.system(size:13,weight:.semibold)).foregroundStyle(HubTheme.red ? Color.white : HubTheme.background).padding(.horizontal,14).frame(height:HubTheme.minTarget)
+      .background((HubTheme.red ? HubTheme.hex(0xE5262D) : HubTheme.green).opacity(canSend ? 1 : 0.4),in:RoundedRectangle(cornerRadius:8))
     }.buttonStyle(.plain).disabled(!canSend)
    }
    Text("Return sends. Long messages are fine. Add a picture with the photo button, paste, or drop it in.").font(.system(size:10.5)).foregroundStyle(HubTheme.subtext)
@@ -271,10 +271,10 @@ struct FridayMeSection: View {
      ForEach(line.images,id:\.self) { path in
       if let img = NSImage(contentsOfFile:path) { Image(nsImage:img).resizable().scaledToFit().frame(maxWidth:220,maxHeight:180).clipShape(RoundedRectangle(cornerRadius:8)) }
      }
-     if !line.text.isEmpty { Text(line.text).font(.system(size:13.5)).foregroundStyle(line.mine ? HubTheme.background : HubTheme.text).textSelection(.enabled) }
+     if !line.text.isEmpty { Text(line.text).font(.system(size:13.5)).foregroundStyle(line.mine ? (HubTheme.red ? Color.white : HubTheme.background) : HubTheme.text).textSelection(.enabled) }
     }
     .padding(.horizontal,12).padding(.vertical,8)
-    .background(line.mine ? HubTheme.green : HubTheme.control,in:RoundedRectangle(cornerRadius:14))
+    .background(line.mine ? (HubTheme.red ? HubTheme.hex(0xB3171E) : HubTheme.green) : HubTheme.control,in:RoundedRectangle(cornerRadius:14))   // red look: his bubbles are red
     Text((line.mine ? "You" : "Friday") + " · " + Self.time.string(from:line.at)).font(.system(size:10.5)).foregroundStyle(HubTheme.subtext)
     if line.mine, let note = dm.note(forMessage:String(line.id.dropFirst(2))) { Text(note).font(.system(size:11)).foregroundStyle(HubTheme.amber) }
    }

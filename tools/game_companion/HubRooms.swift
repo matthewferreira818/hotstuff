@@ -184,7 +184,7 @@ extension CompanionInterfaceView {
     if !more.isEmpty { baseMoreRow(more) }
    }
    .padding(.horizontal,hub.compact ? 14 : 22).padding(.top,4).padding(.bottom,18)
-   .frame(maxWidth:860,alignment:.leading)
+   .frame(maxWidth:BaseUnit.red ? 1180 : 860,alignment:.leading)
    .frame(maxWidth:.infinity,alignment:.leading)
   }
   .scrollIndicators(.hidden)

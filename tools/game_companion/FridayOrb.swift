@@ -14,14 +14,14 @@ enum OrbState { case off, idle, listening, thinking, speaking }
 
 // How Friday looks. The choice is saved on this Mac and shared by every place she appears.
 enum FridayLook: String, CaseIterable, Identifiable {
- case orb, faces, robot, fire
+ case runes, orb, faces, robot, fire
  var id: String { rawValue }
  var title: String {
-  switch self { case .orb: return "Red orb"; case .faces: return "Emoji faces"; case .robot: return "Robot"; case .fire: return "Fire" }
+  switch self { case .runes: return "Runic constellation"; case .orb: return "Red orb"; case .faces: return "Emoji faces"; case .robot: return "Robot"; case .fire: return "Fire" }
  }
  func emoji(for state: OrbState) -> String {
   switch self {
-  case .orb: return ""
+  case .runes, .orb: return ""
   case .faces:
    switch state { case .off: return "😴"; case .idle: return "🙂"; case .listening: return "👂"; case .thinking: return "🤔"; case .speaking: return "😄" }
   case .robot:
@@ -36,7 +36,7 @@ enum FridayLook: String, CaseIterable, Identifiable {
  @Published var look: FridayLook { didSet { UserDefaults.standard.set(look.rawValue,forKey:"friday.appearance") } }
  // True while the pointer is over an orb, which brings the look picker fully into view.
  @Published var hovering = false
- init() { look = FridayLook(rawValue:UserDefaults.standard.string(forKey:"friday.appearance") ?? "") ?? .orb }
+ init() { look = FridayLook(rawValue:UserDefaults.standard.string(forKey:"friday.appearance") ?? "") ?? .runes }
 }
 
 // How the orb moves, worked out one frame at a time. Every number that depends on what Friday is doing (how fast the light drifts,
@@ -136,6 +136,9 @@ struct FridayOrb: View {
   let m = dynamics.step(t:t,state:state,level:level,moves:moves)
   let time = moves ? t : 0
   ZStack {
+   if appearance.look == .runes {
+    RunicConstellation(m:m,time:time,state:state,size:size)
+   } else {
    aura(m,time)
    if appearance.look == .orb {
     sphere(m,time)
@@ -147,6 +150,7 @@ struct FridayOrb: View {
      .opacity(0.7 + 0.3 * min(1,m.glow / 0.55))
    }
    sparks(m,time)
+   }
   }
   .frame(width:size * 1.7,height:size * 1.45)
   .contentShape(Rectangle())
@@ -357,6 +361,7 @@ struct FridayLookDock: View {
 
  @ViewBuilder private func glyph(_ look: FridayLook) -> some View {
   switch look {
+  case .runes: Text("ᛟ").font(.system(size:17,weight:.semibold)).foregroundStyle(Noir.crimsonLight)
   case .orb:
    Circle().fill(RadialGradient(colors:[Color(red:0.95,green:0.67,blue:0.68),Noir.crimson,Noir.crimsonDeep],center:UnitPoint(x:0.35,y:0.30),startRadius:0,endRadius:14)).frame(width:18,height:18)
   case .faces: Text("😊").font(.system(size:17))
@@ -430,5 +435,99 @@ extension View {
    .padding(.vertical,11)
    .background(RoundedRectangle(cornerRadius:14,style:.continuous).fill(Color.white.opacity(0.06)))
    .overlay(RoundedRectangle(cornerRadius:14,style:.continuous).stroke(Color.white.opacity(0.10),lineWidth:1))
+ }
+}
+
+
+// Runic constellation (Matthew, 2026-12-08: "runic constellation, and while speaking different stars light up ... mystical, mesmerizing").
+// Two rings of runes turn slowly in opposite directions around a soft core, and a constellation of stars drifts between them, linked by
+// threads of light when they pass close. While she speaks, different stars flare with her voice; while she listens the threads turn teal;
+// while she thinks the rings turn faster. One Canvas per frame (no blur layers), so it stays light even in full screen.
+struct RunicConstellation: View {
+ let m: OrbDynamics.Frame
+ let time: Double
+ let state: OrbState
+ let size: CGFloat
+
+ static let runes = Array("ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ").map(String.init)
+ // Fixed star map: angle, distance from the centre (as a share of the radius), and a personal rhythm.
+ static let stars: [(a: Double,r: Double,p: Double)] = (0..<16).map { i in
+  let x = Double(i)
+  return (a: x / 16 * 2 * .pi + sin(x * 12.9898) * 0.35,r: 0.34 + 0.5 * abs(sin(x * 78.233)),p: abs(sin(x * 3.71)) * 6.28)
+ }
+
+ var body: some View {
+  Canvas { ctx,box in
+   let c = CGPoint(x:box.width / 2,y:box.height / 2)
+   let R = Double(size) * 0.5
+   let glow = m.glow
+   let voice = m.level
+   let crimson = Color(red:1.0,green:0.30,blue:0.40)
+   let violet = Color(red:0.70,green:0.52,blue:1.0)
+   let teal = Color(red:0.25,green:0.86,blue:0.80)
+
+   func disc(_ p: CGPoint,_ r: Double,_ color: Color,_ alpha: Double) {
+    let rect = CGRect(x:p.x - r,y:p.y - r,width:r * 2,height:r * 2)
+    ctx.fill(Path(ellipseIn:rect),with:.radialGradient(Gradient(colors:[color.opacity(alpha),color.opacity(0)]),center:p,startRadius:0,endRadius:r))
+   }
+
+   // the haze behind everything, breathing
+   disc(c,R * (1.25 + 0.05 * sin(time * 0.9) + voice * 0.15),crimson,0.20 * glow + 0.15 * voice)
+   disc(c,R * 0.9,violet,0.14 * glow)
+
+   // the two rune rings, turning opposite ways (flowPhase adds up, so speed changes never jump)
+   let rings: [(r: Double,dir: Double,n: Int,font: Double)] = [(0.92,1,22,R * 0.095),(0.62,-1,16,R * 0.085)]
+   for (k,ring) in rings.enumerated() {
+    let rr = R * ring.r
+    ctx.stroke(Path(ellipseIn:CGRect(x:c.x - rr,y:c.y - rr,width:rr * 2,height:rr * 2)),with:.color(crimson.opacity(0.18 + 0.18 * glow)),lineWidth:0.8)
+    for i in 0..<ring.n {
+     let turn: Double = ring.dir * m.flowPhase * (0.35 + 0.15 * Double(k))
+     let a: Double = Double(i) / Double(ring.n) * 2 * .pi + turn
+     let inner: Double = rr - ring.font * 0.9
+     let p = CGPoint(x:c.x + cos(a) * inner,y:c.y + sin(a) * inner)
+     let twinkle: Double = 0.45 + 0.35 * sin(time * 1.7 + Double(i) * 1.3 + Double(k))
+     let rune = RunicConstellation.runes[(i * 3 + k * 7) % RunicConstellation.runes.count]
+     let ink = Color(red:1,green:0.72 + 0.1 * Double(k),blue:0.78).opacity(twinkle * (0.5 + 0.5 * glow))
+     ctx.draw(Text(rune).font(.system(size:ring.font,weight:.medium,design:.serif)).foregroundColor(ink),at:p)
+    }
+   }
+
+   // the constellation: stars drift, close neighbours are linked by threads
+   let pts: [(CGPoint,Double)] = RunicConstellation.stars.enumerated().map { i,s in
+    let a: Double = s.a + m.flowPhase * 0.18
+    let r: Double = R * s.r * (1 + 0.05 * sin(time * 0.8 + s.p))
+    // while she speaks, different stars flare with her voice (each on its own rhythm, so the lit pattern keeps changing)
+    let rhythm: Double = 2.6 + Double(i % 5) * 0.7
+    let wave: Double = max(0,sin(time * rhythm + s.p))
+    let flare: Double = state == .speaking ? voice * wave * wave * wave * 1.8 : 0
+    let bright: Double = min(1.4,0.35 + 0.4 * glow + flare)
+    let x: Double = c.x + cos(a) * r
+    let y: Double = c.y + sin(a) * r * 0.92
+    return (CGPoint(x:x,y:y),bright)
+   }
+   let thread: Color = m.teal > 0.5 ? teal : violet
+   for i in 0..<pts.count {
+    for j in (i + 1)..<pts.count {
+     let d = hypot(pts[i].0.x - pts[j].0.x,pts[i].0.y - pts[j].0.y)
+     let reach = R * 0.62
+     guard d < reach else { continue }
+     var line = Path(); line.move(to:pts[i].0); line.addLine(to:pts[j].0)
+     let near: Double = 1 - d / reach
+     let lit: Double = 0.6 + 0.4 * min(pts[i].1,pts[j].1)
+     let strength: Double = near * (0.25 + 0.35 * glow) * lit
+     ctx.stroke(line,with:.color(thread.opacity(strength)),lineWidth:0.8)
+    }
+   }
+   for (p,bright) in pts {
+    disc(p,R * (0.045 + 0.05 * bright),Color(red:1,green:0.82,blue:0.9),min(1,0.55 * bright))
+    disc(p,R * 0.018,Color.white,min(1,0.9 * bright))
+   }
+
+   // the heart
+   disc(c,R * (0.20 + 0.03 * sin(time * 1.6) + voice * 0.10),Color(red:1,green:0.85,blue:0.88),0.55 + 0.35 * glow)
+   disc(c,R * 0.07,Color.white,0.8)
+  }
+  .allowsHitTesting(false)
+  .accessibilityHidden(true)
  }
 }

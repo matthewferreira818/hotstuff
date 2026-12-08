@@ -304,7 +304,6 @@ extension CompanionInterfaceView {
      FridayOrb(state:state,t:t,level:orbLevel(at:now),size:hub.compact ? 104 : 136,animated:!reduceMotion,showsPicker:false)
       .scaleEffect((1 + 0.018 * breath) * (hub.compact ? 1 : redScale))
     }
-    .drawingGroup()   // flatten the glow, ripples and orb into one GPU layer per frame (full screen lag, 2026-12-08)
     .frame(maxWidth:.infinity).frame(height:hub.compact ? 230 : 290 * redScale)   // the glow never sets the column's width
     .clipped()
     .accessibilityElement(children:.ignore).accessibilityLabel("Friday, \(deckStateWords(state))")

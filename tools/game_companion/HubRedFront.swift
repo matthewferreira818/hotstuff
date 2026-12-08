@@ -128,7 +128,7 @@ extension CompanionInterfaceView {
                          .init(color:HubTheme.hex(0x170506),location:0.58),.init(color:RedFront.bg.opacity(0),location:1)],
                   center:UnitPoint(x:0.5,y:0.44),startRadius:0,endRadius:620)
    RadialGradient(colors:[.clear,.black.opacity(0.7)],center:UnitPoint(x:0.5,y:0.45),startRadius:420,endRadius:900)
-   StarChartBackdrop()
+   StarChartBackdrop().equatable().drawingGroup()   // never changes: drawn once, not every frame (full screen was slow, 2026-12-08)
   }
   .ignoresSafeArea()
   .accessibilityHidden(true)
@@ -1045,7 +1045,8 @@ extension CompanionInterfaceView {
 // A faint star chart behind everything (Matthew, 2026-12-08: "make the backgrounds look cool too"; look from his Gemini board):
 // giant astrolabe circles around Friday's spot, spokes and a few long diagonals with small nodes, and scattered stars.
 // Drawn still (no clock), so it costs nothing per frame.
-struct StarChartBackdrop: View {
+struct StarChartBackdrop: View, Equatable {
+ static func == (a: StarChartBackdrop,b: StarChartBackdrop) -> Bool { true }
  static let stars: [(x: Double,y: Double,s: Double)] = (0..<160).map { i in
   let k = Double(i)
   return (x: abs(sin(k * 12.9898 + 1.3)),y: abs(sin(k * 78.233 + 0.7)),s: 0.5 + abs(sin(k * 3.17)) * 1.1)

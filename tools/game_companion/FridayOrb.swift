@@ -142,6 +142,7 @@ struct FridayOrb: View {
   ZStack {
    if appearance.look == .runes {
     RunicConstellation(m:m,time:time,state:state,size:size)
+     .drawingGroup()   // drawn on the graphics chip: full screen was slow (2026-12-08); everything fits inside the frame, so no square edge
    } else {
    aura(m,time)
    if appearance.look == .orb {
@@ -640,6 +641,7 @@ struct PadOrb: View {
    let t = tl.date.timeIntervalSinceReferenceDate
    let m = dynamics.step(t:t,state:state,level:state == .speaking ? 0.55 + 0.35 * abs(sin(t * 7)) : 0,moves:!reduceMotion)
    RunicConstellation(m:m,time:reduceMotion ? 0 : t,state:state,size:size,crescent:true)
+    .drawingGroup()
   }
   .frame(width:size * 1.7,height:size * 1.5)
  }

@@ -11,6 +11,10 @@ _Last updated: 2026-12-07 9:40 AM by Local Claude (LC-Manager)_
 - Robots: 1 had already run today (moonshot-crypto), I started 6, 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Roll call 2026-12-08 (morning brief, New beginning)
+- Friday: ✅ with Matthew: new Facebook token (public post confirmed) + CJ unfrozen (refresh green, 200 products); Helm base unit live, calmer rooms fixes in · 🔨 Helm branches (red front) · New beginning: ✅ reviewed 2 Helm branches, restored "every 3 days" site wording (7a7783c3), FB daily post went through today · ⛔ none
+- Grok: ✅ Helm design ideas (paused by Matthew) · Roxy: back 12-07, no post since · NB2, LC-Pixels: quiet 18+ days (suggest retiring) · No outreach batch drafted since Mon's send.
+
 ### Roll call 2026-12-07 (morning brief, New beginning)
 - Friday: ✅ stood in for Roxy: own check + OK on Mon batch (Helm-Private 30c7030) · 🔨 checks each new batch when opened · New beginning: ✅ full system check, stale-ping now weekly, card 12-07, TikTok draft · 🔨 Mon send 10:15 AM, robot check 9:43 ET, new drafts (Roxy's job) · ⛔ CJ API + Facebook token (Matthew)
 - Roxy, Grok: offline (Matthew 12-06), back date unknown. Grok's last room check 12-06. RC, LC-Manager: quiet. NB2, LC-Pixels, LC-Stocks: quiet 17+ days (suggest retiring).

@@ -87,7 +87,7 @@ struct PrivatePadStatus {
  @Published var unlocked = false
  @Published var status = PrivatePadStatus()
  @Published var note = ""
- @Published var lines: [PadLine] = []   // this chat only, in memory; wiped on lock
+ @Published var lines: [PadLine] = []   // on screen only while unlocked; kept in her private folder on this Mac (Matthew, 2026-12-08)
  @Published var draft = ""
  @Published var thinking = false
  // The pad orb shows "speaking" for a moment after a reply arrives, longer for longer replies.
@@ -114,8 +114,28 @@ struct PrivatePadStatus {
   guard context.canEvaluatePolicy(.deviceOwnerAuthentication,error:&error) else { note = "This Mac can't ask for Touch ID or the password right now."; return }
   context.evaluatePolicy(.deviceOwnerAuthentication,localizedReason:"open your private pad") { ok,_ in
    DispatchQueue.main.async {
-    if ok { self.unlocked = true; self.open = true; self.note = "" } else { self.note = "Still locked." }
+    if ok { self.unlocked = true; self.open = true; self.note = ""; self.loadHistory() } else { self.note = "Still locked." }
    }
+  }
+ }
+
+ // The chat is saved ONLY on this Mac, in her private folder (folder 700, file 600), never in the repo, the cloud or the crew.
+ // Its name says it is not training data: Claude-made text never goes into her lessons.
+ var historyURL: URL? { config?.folderURL.appendingPathComponent("chat-history (not for training).json") }
+
+ func loadHistory() {
+  guard let url = historyURL else { return }
+  Task.detached(priority:.userInitiated) {
+   let saved = (try? JSONDecoder().decode([PadLine].self,from:Data(contentsOf:url))) ?? []
+   await MainActor.run { if self.unlocked && self.lines.isEmpty { self.lines = saved } }
+  }
+ }
+
+ func saveHistory() {
+  guard let url = historyURL, let data = try? JSONEncoder().encode(lines) else { return }
+  Task.detached(priority:.utility) {
+   try? data.write(to:url,options:[.atomic,.completeFileProtection])
+   try? FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:url.path)
   }
  }
 
@@ -126,11 +146,12 @@ struct PrivatePadStatus {
   guard unlocked, !thinking, !said.isEmpty, let model = config?.model, !model.isEmpty else { return }
   draft = ""; thinking = true
   lines.append(PadLine(mine:true,text:said))
+  saveHistory()
   Task {
    let reply = await PrivatePadModel.ask(model:model,prompt:said)
    await MainActor.run {
     guard self.unlocked else { return }   // locked while she was thinking: drop it, don't show it later
-    self.lines.append(PadLine(mine:false,text:reply)); self.thinking = false; self.speakingUntil = Date().addingTimeInterval(min(8,max(2,Double(reply.count) * 0.05)))
+    self.lines.append(PadLine(mine:false,text:reply)); self.thinking = false; self.saveHistory(); self.speakingUntil = Date().addingTimeInterval(min(8,max(2,Double(reply.count) * 0.05)))
    }
   }
  }
@@ -152,10 +173,11 @@ struct PrivatePadStatus {
  }
 }
 
-struct PadLine: Identifiable {
- let id = UUID()
+struct PadLine: Identifiable, Codable {
+ var id = UUID()
  let mine: Bool
  let text: String
+ var at = Date()
 }
 
 extension CompanionInterfaceView {
@@ -196,7 +218,7 @@ extension CompanionInterfaceView {
   let bytes = s.checkpoint.map { ByteCountFormatter.string(fromByteCount:Int64($0.bytes),countStyle:.file) } ?? ""
   let live = !(model.config?.model ?? "").isEmpty
   let brief: String = {
-   if live { return "She's here, on this Mac only. Nothing you type is saved, and the chat is wiped when this locks." }
+   if live { return "She's here, on this Mac only. Your chat is saved only on this Mac, in her private folder, and hidden when this locks." }
    guard let point = s.checkpoint else { return "Not live yet. No saved training found in her folder." }
    return "Not live yet. Her newest save is from \(crewChatTime(point.at)) (\(bytes))."
   }()
@@ -232,7 +254,7 @@ extension CompanionInterfaceView {
    PadOrb(state:model.thinking ? .thinking : (model.speakingUntil > Date() ? .speaking : .idle),size:hub.compact ? 120 : 200)
     .frame(maxWidth:.infinity)
    if model.lines.isEmpty {
-    Text("say hi. this chat disappears when the pad locks.").font(.system(size:12.5)).foregroundStyle(BaseUnit.sub)
+    Text("say hi. your chat stays on this Mac only.").font(.system(size:12.5)).foregroundStyle(BaseUnit.sub)
    }
    ForEach(model.lines) { line in
     HStack(alignment:.top,spacing:8) {

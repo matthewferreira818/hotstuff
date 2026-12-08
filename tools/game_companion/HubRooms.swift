@@ -21,6 +21,10 @@ struct EcsLedger {
  var emailed: Int?
  var replies: [Reply] = []
  var readAt: Date?
+ var lastSendAt: Date?          // newest email in the send log
+ var lastSendCount = 0          // emails sent that same day (Moncton)
+ var todayReady: Int?           // today's batch (Send date = today in Moncton): emails in it; nil = no batch today
+ var todaySent = 0              // ...and how many of them its SEND LOG shows as sent
 
  static var folder: URL { FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Claude/Helm-Private/ecs",isDirectory:true) }
 
@@ -71,15 +75,34 @@ struct EcsLedger {
   var ledger = EcsLedger()
   var emailed: Set<String> = []
   var found = false
+  var moncton = Calendar(identifier:.gregorian)
+  moncton.timeZone = TimeZone(identifier:"America/Moncton") ?? .current
+  let dayFormat = DateFormatter(); dayFormat.calendar = moncton; dayFormat.timeZone = moncton.timeZone; dayFormat.dateFormat = "yyyy-MM-dd"
+  let today = dayFormat.string(from:Date())
   if let sends = table("send-log.csv") {
    found = true
+   let times = sends.compactMap { date($0["sent_at"] ?? "") }
+   if let newest = times.max() {
+    ledger.lastSendAt = newest
+    ledger.lastSendCount = times.filter { moncton.isDate($0,inSameDayAs:newest) }.count
+   }
    emailed.formUnion(sends.compactMap { $0["to"]?.lowercased().trimmingCharacters(in:.whitespaces) }.filter { !$0.isEmpty })
   }
   let batches = folder.appendingPathComponent("outreach-batches",isDirectory:true)
   if let files = try? FileManager.default.contentsOfDirectory(at:batches,includingPropertiesForKeys:nil) {
    found = true
    for file in files where file.pathExtension == "md" {
-    if let text = try? String(contentsOf:file,encoding:.utf8) { emailed.formUnion(sentInBatch(text)) }
+    if let text = try? String(contentsOf:file,encoding:.utf8) {
+     let sent = sentInBatch(text)
+     emailed.formUnion(sent)
+     // Today's batch: a real batch file (not a REVIEW draft) whose approvals say "- Send date: <today>".
+     if !file.lastPathComponent.uppercased().contains("REVIEW"), text.range(of:#"(?m)^-\s*Send date:\s*"# + today,options:.regularExpression) != nil {
+      // Only "Status: SEND" entries count, the same rule as send_batch.py (HOLD rows are skipped).
+      let ready = text.components(separatedBy:"\n").filter { $0.range(of:#"^Status:\s*SEND\b"#,options:.regularExpression) != nil }.count
+      ledger.todayReady = (ledger.todayReady ?? 0) + ready
+      ledger.todaySent += sent.count
+     }
+    }
    }
   }
   if found { ledger.emailed = emailed.count }
@@ -137,7 +160,7 @@ struct EcsLedger {
  func reloadIfChanged() {
   Task {
    let fresh = await Task.detached(priority:.utility) { EcsLedger.read() }.value
-   let key: (EcsLedger) -> [String] = { l in [String(l.emailed ?? -1)] + l.replies.map { "\($0.at?.timeIntervalSince1970 ?? 0)|\($0.name)|\($0.kind)|\($0.summary)" } }
+   let key: (EcsLedger) -> [String] = { l in [String(l.emailed ?? -1),"\(l.lastSendAt?.timeIntervalSince1970 ?? 0)|\(l.lastSendCount)|\(l.todayReady ?? -1)|\(l.todaySent)"] + l.replies.map { "\($0.at?.timeIntervalSince1970 ?? 0)|\($0.name)|\($0.kind)|\($0.summary)" } }
    if key(fresh) != key(ledger) { ledger = fresh }
   }
  }

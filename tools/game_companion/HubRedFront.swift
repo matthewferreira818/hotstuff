@@ -314,7 +314,9 @@ extension CompanionInterfaceView {
    Text(live.running ? "Friday's live and listening." : (c.listening ? "Friday's listening." : "Talk to Friday, or give her a job."))
     .font(.system(size:16)).foregroundStyle(RedFront.ink.opacity(0.72)).padding(.top,4)
    VStack(alignment:.leading,spacing:10) {
-    if let reply = lastReply {
+    if lastReply.map({ Date().timeIntervalSince($0.at) > 6 * 3600 }) ?? true {
+     redBriefCard
+    } else if let reply = lastReply {
      HStack(alignment:.firstTextBaseline,spacing:6) {
       Text("Friday:").font(.system(size:14,weight:.semibold)).foregroundStyle(HubTheme.hex(0xFF5A5F))
       Text(MeetingData.brief(reply.text,limit:220)).font(.system(size:14)).foregroundStyle(RedFront.ink).lineLimit(3).fixedSize(horizontal:false,vertical:true)
@@ -729,7 +731,7 @@ extension CompanionInterfaceView {
   if !redWaitItems.isEmpty { jobs.append(("What needs me?","Go through what's waiting on me right now and tell me what each one needs, most important first.")) }
   let robots = stocks.all.compactMap { $0 }.filter { $0.spyValue > 0 }
   if robots.contains(where: { $0.vsHolding < 0 }) { jobs.append(("Tune the robots","Let's tune the practice robots. Which ones are behind just holding, why, and what one change would you test first?")) }
-  jobs.append(("Plan my day","Plan my day: what should I do first to get closer to the first paying client?"))
+  jobs.append(("Plan my day","Here's my brief:\n" + redBriefLines.map { "- \($0.label): \($0.text)" }.joined(separator:"\n") + "\nPlan my day: what should I do first to get closer to the first paying client?"))
   return Array(jobs.prefix(4))
  }
 
@@ -947,5 +949,97 @@ extension CompanionInterfaceView {
   .background(tint.opacity(0.06),in:RoundedRectangle(cornerRadius:10))
   .overlay(alignment:.leading) { RoundedRectangle(cornerRadius:2).fill(tint).frame(width:3).padding(.vertical,8) }
   .overlay(RoundedRectangle(cornerRadius:10).stroke(tint.opacity(0.18),lineWidth:1))
+ }
+}
+
+// MARK: morning brief (red front, 2026-12-08: Matthew picked the brief card after "Waiting on you")
+
+// What happened since last night and what today holds, from what the Helm already reads: the crew's messages, the daily jobs
+// (GitHub runs), the email send log and today's batch (Helm-Private, on this Mac), and the Waiting on you box. Shown in Friday's
+// spot when her last reply is more than 6 hours old. Unknown stays "unknown"; nothing is guessed.
+struct RedBriefLine: Identifiable { var id: String { label }; let label: String; let text: String; let color: Color }
+
+extension CompanionInterfaceView {
+ // "Since last night" = since 6 PM yesterday (Moncton) until 6 PM; after that, since 6 AM today.
+ var redBriefSince: (start: Date,words: String) {
+  var cal = Calendar(identifier:.gregorian)
+  cal.timeZone = TimeZone(identifier:"America/Moncton") ?? .current
+  let now = Date()
+  let today = cal.startOfDay(for:now)
+  if cal.component(.hour,from:now) >= 18 { return (cal.date(byAdding:.hour,value:6,to:today) ?? now,"Since this morning") }
+  return (cal.date(byAdding:.hour,value:-6,to:today) ?? now,"Since last night")
+ }
+
+ var redBriefLines: [RedBriefLine] {
+  let since = redBriefSince
+  var lines: [RedBriefLine] = []
+  // 1. The crew: how many posts, and the newest two in a few words.
+  if meeting.threadFailed {
+   lines.append(RedBriefLine(label:"Crew",text:"couldn't read the crew's messages",color:RedFront.sub))
+  } else if meeting.messages.isEmpty {
+   lines.append(RedBriefLine(label:"Crew",text:"reading the crew's messages…",color:RedFront.sub))
+  } else {
+   let posts = meeting.messages.filter { ($0.date ?? .distantPast) > since.start && MeetingData.canonical($0.author) != "Matthew" }
+                               .sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
+   let top = posts.prefix(2).map { m -> String in
+    let first = m.text.components(separatedBy:"\n").first ?? m.text
+    return MeetingData.brief(first,limit:44) + " (" + MeetingData.display(MeetingData.canonical(m.author) ?? m.author) + ")"
+   }
+   lines.append(RedBriefLine(label:"Crew",text:posts.isEmpty ? "quiet, no new posts" : "\(posts.count) post\(posts.count == 1 ? "" : "s"): " + top.joined(separator:"; "),
+                             color:posts.isEmpty ? RedFront.sub : RedFront.crewColor("New beginning")))
+  }
+  // 2. Daily jobs: how many ran in the window, and what is still failing.
+  if let runs = ventures.runs {
+   let done = Set(runs.filter { ($0.created ?? .distantPast) > since.start && $0.status == "completed" }.map { $0.name }).count
+   let failing = redFailingRuns.map { $0.name }
+   let text = (done == 0 ? "none finished yet" : "\(done) ran") + (failing.isEmpty ? ", all passing" : ", \(failing.count) failing (\(failing.prefix(2).joined(separator:", ")))")
+   lines.append(RedBriefLine(label:"Jobs",text:text,color:failing.isEmpty ? RedFront.good : RedFront.warn))
+  } else {
+   lines.append(RedBriefLine(label:"Jobs",text:ventures.failed ? "couldn't reach GitHub" : "loading…",color:RedFront.sub))
+  }
+  // 3. Selling: today's batch, the last send, and replies this week.
+  let l = redLedger.ledger
+  if l.readAt == nil {
+   lines.append(RedBriefLine(label:"Emails",text:"reading the send log…",color:RedFront.sub))
+  } else if l.emailed == nil {
+   lines.append(RedBriefLine(label:"Emails",text:"couldn't read the send log on this Mac",color:RedFront.sub))
+  } else {
+   var parts: [String] = []
+   if let ready = l.todayReady { parts.append(l.todaySent >= ready && ready > 0 ? "today's batch sent (\(l.todaySent))" : "today's batch: \(ready) to send" + (l.todaySent > 0 ? ", \(l.todaySent) sent" : "")) }
+   else { parts.append("no batch for today") }
+   if let last = l.lastSendAt, l.todaySent == 0 { parts.append("last sent \(crewChatTime(last)) (\(l.lastSendCount))") }
+   let week = l.replies.filter { ($0.at ?? .distantPast) > Date().addingTimeInterval(-7 * 86400) && $0.kind.lowercased() != "spam-report" }.count
+   parts.append(week == 0 ? "no replies this week" : "\(week) repl\(week == 1 ? "y" : "ies") this week")
+   lines.append(RedBriefLine(label:"Emails",text:parts.joined(separator:" · "),color:l.todayReady != nil ? RedFront.warn : RedFront.sub))
+  }
+  // 4. Waiting on you.
+  let waiting = redWaitItems.count
+  if !(meeting.threadFailed || meeting.messages.isEmpty) || waiting > 0 {
+   lines.append(RedBriefLine(label:"You",text:waiting == 0 ? "nothing waiting on you" : "\(waiting) thing\(waiting == 1 ? "" : "s") waiting on you",
+                             color:waiting == 0 ? RedFront.good : RedFront.red))
+  }
+  return lines
+ }
+
+ var redBriefCard: some View {
+  let since = redBriefSince
+  return VStack(alignment:.leading,spacing:9) {
+   HStack(spacing:6) {
+    Text("Friday's brief").font(.system(size:13,weight:.semibold)).foregroundStyle(HubTheme.hex(0xFF5A5F))
+    Text("· \(since.words.lowercased()) · from your Helm").font(.system(size:11)).foregroundStyle(RedFront.sub)
+    Spacer(minLength:0)
+   }
+   ForEach(redBriefLines) { line in
+    HStack(alignment:.top,spacing:8) {
+     Circle().fill(line.color).frame(width:7,height:7).padding(.top,5).accessibilityHidden(true)
+     Text(line.label).font(.system(size:12.5,weight:.semibold)).foregroundStyle(RedFront.ink).frame(width:50,alignment:.leading)
+     Text(line.text).font(.system(size:13)).foregroundStyle(RedFront.ink.opacity(0.88)).lineLimit(2).fixedSize(horizontal:false,vertical:true)
+     Spacer(minLength:0)
+    }
+    .accessibilityElement(children:.combine)
+   }
+  }
+  .padding(.horizontal,16).padding(.vertical,13)
+  .redGlass(16)
  }
 }

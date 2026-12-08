@@ -6,7 +6,8 @@ import LocalAuthentication
 // This public code never names it: the pad's label and the folder it watches come from ~/Claude/friday-private/helm-pad.json
 // (folder 700, file 600, on his Mac only). With no such file the pad stays taped "reserved", exactly as before.
 // Opening it needs Touch ID or the Mac's password (macOS asks; The Helm never sees or stores it). It locks again as soon as he
-// leaves the room or The Helm closes. Inside: read-only facts from files in that private folder (newest checkpoint, the last lines
+// leaves the room, switches to another app, the Mac or its screen sleeps, or Friday's voice starts (voice shares the whole screen
+// with Google), and it won't open while voice is on (New beginning's review, 2026-12-08). Inside: read-only facts from files in that private folder (newest checkpoint, the last lines
 // of the newest log). Nothing here runs, trains, sends or deletes anything.
 struct PrivatePadConfig: Decodable {
  let name: String
@@ -42,7 +43,7 @@ struct PrivatePadStatus {
   status.checkpoints = points.count
   if let newest = points.max(by:{ info($0).0 < info($1).0 }) { let i = info(newest); status.checkpoint = (newest.lastPathComponent,i.0,i.1) }
   if let log = files.filter({ $0.pathExtension == "log" }).max(by:{ info($0).0 < info($1).0 }),
-     let text = try? String(contentsOf:log,encoding:.utf8) {
+     let text = tail(log) {
    status.logAt = info(log).0
    let lines = text.components(separatedBy:"\n").map { $0.trimmingCharacters(in:.whitespaces) }.filter { !$0.isEmpty }
    status.progress = lines.last { $0.contains("step") && $0.contains("loss") }?.trimmingCharacters(in:CharacterSet(charactersIn:"- "))
@@ -52,21 +53,52 @@ struct PrivatePadStatus {
   }
   return status
  }
+
+ // Only the last 64 KB of a log, so a huge file can't stall anything.
+ static func tail(_ url: URL,bytes: UInt64 = 65_536) -> String? {
+  guard let handle = try? FileHandle(forReadingFrom:url) else { return nil }
+  defer { try? handle.close() }
+  let size = (try? handle.seekToEnd()) ?? 0
+  try? handle.seek(toOffset:size > bytes ? size - bytes : 0)
+  guard let data = try? handle.readToEnd() else { return nil }
+  return String(decoding:data,as:UTF8.self)
+ }
 }
 
 @MainActor final class PrivatePadModel: ObservableObject {
  static let shared = PrivatePadModel()
+ private var watchers: [NSObjectProtocol] = []
+
+ init() {
+  // Lock on: another app in front, Mac asleep, screen asleep or locked, fast user switch.
+  let app = NotificationCenter.default
+  let ws = NSWorkspace.shared.notificationCenter
+  watchers.append(app.addObserver(forName:NSApplication.didResignActiveNotification,object:nil,queue:.main) { [weak self] _ in Task { @MainActor in self?.lock() } })
+  for name in [NSWorkspace.willSleepNotification,NSWorkspace.screensDidSleepNotification,NSWorkspace.sessionDidResignActiveNotification] {
+   watchers.append(ws.addObserver(forName:name,object:nil,queue:.main) { [weak self] _ in Task { @MainActor in self?.lock() } })
+  }
+ }
  @Published var config = PrivatePadConfig.load()
  @Published var open = false          // the room is on the screen
  @Published var unlocked = false
  @Published var status = PrivatePadStatus()
  @Published var note = ""
 
- func reload() { config = PrivatePadConfig.load(); if let c = config { status = PrivatePadStatus.read(c.folderURL) } }
+ // File reads happen off the main thread, so the window never waits on the disk.
+ func reload() {
+  config = PrivatePadConfig.load()
+  guard let folder = config?.folderURL else { return }
+  Task.detached(priority:.userInitiated) {
+   let fresh = PrivatePadStatus.read(folder)
+   await MainActor.run { self.status = fresh }
+  }
+ }
 
- func tap() {
-  reload()
+ func tap(voiceOn: Bool) {
+  config = PrivatePadConfig.load()
   guard config != nil else { return }
+  if voiceOn { lock(); note = "Locked while Friday's voice is on: voice shares your screen with Google."; return }
+  reload()
   if unlocked { open = true; return }
   let context = LAContext()
   var error: NSError?
@@ -87,7 +119,7 @@ extension CompanionInterfaceView {
  var basePrivatePad: some View {
   let model = privatePad
   let on = model.open
-  return Button { model.tap() } label: {
+  return Button { model.tap(voiceOn:live.running || c.listening) } label: {
    VStack(alignment:.leading,spacing:0) {
     HStack {
      Text("⌘7").font(.system(size:10,design:.monospaced)).foregroundStyle(on ? Color.white.opacity(0.8) : BaseUnit.sub)
@@ -125,6 +157,9 @@ extension CompanionInterfaceView {
    HStack(alignment:.top,spacing:10) {
     baseTile("training",s.progress ?? "no log yet",(s.logAt.map { "log updated \(crewChatTime($0))" } ?? "no log in her folder") + " · on this Mac")
     baseTile("saves",String(s.checkpoints),s.checkpoint.map { "newest: \($0.name)" } ?? "none yet")
+   }
+   if !model.note.isEmpty {
+    Text(model.note).font(.system(size:12)).foregroundStyle(HubTheme.amber)
    }
    if let sample = s.sample {
     baseThing {

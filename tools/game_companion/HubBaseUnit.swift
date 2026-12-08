@@ -89,6 +89,8 @@ extension CompanionInterfaceView {
    .onChange(of:geo.size.width) { _,width in hub.compact = width < 900; hub.width = width }
    .sheet(isPresented:$hub.jumpPresented) { hubJumpSheet }
    .onChange(of:hub.section) { _,_ in privatePad.lock() }   // leaving her room locks it again
+   .onChange(of:live.running) { _,on in if on { privatePad.lock() } }   // voice shares the screen: lock first
+   .onChange(of:c.listening) { _,on in if on { privatePad.lock() } }
   }
   .background(BaseUnit.page)
   .preferredColorScheme(.dark)

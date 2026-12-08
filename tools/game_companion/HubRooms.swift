@@ -13,8 +13,9 @@ import AppKit
 
 // MARK: the sales ledger (read-only, local files only)
 
-// Reads ~/Claude/Helm-Private/ecs/send-log.csv and replies-log.csv, the same records tools/pipeline_count.py counts. Missing files
-// mean "unknown", never zero.
+// Reads ~/Claude/Helm-Private/ecs/send-log.csv, the "## SEND LOG" sections of outreach-batches/*.md (the sends before Nov 24) and
+// replies-log.csv: the same records tools/pipeline_count.py counts, by the same rule (send_batch.sent_in_batch). Missing files mean
+// "unknown", never zero. New beginning's review, 2026-12-08: the send log alone said 59 while the real all-time count was 94.
 struct EcsLedger {
  struct Reply { let at: Date?; let name: String; let kind: String }
  var emailed: Int?
@@ -68,14 +69,48 @@ struct EcsLedger {
 
  static func read() -> EcsLedger {
   var ledger = EcsLedger()
+  var emailed: Set<String> = []
+  var found = false
   if let sends = table("send-log.csv") {
-   ledger.emailed = Set(sends.compactMap { $0["to"]?.lowercased().trimmingCharacters(in:.whitespaces) }.filter { !$0.isEmpty }).count
+   found = true
+   emailed.formUnion(sends.compactMap { $0["to"]?.lowercased().trimmingCharacters(in:.whitespaces) }.filter { !$0.isEmpty })
   }
+  let batches = folder.appendingPathComponent("outreach-batches",isDirectory:true)
+  if let files = try? FileManager.default.contentsOfDirectory(at:batches,includingPropertiesForKeys:nil) {
+   found = true
+   for file in files where file.pathExtension == "md" {
+    if let text = try? String(contentsOf:file,encoding:.utf8) { emailed.formUnion(sentInBatch(text)) }
+   }
+  }
+  if found { ledger.emailed = emailed.count }
   if let replies = table("replies-log.csv") {
    ledger.replies = replies.map { Reply(at:date($0["logged_at"] ?? ""),name:$0["name"] ?? "?",kind:($0["kind"] ?? "").trimmingCharacters(in:.whitespaces)) }
   }
   ledger.readAt = Date()
   return ledger
+ }
+
+ // Our own addresses never count as a business emailed.
+ static let own: Set<String> = ["contact@eastcoastsocial.ca","eastcoastsocial.nb@gmail.com","hello@eastcoastsocial.ca"]
+
+ // send_batch.sent_in_batch in Swift: the emails inside a batch file's "## SEND LOG" section, else its "To:" lines; no SEND LOG
+ // section means nothing was sent from that file (drafts, reviews and sourcing lists count zero).
+ static func sentInBatch(_ text: String) -> Set<String> {
+  let lines = text.components(separatedBy:"\n")
+  guard let start = lines.firstIndex(where:{ $0.range(of:#"^##\s+SEND LOG"#,options:.regularExpression) != nil }) else { return [] }
+  var section: [String] = []
+  for line in lines[(start + 1)...] {
+   if line.range(of:#"^##\s"#,options:.regularExpression) != nil { break }
+   section.append(line)
+  }
+  func emails(_ s: String,_ pattern: String) -> Set<String> {
+   guard let re = try? NSRegularExpression(pattern:pattern,options:[.anchorsMatchLines]) else { return [] }
+   let ns = s as NSString
+   return Set(re.matches(in:s,range:NSRange(location:0,length:ns.length)).map { ns.substring(with:$0.range(at:$0.numberOfRanges > 1 ? 1 : 0)).lowercased() })
+  }
+  var found = emails(section.joined(separator:"\n"),#"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"#)
+  if found.subtracting(own).isEmpty { found = emails(text,#"^To:\s*(\S+@\S+)"#) }
+  return found.subtracting(own)
  }
 
  // A spam report is not a reply. Everything else in the log is a real person answering.
@@ -260,7 +295,7 @@ extension CompanionInterfaceView {
    }
    HStack(alignment:.top,spacing:10) {
     baseTile("earned · 30 days",money.value,money.foot)
-    baseTile("emails sent",ledger.emailed.map { String($0) } ?? "unknown",ledger.emailed == nil ? "couldn't read the send log on this Mac" : "all time · from the send log on this Mac")
+    baseTile("emails sent",ledger.emailed.map { String($0) } ?? "unknown",ledger.emailed == nil ? "couldn't read the send logs on this Mac" : "all time · from the send logs on this Mac")
     baseTile("crew active today","\(fresh) of 5",meeting.messages.isEmpty ? "loading the crew's messages…" : "posted in the last 24 h · from the crew's messages")
    }
   }

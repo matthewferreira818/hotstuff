@@ -15,7 +15,7 @@
    "qty": 39.34074056025276,
    "avg_entry_price": 9.8498,
    "fill": 9.8498,
-   "peak": 9.8498,
+   "peak": 9.85,
    "bought": "2026-12-08T14:55:00+00:00"
   }
  },
@@ -145,11 +145,6 @@
  "spy_units": 1.3014055179593962,
  "deposits": [],
  "events": [
-  {
-   "time": "2026-11-11T21:00:48+00:00",
-   "kind": "stop",
-   "text": "Market closed."
-  },
   {
    "time": "2026-11-12T20:45:06+00:00",
    "kind": "start",
@@ -344,6 +339,11 @@
    "time": "2026-12-08T14:54:58+00:00",
    "kind": "sell",
    "text": "Sold LABU at 239 (-11.2%): fell 15% from its best (281.6), trailing stop"
+  },
+  {
+   "time": "2026-12-08T14:55:02+00:00",
+   "kind": "buy",
+   "text": "Bought QBTS $387.50 at 9.85: up 50.9% in 10 days, the hottest on the list"
   }
  ],
  "bench_units": 1.3014055179593962

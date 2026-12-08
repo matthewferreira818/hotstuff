@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 extension CompanionInterfaceView {
  // MARK: shell
 
- var hubShell: some View { deckShell }
+ @ViewBuilder var hubShell: some View { if hub.baseUnit { baseUnitShell } else { deckShell } }
 
  // Compact windows keep a labelled, keyboard-accessible way to reach every page.
  var hubRail: some View {

@@ -158,6 +158,7 @@ extension CompanionInterfaceView {
    }
    Divider()
    Button { hub.simple = true; hubSelect(.home) } label: { Label("Simple mode: fewer buttons, plain words",systemImage:"switch.2") }
+   Button { hub.baseUnit = true; hubSelect(.home) } label: { Label("Base unit: the new dark Helm",systemImage:"square.grid.4x3.fill") }
   } label: {
    HStack(spacing:4) {
     Text("More").font(.system(size:13,weight:deckInMore ? .semibold : .medium))

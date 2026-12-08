@@ -125,6 +125,10 @@ enum HubSection: Int, CaseIterable, Identifiable {
  @Published var compact = false
  // Simple mode (2026-11-06, Matthew: "its more so like overwhelming"): the default. Advanced brings back the full Signal Deck.
  @Published var simple = UserDefaults.standard.object(forKey:"hub.simple") as? Bool ?? true { didSet { UserDefaults.standard.set(simple,forKey:"hub.simple") } }
+ // Base unit (2026-12-08): the dark "hardware" Helm with pads, a big screen and Friday on the right. The default; "Classic" brings back Simple/Advanced.
+ @Published var baseUnit = UserDefaults.standard.object(forKey:"hub.baseUnit") as? Bool ?? true { didSet { UserDefaults.standard.set(baseUnit,forKey:"hub.baseUnit") } }
+ // The "+" pad's little explainer.
+ @Published var addPadOpen = false
  // The first-run tour: -1 means closed, otherwise the card showing.
  @Published var tourStep = -1
  @Published var helpOpen = ""

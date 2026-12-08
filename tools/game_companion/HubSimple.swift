@@ -134,6 +134,7 @@ extension CompanionInterfaceView {
    Button { hub.tourStep = 0; hubSelect(.home) } label: { Label("Show me around",systemImage:"questionmark.circle") }
    Button { c.showPanel = true } label: { Label("Settings",systemImage:"slider.horizontal.3") }
    Button { hub.simple = false } label: { Label("Advanced mode: show everything (full Signal Deck)",systemImage:"switch.2") }
+   Button { hub.baseUnit = true; hubSelect(.home) } label: { Label("Base unit: the new dark Helm",systemImage:"square.grid.4x3.fill") }
   } label: {
    HStack(spacing:5) { Text("More").font(.system(size:15,weight:inMore ? .semibold : .medium)); Image(systemName:"chevron.down").font(.system(size:10,weight:.bold)) }
     .foregroundStyle(inMore ? HubTheme.text : HubTheme.subtext)

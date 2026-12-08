@@ -16,6 +16,9 @@ struct PrivatePadConfig: Decodable {
  let name: String
  let folder: String
  let model: String?      // the local model to talk to (Ollama on this Mac). Missing = no chat yet, the pad shows training facts only.
+ // Accounts she may use one day (Matthew, 2026-12-08: "add a accounts area, so she can eventually post"). Names and status only:
+ // a password, key or token is NEVER stored here. Connecting one is Matthew's own step, outside this file.
+ let accounts: [PadAccount]?
 
  static var fileURL: URL { FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Claude/friday-private/helm-pad.json") }
  static func load() -> PrivatePadConfig? {
@@ -25,6 +28,13 @@ struct PrivatePadConfig: Decodable {
  }
  var folderURL: URL { FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Claude/friday-private",isDirectory:true).appendingPathComponent(folder,isDirectory:true) }
  var title: String { name.prefix(1).uppercased() + name.dropFirst() }
+}
+
+struct PadAccount: Decodable, Identifiable {
+ let name: String          // e.g. "TikTok"
+ let handle: String?       // e.g. "@someone" (public name only)
+ let status: String?       // e.g. "not connected", "read only", "can post"
+ var id: String { name + (handle ?? "") }
 }
 
 struct PrivatePadStatus {
@@ -228,6 +238,7 @@ extension CompanionInterfaceView {
     baseTile("training",s.progress ?? "no log yet",(s.logAt.map { "log updated \(crewChatTime($0))" } ?? "no log in her folder") + " · on this Mac")
     baseTile("saves",String(s.checkpoints),s.checkpoint.map { "newest: \($0.name)" } ?? "none yet")
    }
+   privatePadAccounts
    if !model.note.isEmpty {
     Text(model.note).font(.system(size:12)).foregroundStyle(HubTheme.amber)
    }
@@ -245,6 +256,32 @@ extension CompanionInterfaceView {
    }
   }
   .onAppear { model.reload() }
+ }
+
+ // Her accounts: what she could post to one day, and whether it's connected. Read from the private config; no secrets ever.
+ var privatePadAccounts: some View {
+  let list = privatePad.config?.accounts ?? []
+  return baseThing {
+   HStack {
+    Text("accounts").font(.system(size:11.5,design:.monospaced)).foregroundStyle(BaseUnit.sub)
+    Spacer()
+    Text("posting: off").font(.system(size:11,weight:.semibold,design:.monospaced)).foregroundStyle(BaseUnit.sub)
+   }
+   if list.isEmpty {
+    Text("None yet. When she's ready to post, her accounts show up here. Passwords are never kept here; you connect each one yourself.")
+     .font(.system(size:13)).foregroundStyle(BaseUnit.sub).fixedSize(horizontal:false,vertical:true)
+   } else {
+    ForEach(list) { a in
+     HStack(spacing:10) {
+      Text(a.name).font(.system(size:14,weight:.semibold)).foregroundStyle(BaseUnit.ink)
+      if let h = a.handle { Text(h).font(.system(size:13)).foregroundStyle(BaseUnit.sub) }
+      Spacer()
+      Text(a.status ?? "not connected").font(.system(size:12,design:.monospaced))
+       .foregroundStyle((a.status ?? "").contains("post") ? BaseUnit.orange : BaseUnit.sub)
+     }
+    }
+   }
+  }
  }
 
  var privatePadChat: some View {

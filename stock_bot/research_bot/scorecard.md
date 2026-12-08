@@ -1,31 +1,31 @@
 # Research bot scorecard (PRACTICE MONEY ONLY)
 
-_Made by plain code (scorer.py), not the AI. 2026-12-08T14:25:25Z._
+_Made by plain code (scorer.py), not the AI. 2026-12-08T15:25:27Z._
 
 Lower Brier is better: 0 is perfect, 0.25 is a coin flip.
 
 ## Stock
 
-Ideas tried 16 · forecasts 96 · graded 84 · still open 12 · LATE (not counted) 0 · no-trade days 1 · span 28 days
+Ideas tried 16 · forecasts 108 · graded 96 · still open 12 · LATE (not counted) 0 · no-trade days 1 · span 28 days
 
 | Who | Brier |
 |---|---|
 | Forecaster | 0.250 |
 | Coin flip / no change | 0.250 |
-| Base rate | 0.263 |
+| Base rate | 0.264 |
 | Tomorrow = today | 0.250 |
 
-Hit rate 0.51 (43 of 84); chance a coin does at least this well: 0.46.
+Hit rate 0.51 (49 of 96); chance a coin does at least this well: 0.46.
 
-**Note: 96 of these forecasts (and any paper trades from them) come from ideas that FAILED the replay. They are data only, not a signal.**
+**Note: 108 of these forecasts (and any paper trades from them) come from ideas that FAILED the replay. They are data only, not a signal.**
 
-Paper trades 16 at $100 each, after fees + slippage: **$-40.66** · cash $+0.00 · SPY with the whole $1000: $-24.34 · median trade -2.49 · worst -7.19 · without the best -47.77
+Paper trades 19 at $100 each, after fees + slippage: **$-60.49** · cash $+0.00 · SPY with the whole $1000: $-39.41 · median trade -2.51 · worst -11.59 · without the best -67.59
 
 **Fast-track bar for the ~Dec 1 council re-vote: NOT MET** (judged per idea; a line says yes if any idea meets it)
 
 - NO  - (a) walk-forward on past prices passes the six-condition gate
 - NO  - (b) 100+ graded FORWARD forecasts
-- yes - (b) Brier beats all three baselines
+- NO  - (b) Brier beats all three baselines
 - NO  - (b) paper P&L after costs beats cash
 - NO  - (b) paper P&L after costs beats buy-and-hold
 - NO  - one idea meets ALL of the above
@@ -34,11 +34,11 @@ Info, not gates: span 28 days, a down market during it: yes, chance a coin does 
 
 | Idea | Graded | Brier | Coin | Base rate | Tomorrow=today | Paper P&L | Replay |
 |---|---|---|---|---|---|---|---|
-| momentum h=1 {"lookback": 20, "prob": 0.52} | 84 | 0.250 | 0.250 | 0.263 | 0.250 | $-40.66 | **FAILED** (data only, not a signal) |
+| momentum h=1 {"lookback": 20, "prob": 0.52} | 96 | 0.250 | 0.250 | 0.264 | 0.250 | $-60.49 | **FAILED** (data only, not a signal) |
 
 ## Crypto
 
-Ideas tried 19 · forecasts 74 · graded 39 · still open 0 · LATE (not counted) 35 · no-trade days 237 · span 28 days
+Ideas tried 19 · forecasts 74 · graded 39 · still open 0 · LATE (not counted) 35 · no-trade days 238 · span 28 days
 
 | Who | Brier |
 |---|---|

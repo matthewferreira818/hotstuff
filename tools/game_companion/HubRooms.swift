@@ -410,7 +410,7 @@ extension CompanionInterfaceView {
  // MARK: mac
 
  var baseMacFront: some View {
-  let g = GuardHub.shared
+  let g = guardWatch
   let shield = GuardShield.summary(g.results)
   let runs = ventures.runs ?? []
   var newest: [String:AutomationRun] = [:]

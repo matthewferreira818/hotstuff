@@ -9,6 +9,8 @@ struct CompanionInterfaceView: View {
  @StateObject var clips = TwitchClips()
  @StateObject var hub = HubModel()
  @ObservedObject var privatePad = PrivatePadModel.shared
+ // The mac room redraws when Guard's checks finish (Matthew, 2026-12-08: "mac check isnt working": it ran, the screen never updated).
+ @ObservedObject var guardWatch = GuardHub.shared
  @Namespace var railNamespace
  @StateObject var stocks = StockHub()
  @StateObject var ventures = VentureHub()

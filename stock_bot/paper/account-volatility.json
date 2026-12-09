@@ -1,7 +1,7 @@
 {
  "started": "2026-11-05T18:06:17+00:00",
  "start_cash": 1000.0,
- "cash": 237.53,
+ "cash": 403.94,
  "spy_at_start": 735.08,
  "positions": {
   "LCID": {
@@ -19,10 +19,6 @@
   "PLUG": {
    "qty": 118.8893750877222,
    "avg_entry_price": 1.2279
-  },
-  "COIN": {
-   "qty": 1.5493046898005576,
-   "avg_entry_price": 92.1252
   }
  },
  "orders": [
@@ -294,6 +290,16 @@
    "qty": 1.549305,
    "price": 90.8407,
    "dollars": 142.73,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-09T14:48:06+00:00",
+   "symbol": "COIN",
+   "side": "sell",
+   "status": "filled",
+   "qty": 1.549305,
+   "price": 108.6932,
+   "dollars": 166.41,
    "fee": 1.99
   }
  ],

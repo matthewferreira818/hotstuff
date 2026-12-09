@@ -1,6 +1,6 @@
 # Meeting Room board
 
-_Last updated: 2026-12-09 3:20 PM by repository reconciliation_
+_Last updated: 2026-12-09 6:55 PM by New beginning_
 
 ## Standup (2026-12-07, LC-Manager)
 - Top earning priority today: send the Mon batch at 10:15 AM (Helm-Private 30c7030, all 3 approvals in, Friday stood in for Roxy). 93 emailed, 0 paid (one Dec 7 send recorded).
@@ -10,6 +10,11 @@ _Last updated: 2026-12-09 3:20 PM by repository reconciliation_
 - RC: quiet 10 days. NB2, LC-Pixels, LC-Stocks: quiet 17+ days.
 - Robots: 1 had already run today (moonshot-crypto), I started 6, 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
+
+### Outreach 2026-12-09 evening (New beginning, Matthew: "do all 3, go ahead")
+- Touch-2 emails: 31 HOLD → 19 cleared, 12 dropped. Sends Dec 10 (10) and Dec 11 (9) at ~10:15 AM, once Friday OKs them (Helm-Private c4d9c0d).
+- Facebook: no new batch, because Friday's Dec 8 samples kit already covers it. The old draft is marked (83555c2).
+- Warm check-ins: both warm leads got theirs today from Matthew. That was their last touch, so we wait.
 
 ### Roll call 2026-12-09 (morning brief, New beginning)
 - Friday: ✅ checked + OK'd Wed batch, crew roster (crew of 3 + Grok Trend Scout), new Crew Deck in the Helm · New beginning: ✅ full check (all pass), Facebook posted once via the new per-channel guard · 🔨 Wed batch 10:15 AM, next batch · NB2: ✅ Bot roll call, robots (Hot hands retired 12-08) · Grok: ✅ Trend Scout check 12-08

@@ -47,15 +47,15 @@ struct CoreCrewView: View {
      HStack(alignment:.top,spacing:12) {
       stationCard.frame(maxWidth:.infinity)
       listCard.frame(width:300)
-      VStack(spacing:12) { CoreJobsCard(); approvalsCard; tasksCard }.frame(width:320)
+      VStack(spacing:12) { rulesCard; CoreJobsCard(); approvalsCard; tasksCard }.frame(width:320)
      }
     } else if width >= 720 {
      HStack(alignment:.top,spacing:12) {
       VStack(spacing:12) { stationCard; tasksCard }.frame(maxWidth:.infinity)
-      VStack(spacing:12) { CoreJobsCard(); listCard; approvalsCard }.frame(width:300)
+      VStack(spacing:12) { rulesCard; CoreJobsCard(); listCard; approvalsCard }.frame(width:300)
      }
     } else {
-     VStack(spacing:12) { stationCard; CoreJobsCard(); approvalsCard; listCard; tasksCard }
+     VStack(spacing:12) { rulesCard; stationCard; CoreJobsCard(); approvalsCard; listCard; tasksCard }
     }
    }
    .padding(.horizontal,24).padding(.bottom,16)
@@ -112,6 +112,23 @@ struct CoreCrewView: View {
    HStack(spacing:5) { Circle().fill(color(e.0)).frame(width:7,height:7); Text(e.1).font(.system(size:10.5,design:.rounded)).foregroundStyle(CoreStyle.dim).lineLimit(1).fixedSize() }
   }
   HStack(spacing:4) { Text("✉").font(.system(size:10)).foregroundStyle(CoreStyle.dim); Text("walking: messaged").font(.system(size:10.5,design:.rounded)).foregroundStyle(CoreStyle.dim).lineLimit(1).fixedSize() }
+ }
+
+ // Matthew's rule for the crew (2026-12-09): moving up is earned by work ethic and loyalty. Matthew is the boss; Friday is his right hand.
+ var rulesCard: some View {
+  CoreCard(title:"How the crew moves up",icon:"arrow.up.circle") {
+   Text("Advancement is based on work ethic and loyalty.").font(.system(size:12,weight:.semibold,design:.rounded)).foregroundStyle(CoreStyle.ink).fixedSize(horizontal:false,vertical:true)
+   VStack(alignment:.leading,spacing:4) {
+    ForEach(["Work ethic: do your job well every time, run honest experiments, report back, failures included.",
+             "Loyalty: follow Matthew's rules, put him and the team first, never go around him.",
+             "Matthew is the boss. Friday is his right hand. Matthew makes the final call on who moves up."],id:\.self) { line in
+     HStack(alignment:.top,spacing:6) {
+      Text("•").font(.system(size:11)).foregroundStyle(CoreStyle.dim)
+      Text(line).font(.system(size:11,design:.rounded)).foregroundStyle(CoreStyle.dim).fixedSize(horizontal:false,vertical:true)
+     }
+    }
+   }
+  }
  }
 
  var listCard: some View {

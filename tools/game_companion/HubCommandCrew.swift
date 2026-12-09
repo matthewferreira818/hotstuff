@@ -40,23 +40,36 @@ struct CoreCrewView: View {
  var friday: CrewMember? { crew.first { $0.kind == .friday } }
  var ringCrew: [CrewMember] { crew.filter { $0.kind != .friday && ($0.kind == .chat || $0.kind == .cloud || $0.kind == .agent) } }
 
+ // The Crew Deck's live lines, from the same real signals the old station used. Names come from the private roster.
+ var deckMembers: [DeckMember] {
+  let roster = DeckRoster.load() ?? DeckRoster.placeholder
+  return CrewDeck.members(roster:roster,lookup:{ word in
+   let w = word.lowercased()
+   let m = w == "friday" ? crew.first { $0.kind == .friday } : crew.first { $0.name.lowercased().contains(w) || ($0.alias?.lowercased().contains(w) ?? false) }
+   guard let m else { return nil }
+   let state: DeckState
+   switch m.state { case .working: state = .working; case .idle: state = .idle; case .away: state = .away; case .failing: state = .failing; case .unknown: state = .unknown }
+   return DeckLive(state:state,detail:m.detail)
+  })
+ }
+
  var body: some View {
   ScrollView {
-   Group {
-    if width >= 1400 {
-     HStack(alignment:.top,spacing:12) {
-      stationCard.frame(maxWidth:.infinity)
-      listCard.frame(width:300)
-      VStack(spacing:12) { rulesCard; CoreJobsCard(); approvalsCard; tasksCard }.frame(width:320)
-     }
+   VStack(alignment:.leading,spacing:12) {
+    CrewDeckView(members:deckMembers,reduceMotion:reduceMotion,openMeeting:openMeeting)
+    if width >= 1100 {
+     HStack(alignment:.top,spacing:12) { rulesCard; CoreJobsCard(); approvalsCard; tasksCard }
     } else if width >= 720 {
      HStack(alignment:.top,spacing:12) {
-      VStack(spacing:12) { stationCard; tasksCard }.frame(maxWidth:.infinity)
-      VStack(spacing:12) { rulesCard; CoreJobsCard(); listCard; approvalsCard }.frame(width:300)
+      VStack(spacing:12) { rulesCard; tasksCard }
+      VStack(spacing:12) { CoreJobsCard(); approvalsCard }
      }
     } else {
-     VStack(spacing:12) { rulesCard; stationCard; CoreJobsCard(); approvalsCard; listCard; tasksCard }
+     VStack(spacing:12) { rulesCard; CoreJobsCard(); approvalsCard; tasksCard }
     }
+    DisclosureGroup("Old crew station and raw signal list") {
+     VStack(spacing:12) { stationCard; listCard }.padding(.top,8)
+    }.font(.system(size:11.5,design:.rounded)).foregroundStyle(CoreStyle.dim)
    }
    .padding(.horizontal,24).padding(.bottom,16)
   }

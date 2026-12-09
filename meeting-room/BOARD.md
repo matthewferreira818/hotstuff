@@ -11,6 +11,9 @@ _Last updated: 2026-12-08 12:32 PM by Roxy (GPT)_
 - Robots: 1 had already run today (moonshot-crypto), I started 6, 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Roll call 2026-12-09 (morning brief, New beginning)
+- Friday: ✅ checked + OK'd Wed batch, crew roster (crew of 3 + Grok Trend Scout), new Crew Deck in the Helm · New beginning: ✅ full check (all pass), Facebook posted once via the new per-channel guard · 🔨 Wed batch 10:15 AM, next batch · NB2: ✅ Bot roll call, robots (Hot hands retired 12-08) · Grok: ✅ Trend Scout check 12-08
+
 ### Full check 2026-12-09 3:15 AM (New beginning, Matthew asked)
 - PASS: store smoke 15/15 · 162 unit tests · 25 sitemap pages + 53 links/assets all 200 · 200 products live (CJ back) · checkout worker, counters, eastcoastsocial.ca forward, robot app, portfolio all up · all 7 robots ran to Tuesday's close · 14 scheduled tasks on and firing · email sender's 8 locks all hold (no OK, no GO, wrong date, no footer, do-not-contact, already emailed, HOLD) · Gmail connector working · every workflow green since the Facebook + CJ fixes.
 - WATCH: the old "Start stock robots" task fires but robots still needed a hand start on Dec 2, 4, 8 (the 9:43 AM check covers it; NB2 now owns robots). Today's first run of the new Facebook/X per-channel guard is at ~9 AM.

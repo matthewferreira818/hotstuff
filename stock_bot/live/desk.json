@@ -1,8 +1,8 @@
 {
  "paper": true,
  "note": "PRACTICE MONEY ONLY. Numbers are the practice accounts, not real money.",
- "as_of": "2026-12-09T15:35:15+00:00",
- "as_of_moncton": "Wed Dec 09 11:35 AM",
+ "as_of": "2026-12-09T16:05:17+00:00",
+ "as_of_moncton": "Wed Dec 09 12:05 PM",
  "paused": false,
  "robots": [
   {
@@ -22,15 +22,15 @@
    },
    "score": {
     "benchmark": "SPY",
-    "value": 545.87,
-    "hold_value": 1013.38,
+    "value": 547.4,
+    "hold_value": 1015.16,
     "put_in": 1070.3,
     "fees": 189.05,
     "trades_total": 95,
     "started": "2026-09-28T15:02:43+00:00",
     "days": 72,
-    "vs_hold": -467.51,
-    "vs_hold_pct": -43.68,
+    "vs_hold": -467.76,
+    "vs_hold_pct": -43.7,
     "beats_holding": false,
     "too_early": false
    }
@@ -47,20 +47,20 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 0,
+    "snapshot_age_min": 1,
     "trades_today": 0
    },
    "score": {
     "benchmark": "SPY",
-    "value": 979.68,
-    "hold_value": 1013.39,
+    "value": 983.29,
+    "hold_value": 1015.06,
     "put_in": 1070.3,
     "fees": 31.84,
     "trades_total": 16,
     "started": "2026-09-28T15:02:28+00:00",
     "days": 72,
-    "vs_hold": -33.71,
-    "vs_hold_pct": -3.15,
+    "vs_hold": -31.77,
+    "vs_hold_pct": -2.97,
     "beats_holding": false,
     "too_early": false
    }
@@ -71,13 +71,13 @@
    "crypto": false,
    "health": {
     "state": "stale",
-    "why": "snapshot 1146 min old",
+    "why": "snapshot 1176 min old",
     "ran_today": false,
     "running": false,
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": true,
-    "snapshot_age_min": 1146,
+    "snapshot_age_min": 1176,
     "trades_today": 0
    },
    "score": {
@@ -101,13 +101,13 @@
    "crypto": false,
    "health": {
     "state": "stale",
-    "why": "snapshot 885 min old",
+    "why": "snapshot 915 min old",
     "ran_today": false,
     "running": false,
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": true,
-    "snapshot_age_min": 885,
+    "snapshot_age_min": 915,
     "trades_today": 0
    },
    "score": {
@@ -137,20 +137,20 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 0,
+    "snapshot_age_min": -1,
     "trades_today": 1
    },
    "score": {
     "benchmark": "Bitcoin",
-    "value": 745.31,
-    "hold_value": 629.56,
+    "value": 747.32,
+    "hold_value": 628.77,
     "put_in": 1000.0,
     "fees": 49.93,
     "trades_total": 23,
     "started": "2026-11-04T16:58:34+00:00",
     "days": 34,
-    "vs_hold": 115.75,
-    "vs_hold_pct": 11.58,
+    "vs_hold": 118.55,
+    "vs_hold_pct": 11.86,
     "beats_holding": true,
     "too_early": false
    }
@@ -167,20 +167,20 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": -1,
+    "snapshot_age_min": 1,
     "trades_today": 0
    },
    "score": {
     "benchmark": "SPY",
-    "value": 919.01,
-    "hold_value": 984.99,
+    "value": 919.23,
+    "hold_value": 986.48,
     "put_in": 1000.0,
     "fees": 39.8,
     "trades_total": 20,
     "started": "2026-11-05T18:06:16+00:00",
     "days": 33,
-    "vs_hold": -65.98,
-    "vs_hold_pct": -6.6,
+    "vs_hold": -67.25,
+    "vs_hold_pct": -6.73,
     "beats_holding": false,
     "too_early": false
    }
@@ -197,20 +197,20 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": -1,
+    "snapshot_age_min": 1,
     "trades_today": 1
    },
    "score": {
     "benchmark": "SPY",
-    "value": 957.61,
-    "hold_value": 985.18,
+    "value": 954.82,
+    "hold_value": 986.44,
     "put_in": 1000.0,
     "fees": 55.72,
     "trades_total": 28,
     "started": "2026-11-05T18:06:17+00:00",
     "days": 33,
-    "vs_hold": -27.57,
-    "vs_hold_pct": -2.76,
+    "vs_hold": -31.62,
+    "vs_hold_pct": -3.16,
     "beats_holding": false,
     "too_early": false
    }
@@ -224,7 +224,7 @@
   "beat_holding": 1,
   "beat_holding_but_too_early": 0,
   "trades_today": 6,
-  "total_value": 5349.75
+  "total_value": 5354.33
  },
  "day_open": {
   "date": "2026-12-09",

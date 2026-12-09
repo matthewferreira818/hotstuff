@@ -1,13 +1,9 @@
 {
  "started": "2026-09-28T15:02:43+00:00",
  "start_cash": 1000.0,
- "cash": 263.07,
+ "cash": 404.13,
  "spy_at_start": 764.32,
  "positions": {
-  "ARM": {
-   "qty": 0.9092494026696463,
-   "avg_entry_price": 164.9712
-  },
   "MU": {
    "qty": 0.2078613029621675,
    "avg_entry_price": 721.635
@@ -932,6 +928,16 @@
    "qty": 2.149159,
    "price": 71.6683,
    "dollars": 152.04,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-09T14:44:05+00:00",
+   "symbol": "ARM",
+   "side": "sell",
+   "status": "filled",
+   "qty": 0.909249,
+   "price": 157.3225,
+   "dollars": 141.06,
    "fee": 1.99
   }
  ],

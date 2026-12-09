@@ -1,8 +1,8 @@
 {
  "paper": true,
  "note": "PRACTICE MONEY ONLY. Numbers are the practice accounts, not real money.",
- "as_of": "2026-12-09T14:05:15+00:00",
- "as_of_moncton": "Wed Dec 09 10:05 AM",
+ "as_of": "2026-12-09T14:35:14+00:00",
+ "as_of_moncton": "Wed Dec 09 10:35 AM",
  "paused": false,
  "robots": [
   {
@@ -10,14 +10,14 @@
    "label": "Dip",
    "crypto": false,
    "health": {
-    "state": "waiting",
-    "why": "market not open yet",
+    "state": "stale",
+    "why": "snapshot 1086 min old",
     "ran_today": false,
     "running": false,
     "last_run_failed": false,
     "failed_in_a_row": 0,
-    "stale": false,
-    "snapshot_age_min": 1056,
+    "stale": true,
+    "snapshot_age_min": 1086,
     "trades_today": 0
    },
    "score": {
@@ -40,14 +40,14 @@
    "label": "Momentum",
    "crypto": false,
    "health": {
-    "state": "waiting",
-    "why": "market not open yet",
+    "state": "stale",
+    "why": "snapshot 1086 min old",
     "ran_today": false,
     "running": false,
     "last_run_failed": false,
     "failed_in_a_row": 0,
-    "stale": false,
-    "snapshot_age_min": 1056,
+    "stale": true,
+    "snapshot_age_min": 1086,
     "trades_today": 0
    },
    "score": {
@@ -70,14 +70,14 @@
    "label": "Hot hands",
    "crypto": false,
    "health": {
-    "state": "waiting",
-    "why": "market not open yet",
+    "state": "stale",
+    "why": "snapshot 1086 min old",
     "ran_today": false,
     "running": false,
     "last_run_failed": false,
     "failed_in_a_row": 0,
-    "stale": false,
-    "snapshot_age_min": 1056,
+    "stale": true,
+    "snapshot_age_min": 1086,
     "trades_today": 0
    },
    "score": {
@@ -100,14 +100,14 @@
    "label": "Moonshot",
    "crypto": false,
    "health": {
-    "state": "waiting",
-    "why": "market not open yet",
+    "state": "stale",
+    "why": "snapshot 825 min old",
     "ran_today": false,
     "running": false,
     "last_run_failed": false,
     "failed_in_a_row": 0,
-    "stale": false,
-    "snapshot_age_min": 795,
+    "stale": true,
+    "snapshot_age_min": 825,
     "trades_today": 0
    },
    "score": {
@@ -142,15 +142,15 @@
    },
    "score": {
     "benchmark": "Bitcoin",
-    "value": 740.3,
-    "hold_value": 617.38,
+    "value": 744.31,
+    "hold_value": 618.56,
     "put_in": 1000.0,
     "fees": 49.93,
     "trades_total": 23,
     "started": "2026-11-04T16:58:34+00:00",
     "days": 34,
-    "vs_hold": 122.92,
-    "vs_hold_pct": 12.29,
+    "vs_hold": 125.75,
+    "vs_hold_pct": 12.57,
     "beats_holding": true,
     "too_early": false
    }
@@ -160,14 +160,14 @@
    "label": "Quality dip",
    "crypto": false,
    "health": {
-    "state": "waiting",
-    "why": "market not open yet",
+    "state": "stale",
+    "why": "snapshot 1054 min old",
     "ran_today": false,
     "running": false,
     "last_run_failed": false,
     "failed_in_a_row": 0,
-    "stale": false,
-    "snapshot_age_min": 1024,
+    "stale": true,
+    "snapshot_age_min": 1054,
     "trades_today": 0
    },
    "score": {
@@ -190,14 +190,14 @@
    "label": "Volatility",
    "crypto": false,
    "health": {
-    "state": "waiting",
-    "why": "market not open yet",
+    "state": "stale",
+    "why": "snapshot 1055 min old",
     "ran_today": false,
     "running": false,
     "last_run_failed": false,
     "failed_in_a_row": 0,
-    "stale": false,
-    "snapshot_age_min": 1025,
+    "stale": true,
+    "snapshot_age_min": 1055,
     "trades_today": 0
    },
    "score": {
@@ -220,11 +220,11 @@
   "robots": 7,
   "ran_today": 1,
   "failed": 0,
-  "stale": 0,
+  "stale": 6,
   "beat_holding": 1,
   "beat_holding_but_too_early": 0,
   "trades_today": 1,
-  "total_value": 5314.97
+  "total_value": 5318.98
  },
  "day_open": {
   "date": "2026-12-09",
@@ -237,5 +237,5 @@
   "stale_after_min": 120
  },
  "stop_reasons": [],
- "line": "Robot Desk (paper): 1/7 ran today, 1 beat holding, paused: no"
+ "line": "Robot Desk (paper): 1/7 ran today, 1 beat holding, 6 stale, paused: no"
 }

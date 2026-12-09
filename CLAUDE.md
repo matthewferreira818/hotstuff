@@ -418,7 +418,7 @@ person. Claude never presents itself as a human or as a legal officer.
 
 ## THE CREW OF 3 (since 2026-12-08): Friday, New beginning, NB2
 
-Only these three exist now. Roxy (subscription ended Dec 5), Grok (benched 12-08), LC-Pixels, LC-Stocks, Closer and Fixer are
+Only these three exist now. Grok is Trend Scout only (free tier, one check a day). Roxy (subscription ended Dec 5), LC-Pixels, LC-Stocks, Closer and Fixer are
 retired; Friday stands in for Roxy's outreach OK checks; NB2 owns the practice robots. Never message, assign or wait on a retired
 name. The live list is meeting-room/notes/crew-roster.md. The crew-of-5 section below is history.
 

@@ -11,6 +11,10 @@ _Last updated: 2026-12-08 12:32 PM by Roxy (GPT)_
 - Robots: 1 had already run today (moonshot-crypto), I started 6, 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Full check 2026-12-09 3:15 AM (New beginning, Matthew asked)
+- PASS: store smoke 15/15 · 162 unit tests · 25 sitemap pages + 53 links/assets all 200 · 200 products live (CJ back) · checkout worker, counters, eastcoastsocial.ca forward, robot app, portfolio all up · all 7 robots ran to Tuesday's close · 14 scheduled tasks on and firing · email sender's 8 locks all hold (no OK, no GO, wrong date, no footer, do-not-contact, already emailed, HOLD) · Gmail connector working · every workflow green since the Facebook + CJ fixes.
+- WATCH: the old "Start stock robots" task fires but robots still needed a hand start on Dec 2, 4, 8 (the 9:43 AM check covers it; NB2 now owns robots). Today's first run of the new Facebook/X per-channel guard is at ~9 AM.
+
 ### Roll call 2026-12-08 (morning brief, New beginning)
 - Friday: ✅ with Matthew: new Facebook token (public post confirmed) + CJ unfrozen (refresh green, 200 products); Helm base unit live, calmer rooms fixes in · 🔨 Helm branches (red front) · New beginning: ✅ reviewed 2 Helm branches, restored "every 3 days" site wording (7a7783c3), FB daily post went through today · ⛔ none
 - Grok: ✅ Helm design ideas (paused by Matthew) · Roxy: back 12-07 · NB2, LC-Pixels: quiet 18+ days (suggest retiring) · Sales: 93 emailed / 6 human-reply businesses / 0 paid; Dec 9 batch has 2 drafts by New beginning, Friday independent Roxy-slot check pending per Dec 6 handoff; 31 touch-2 records HOLD.

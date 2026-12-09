@@ -1,13 +1,9 @@
 {
  "started": "2026-09-28T15:02:43+00:00",
  "start_cash": 1000.0,
- "cash": 111.03,
+ "cash": 263.07,
  "spy_at_start": 764.32,
  "positions": {
-  "HOOD": {
-   "qty": 2.1491589805543296,
-   "avg_entry_price": 69.7947
-  },
   "ARM": {
    "qty": 0.9092494026696463,
    "avg_entry_price": 164.9712
@@ -926,6 +922,16 @@
    "qty": 0.207861,
    "price": 712.0613,
    "dollars": 150.0,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-09T14:44:03+00:00",
+   "symbol": "HOOD",
+   "side": "sell",
+   "status": "filled",
+   "qty": 2.149159,
+   "price": 71.6683,
+   "dollars": 152.04,
    "fee": 1.99
   }
  ],

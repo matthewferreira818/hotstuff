@@ -1,14 +1,9 @@
 {
  "started": "2026-09-28T15:02:43+00:00",
  "start_cash": 1000.0,
- "cash": 404.13,
+ "cash": 549.71,
  "spy_at_start": 764.32,
- "positions": {
-  "MU": {
-   "qty": 0.2078613029621675,
-   "avg_entry_price": 721.635
-  }
- },
+ "positions": {},
  "orders": [
   {
    "time": "2026-09-28T15:02:45+00:00",
@@ -938,6 +933,16 @@
    "qty": 0.909249,
    "price": 157.3225,
    "dollars": 141.06,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-09T14:44:06+00:00",
+   "symbol": "MU",
+   "side": "sell",
+   "status": "filled",
+   "qty": 0.207861,
+   "price": 709.9393,
+   "dollars": 145.58,
    "fee": 1.99
   }
  ],

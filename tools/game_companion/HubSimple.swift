@@ -367,6 +367,7 @@ extension CompanionInterfaceView {
      Button { meeting.lcFilter = name; meeting.tab = 6 } label: { Label(name,systemImage:meeting.lcFilter == name && meeting.tab == 6 ? "checkmark" : "person") }
     }
     Divider()
+    Button { meeting.lcFilter = ""; meeting.tab = 7 } label: { Label("Group chat",systemImage:meeting.tab == 7 ? "checkmark" : "bubble.left.and.bubble.right") }
     Button { meeting.lcFilter = ""; meeting.tab = 0 } label: { Label("What needs you",systemImage:"hand.raised") }
     Button { meeting.lcFilter = ""; meeting.tab = 1 } label: { Label("Claude's work",systemImage:"person.text.rectangle") }
     Button { meeting.lcFilter = ""; meeting.tab = 2 } label: { Label("\(MeetingData.display("GPT"))'s work",systemImage:"person.text.rectangle") }

@@ -278,6 +278,7 @@ extension CompanionInterfaceView {
    if !hub.simple {
    Picker("View",selection:$meeting.tab) {
     Text("Crew chat").tag(6)
+    Text("Group").tag(7)
     Text(meeting.needs.count > 0 ? "You · \(meeting.needs.count)" : "You").tag(0)
     Text("Claude").tag(1)
     Text(MeetingData.display("GPT")).tag(2)
@@ -290,6 +291,8 @@ extension CompanionInterfaceView {
    }
    if meeting.tab == 6 {
     crewChatPage.padding(.horizontal,32).padding(.bottom,16).frame(maxHeight:.infinity,alignment:.top)
+   } else if meeting.tab == 7 {
+    GroupChatPage().padding(.horizontal,32).padding(.bottom,16).frame(maxHeight:.infinity,alignment:.top)
    } else if meeting.tab == 3 && meeting.fridayPrivate {
     HStack {
      Button { meeting.fridayPrivate = false } label: { Label("Back to Friday",systemImage:"chevron.left") }
@@ -334,6 +337,7 @@ extension CompanionInterfaceView {
 
  @ViewBuilder var hubMeetingPage: some View {
   if meeting.tab == 6 { crewChatPage }
+  else if meeting.tab == 7 { GroupChatPage() }
   else if meeting.board == nil && meeting.tab != 5 {
    if meeting.failed { hubOffline("the board") } else { ProgressView().controlSize(.large).frame(maxWidth:.infinity).padding(40) }
   } else {

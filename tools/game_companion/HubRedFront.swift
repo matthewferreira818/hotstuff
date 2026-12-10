@@ -30,6 +30,7 @@ enum RedFront {
   Tab(id:"mac",name:"Mac",home:.shield,key:"5"),
   Tab(id:"memory",name:"Memory",home:.memory,key:"6"),
   Tab(id:"chat",name:"Chat",home:.meeting,key:"9"),   // the crew chat as a main tab (Matthew, 2026-12-08: "you guys should be using this frequently")
+  Tab(id:"group",name:"Group",home:.meeting,key:"7"),   // the private 4-person group chat (Matthew, 2026-12-10), GroupChat.swift
  ]
 
  // Each crew desk gets its own colour and letter, the same every time.
@@ -173,8 +174,9 @@ extension CompanionInterfaceView {
  }
 
  func redTab(_ tab: RedFront.Tab) -> some View {
-  let on = !basePrivateShowing && RedFront.tabID(for:hub.section) == tab.id
-  return Button { privatePad.close(); hub.baseDeep = false; hub.baseMore = ""; if tab.id == "chat" { meeting.tab = 6 }; withAnimation(reduceMotion ? nil : .spring(response:0.42,dampingFraction:0.82)) { hubSelect(tab.home) } } label: {
+  let group = hub.section == .meeting && meeting.tab == 7
+  let on = !basePrivateShowing && (tab.id == "group" ? group : (RedFront.tabID(for:hub.section) == tab.id && !(tab.id == "chat" && group)))
+  return Button { privatePad.close(); hub.baseDeep = false; hub.baseMore = ""; if tab.id == "chat" { meeting.tab = 6 }; if tab.id == "group" { meeting.tab = 7 }; withAnimation(reduceMotion ? nil : .spring(response:0.42,dampingFraction:0.82)) { hubSelect(tab.home) } } label: {
    Text(tab.name).font(.system(size:13.5,weight:on ? .semibold : .medium))
     .foregroundStyle(on ? Color.white : RedFront.ink.opacity(0.72))
     .padding(.horizontal,14).frame(minHeight:34)

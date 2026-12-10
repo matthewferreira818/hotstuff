@@ -1,8 +1,8 @@
 {
  "paper": true,
  "note": "PRACTICE MONEY ONLY. Numbers are the practice accounts, not real money.",
- "as_of": "2026-12-10T02:16:10+00:00",
- "as_of_moncton": "Wed Dec 09 10:16 PM",
+ "as_of": "2026-12-10T10:24:35+00:00",
+ "as_of_moncton": "Thu Dec 10 06:24 AM",
  "paused": false,
  "robots": [
   {
@@ -10,15 +10,15 @@
    "label": "Dip",
    "crypto": false,
    "health": {
-    "state": "ok",
-    "why": "ran today",
-    "ran_today": true,
+    "state": "waiting",
+    "why": "market not open yet",
+    "ran_today": false,
     "running": false,
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 346,
-    "trades_today": 4
+    "snapshot_age_min": 835,
+    "trades_today": 0
    },
    "score": {
     "benchmark": "SPY",
@@ -47,7 +47,7 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 347,
+    "snapshot_age_min": 835,
     "trades_today": 0
    },
    "score": {
@@ -70,14 +70,14 @@
    "label": "Hot hands",
    "crypto": false,
    "health": {
-    "state": "not started",
-    "why": "no run today yet",
-    "ran_today": false,
+    "state": "ok",
+    "why": "ran today",
+    "ran_today": true,
     "running": false,
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 1787,
+    "snapshot_age_min": 2275,
     "trades_today": 0
    },
    "score": {
@@ -107,20 +107,20 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 315,
+    "snapshot_age_min": 319,
     "trades_today": 0
    },
    "score": {
     "benchmark": "SPY",
-    "value": 719.29,
-    "hold_value": 942.79,
+    "value": 720.42,
+    "hold_value": 943.19,
     "put_in": 1000.0,
     "fees": 0.0,
     "trades_total": 12,
     "started": "2026-11-04T16:58:30+00:00",
     "days": 35,
-    "vs_hold": -223.5,
-    "vs_hold_pct": -22.35,
+    "vs_hold": -222.77,
+    "vs_hold_pct": -22.28,
     "beats_holding": false,
     "too_early": false
    }
@@ -138,19 +138,19 @@
     "failed_in_a_row": 0,
     "stale": false,
     "snapshot_age_min": 0,
-    "trades_today": 1
+    "trades_today": 0
    },
    "score": {
     "benchmark": "Bitcoin",
-    "value": 733.28,
-    "hold_value": 608.58,
+    "value": 738.29,
+    "hold_value": 594.74,
     "put_in": 1000.0,
     "fees": 49.93,
     "trades_total": 23,
     "started": "2026-11-04T16:58:34+00:00",
     "days": 35,
-    "vs_hold": 124.7,
-    "vs_hold_pct": 12.47,
+    "vs_hold": 143.55,
+    "vs_hold_pct": 14.35,
     "beats_holding": true,
     "too_early": false
    }
@@ -167,7 +167,7 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 346,
+    "snapshot_age_min": 834,
     "trades_today": 0
    },
    "score": {
@@ -197,8 +197,8 @@
     "last_run_failed": false,
     "failed_in_a_row": 0,
     "stale": false,
-    "snapshot_age_min": 347,
-    "trades_today": 2
+    "snapshot_age_min": 835,
+    "trades_today": 0
    },
    "score": {
     "benchmark": "SPY",
@@ -223,12 +223,12 @@
   "stale": 0,
   "beat_holding": 1,
   "beat_holding_but_too_early": 0,
-  "trades_today": 7,
-  "total_value": 5325.33
+  "trades_today": 0,
+  "total_value": 5331.47
  },
  "day_open": {
-  "date": "2026-12-09",
-  "total": 5327.25
+  "date": "2026-12-10",
+  "total": 5331.47
  },
  "limits": {
   "max_trades_per_day": 40,

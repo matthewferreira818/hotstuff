@@ -1,7 +1,7 @@
 {
  "started": "2026-09-28T15:02:43+00:00",
  "start_cash": 1000.0,
- "cash": 249.71,
+ "cash": 99.71,
  "spy_at_start": 764.32,
  "positions": {
   "CRWD": {
@@ -11,6 +11,10 @@
   "ABNB": {
    "qty": 0.774877569762802,
    "avg_entry_price": 193.579
+  },
+  "PFE": {
+   "qty": 5.148403128904522,
+   "avg_entry_price": 29.1352
   }
  },
  "orders": [
@@ -971,6 +975,16 @@
    "status": "filled",
    "qty": 0.774878,
    "price": 191.0108,
+   "dollars": 150.0,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-10T14:43:45+00:00",
+   "symbol": "PFE",
+   "side": "buy",
+   "status": "filled",
+   "qty": 5.148403,
+   "price": 28.7487,
    "dollars": 150.0,
    "fee": 1.99
   }

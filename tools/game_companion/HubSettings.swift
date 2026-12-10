@@ -40,6 +40,7 @@ extension CompanionInterfaceView {
     Button { c.showPanel = false } label: {
      Text("Done").font(.system(size:14,weight:.bold)).foregroundStyle(BaseUnit.ink)
       .frame(maxWidth:.infinity,minHeight:38).background(RoundedRectangle(cornerRadius:10).fill(BaseUnit.pad))
+      .contentShape(RoundedRectangle(cornerRadius:10))
     }
     .buttonStyle(.plain).keyboardShortcut(.cancelAction)
    }
@@ -128,9 +129,13 @@ extension CompanionInterfaceView {
  @ViewBuilder var settingsPrivacy: some View {
   settingsHeader("Privacy & safety","What stays on this Mac, and the big off switches.")
   settingRow("Lockdown",guardWatch.locked ? "On: Friday's hands are off and risky tools are blocked. Only you can unlock." : "Off. Turn it on if anything ever feels wrong.") {
-   Button(guardWatch.locked ? "Unlock" : "Lock down") { if guardWatch.locked { guardWatch.unlock() } else { guardWatch.lock("Matthew, from Settings") } }
-    .buttonStyle(.plain).font(.system(size:13,weight:.bold)).foregroundStyle(Color.white)
-    .padding(.horizontal,14).frame(minHeight:32).background(RoundedRectangle(cornerRadius:9).fill(guardWatch.locked ? BaseUnit.pad : BaseUnit.orange))
+   // The look lives inside the label, so the whole orange button clicks (it was only the word before).
+   Button { if guardWatch.locked { guardWatch.unlock() } else { guardWatch.lock("Matthew, from Settings") } } label: {
+    Text(guardWatch.locked ? "Unlock" : "Lock down").font(.system(size:13,weight:.bold)).foregroundStyle(Color.white)
+     .padding(.horizontal,14).frame(minHeight:32).background(RoundedRectangle(cornerRadius:9).fill(guardWatch.locked ? BaseUnit.pad : BaseUnit.orange))
+     .contentShape(RoundedRectangle(cornerRadius:9))
+   }
+   .buttonStyle(.plain)
   }
   settingRow("Offline mode",guardWatch.offline ? "On: Friday only uses the brain on this Mac. Nothing goes to Google." : "Off. Turn on to keep everything on this Mac.") {
    Toggle("",isOn:Binding(get:{ guardWatch.offline },set:{ guardWatch.setOffline($0) })).labelsHidden().toggleStyle(.switch)

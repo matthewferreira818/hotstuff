@@ -129,10 +129,10 @@ struct CompanionInterfaceView: View {
    Text(c.tab == 0 ? live.status : c.status).font(.system(size:12,design:.rounded)).foregroundStyle(Color.white.opacity(0.55)).multilineTextAlignment(.center).lineLimit(3)
    if c.tab == 0 && !live.heard.isEmpty { Text(live.heard).font(.system(size:14,design:.rounded)).foregroundStyle(Color.white.opacity(0.5)).multilineTextAlignment(.center).lineLimit(2) }
    if !clips.status.isEmpty { Text(clips.status).font(.system(size:12,design:.rounded)).foregroundStyle(Noir.crimsonLight.opacity(0.9)).multilineTextAlignment(.center).lineLimit(3).textSelection(.enabled) }
-   if !clips.lastClipURL.isEmpty { Button("Open last clip") { if let url = URL(string:clips.lastClipURL) { NSWorkspace.shared.open(url) } }.buttonStyle(.plain).font(.system(size:12,weight:.semibold,design:.rounded)).foregroundStyle(Noir.crimsonLight) }
+   if !clips.lastClipURL.isEmpty { Button { if let url = URL(string:clips.lastClipURL) { NSWorkspace.shared.open(url) } } label: { Text("Open last clip").hubHitArea(8,8) }.buttonStyle(.plain).font(.system(size:12,weight:.semibold,design:.rounded)).foregroundStyle(Noir.crimsonLight) }
    if c.tab == 0 && live.running && !live.toolNames.isEmpty { Text("Tools on: " + live.toolNames.joined(separator:", ")).font(.system(size:10,design:.rounded)).foregroundStyle(Color.white.opacity(0.3)).multilineTextAlignment(.center).lineLimit(4).textSelection(.enabled) }
    if hands.enabled && hands.hasAccess && !hands.status.isEmpty { Text("Hands: \(hands.status)").font(.system(size:11.5,design:.rounded)).foregroundStyle(Color.white.opacity(0.45)).multilineTextAlignment(.center).lineLimit(3) }
-   if hands.enabled && !hands.hasAccess { Button { hands.openSettings() } label: { Text("Her hands need macOS permission: tap to open Accessibility settings, switch Friday on, then restart Friday.").multilineTextAlignment(.center) }.buttonStyle(.plain).font(.system(size:12,weight:.semibold,design:.rounded)).foregroundStyle(Noir.crimsonLight) }
+   if hands.enabled && !hands.hasAccess { Button { hands.openSettings() } label: { Text("Her hands need macOS permission: tap to open Accessibility settings, switch Friday on, then restart Friday.").multilineTextAlignment(.center).hubHitArea(6,6) }.buttonStyle(.plain).font(.system(size:12,weight:.semibold,design:.rounded)).foregroundStyle(Noir.crimsonLight) }
    if !currentReply.isEmpty { Text(currentReply).font(.system(size:19,weight:.light,design:.rounded)).foregroundStyle(Color.white.opacity(0.90)).multilineTextAlignment(.center).lineLimit(6).textSelection(.enabled) }
   }
   .frame(maxWidth:.infinity,minHeight:hub.compact ? 30 : 120,alignment:.top)
@@ -173,6 +173,7 @@ struct CompanionInterfaceView: View {
    .padding(.horizontal,12).padding(.vertical,7)
    .background(Capsule().fill(on ? Noir.crimson.opacity(0.28) : Color.white.opacity(0.06)))
    .overlay(Capsule().strokeBorder(on ? Noir.crimsonLight.opacity(0.45) : Color.white.opacity(0.10),lineWidth:1))
+   .hubHitArea(3,2)   // looks the same; clicks about 33 pt tall
   }
   .buttonStyle(.plain)
  }
@@ -194,14 +195,14 @@ struct CompanionInterfaceView: View {
   let big: CGFloat = compact ? 56 : 80
   return HStack(spacing:compact ? 10 : 18) {
    // Only needed in "Just the window I pick" mode. In the default all-screens mode there is nothing to choose.
-   if live.sees == 1 { Button { c.choose() } label: { Image(systemName:"rectangle.on.rectangle") }.buttonStyle(OrbButtonStyle(diameter:small,filled:c.sharing)).disabled(DesignPreview.enabled).help("Choose the game window") }
-   Button { hands.enabled.toggle() } label: { Image(systemName:"hand.point.up.left.fill") }.buttonStyle(OrbButtonStyle(diameter:small,filled:hands.enabled)).help(hands.enabled ? "Her hands are ON: scroll, point, click and type when you ask. Tap to turn off." : "Her hands are OFF. Tap to let Friday scroll, point, click and type when you ask.")
-   Button { c.showKeyboard.toggle() } label: { Image(systemName:"keyboard") }.buttonStyle(OrbButtonStyle(diameter:small,filled:c.showKeyboard)).help("Type instead of talking")
-   Button { mainAction() } label: { Image(systemName:mainIcon) }.buttonStyle(OrbButtonStyle(diameter:big,filled:true)).disabled(DesignPreview.enabled).help(c.tab == 0 ? (live.running ? "Stop the live session" : "Start the live session") : "Talk")
+   if live.sees == 1 { Button { c.choose() } label: { Image(systemName:"rectangle.on.rectangle") }.buttonStyle(OrbButtonStyle(diameter:small,filled:c.sharing)).disabled(DesignPreview.enabled).help("Choose the game window").accessibilityLabel("Choose the game window") }
+   Button { hands.enabled.toggle() } label: { Image(systemName:"hand.point.up.left.fill") }.buttonStyle(OrbButtonStyle(diameter:small,filled:hands.enabled)).accessibilityLabel(hands.enabled ? "Friday's hands, on" : "Friday's hands, off").help(hands.enabled ? "Her hands are ON: scroll, point, click and type when you ask. Tap to turn off." : "Her hands are OFF. Tap to let Friday scroll, point, click and type when you ask.")
+   Button { c.showKeyboard.toggle() } label: { Image(systemName:"keyboard") }.buttonStyle(OrbButtonStyle(diameter:small,filled:c.showKeyboard)).help("Type instead of talking").accessibilityLabel("Type instead of talking")
+   Button { mainAction() } label: { Image(systemName:mainIcon) }.buttonStyle(OrbButtonStyle(diameter:big,filled:true)).disabled(DesignPreview.enabled).accessibilityLabel(baseTalkWords).help(c.tab == 0 ? (live.running ? "Stop the live session" : "Start the live session") : "Talk")
    if clips.signedIn {
-    Button { Task { await clips.clipNow() } } label: { Image(systemName:"scissors") }.buttonStyle(OrbButtonStyle(diameter:small)).disabled(clips.busy).help("Clip the last 30 seconds")
+    Button { Task { await clips.clipNow() } } label: { Image(systemName:"scissors") }.buttonStyle(OrbButtonStyle(diameter:small)).disabled(clips.busy).help("Clip the last 30 seconds").accessibilityLabel("Clip the last 30 seconds")
    }
-   Button { stopAll(); autopilot.enabled = false } label: { Image(systemName:"xmark") }.buttonStyle(OrbButtonStyle(diameter:small)).help("Stop everything")
+   Button { stopAll(); autopilot.enabled = false } label: { Image(systemName:"xmark") }.buttonStyle(OrbButtonStyle(diameter:small)).help("Stop everything").accessibilityLabel("Stop everything")
   }
  }
  var mainIcon: String {

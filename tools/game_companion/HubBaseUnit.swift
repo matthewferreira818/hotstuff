@@ -110,6 +110,7 @@ extension CompanionInterfaceView {
      Text("helm").font(.system(size:23,weight:.heavy)).foregroundStyle(BaseUnit.ink)
      if !hub.compact { Text("base unit").font(.system(size:12,weight:.medium)).foregroundStyle(BaseUnit.sub) }
     }
+    .frame(minHeight:36).contentShape(Rectangle())
    }
    .buttonStyle(.plain).accessibilityLabel("The Helm Home")
    Spacer(minLength:8)
@@ -137,6 +138,7 @@ extension CompanionInterfaceView {
    .padding(.horizontal,12).frame(minWidth:44,minHeight:36)
    .background(BaseUnit.pad,in:RoundedRectangle(cornerRadius:10))
    .overlay(RoundedRectangle(cornerRadius:10).stroke(BaseUnit.bodyLo,lineWidth:1))
+   .contentShape(RoundedRectangle(cornerRadius:10))
   }
   .buttonStyle(.plain)
  }
@@ -181,9 +183,10 @@ extension CompanionInterfaceView {
     HStack(spacing:6) {
      Button { hub.baseDeep = false; hubSelect(pad.home) } label: {
       Label(pad.name,systemImage:"chevron.left").font(.system(size:12,weight:.bold,design:.monospaced)).foregroundStyle(BaseUnit.orange)
-       .padding(.horizontal,10).frame(minHeight:30)
+       .padding(.horizontal,10).frame(minHeight:32)
+       .contentShape(Rectangle())   // no background, so without this only the arrow and letters clicked
      }
-     .buttonStyle(.plain).accessibilityLabel("Back to \(pad.name)")
+     .buttonStyle(.plain).accessibilityLabel("Back to \(pad.name)").help("Back to \(pad.name)")
      if pad.rooms.count > 1 { ForEach(pad.rooms.filter { RedFront.shows($0) && !(BaseUnit.red && $0 == .stocks) }) { section in baseSubTab(section) } }
     }
    }
@@ -196,8 +199,9 @@ extension CompanionInterfaceView {
   return Button { hub.baseDeep = true; hubSelect(section) } label: {
    Text(BaseUnit.subTitle(section)).font(.system(size:12,weight:on ? .bold : .medium,design:.monospaced))
     .foregroundStyle(on ? Color.white : BaseUnit.sub)
-    .padding(.horizontal,12).frame(minHeight:30)
+    .padding(.horizontal,12).frame(minHeight:32)
     .background(on ? BaseUnit.orange : BaseUnit.pad,in:RoundedRectangle(cornerRadius:7))
+    .contentShape(RoundedRectangle(cornerRadius:7))
   }
   .buttonStyle(.plain)
   .accessibilityLabel(BaseUnit.subTitle(section)).accessibilityAddTraits(on ? .isSelected : [])

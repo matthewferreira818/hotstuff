@@ -210,6 +210,7 @@ struct StockArea: View {
    .padding(.horizontal,8).frame(maxWidth:.infinity,minHeight:52,alignment:.leading)
    .background(selected ? HubTheme.card : Color.clear,in:RoundedRectangle(cornerRadius:12))
    .overlay(RoundedRectangle(cornerRadius:12).stroke(selected ? HubTheme.green.opacity(0.7) : Color.clear,lineWidth:1.2))
+   .contentShape(RoundedRectangle(cornerRadius:12))   // unselected rows have a clear background: the whole row clicks, not just the words
   }
   .buttonStyle(.plain)
   .accessibilityLabel("\(r.group) robot \(r.short)\(snap.map { ", \(StockHistory.signed($0.vsHolding)) versus just holding" } ?? "")")
@@ -230,6 +231,7 @@ struct StockArea: View {
    .padding(.horizontal,8).frame(maxWidth:.infinity,minHeight:58,alignment:.leading)
    .background(selected ? HubTheme.card : HubTheme.card.opacity(0.5),in:RoundedRectangle(cornerRadius:12))
    .overlay(RoundedRectangle(cornerRadius:12).stroke(selected ? HubTheme.amber : HubTheme.amber.opacity(0.35),lineWidth:selected ? 1.5 : 1))
+   .contentShape(RoundedRectangle(cornerRadius:12))
   }
   .buttonStyle(.plain).accessibilityLabel("Research bot, practice money only").accessibilityAddTraits(selected ? .isSelected : [])
  }
@@ -248,6 +250,7 @@ struct StockArea: View {
     .padding(.horizontal,14).frame(minHeight:40)
     .background(selected ? HubTheme.card : HubTheme.control,in:RoundedRectangle(cornerRadius:10))
     .overlay(RoundedRectangle(cornerRadius:10).stroke(selected ? tint : HubTheme.line,lineWidth:1))
+    .contentShape(RoundedRectangle(cornerRadius:10))
   }.buttonStyle(.plain)
  }
 
@@ -289,7 +292,8 @@ struct StockArea: View {
      Label(stocks.loading ? "Refreshing…" : "Refresh",systemImage:"arrow.clockwise").font(.system(size:12,weight:.semibold,design:.rounded))
       .foregroundStyle(HubTheme.text).padding(.horizontal,12).frame(minHeight:36)
       .background(HubTheme.control,in:RoundedRectangle(cornerRadius:10)).overlay(RoundedRectangle(cornerRadius:10).stroke(HubTheme.controlOutline,lineWidth:1))
-    }.buttonStyle(.plain).disabled(stocks.loading)
+      .contentShape(RoundedRectangle(cornerRadius:10))
+    }.buttonStyle(.plain).disabled(stocks.loading).help("Read the robots' newest snapshots again")
    }
    HStack(spacing:6) {
     FreshDot(level:s == nil ? 2 : StockHistory.freshness(s?.updated))
@@ -335,6 +339,7 @@ struct StockArea: View {
       .frame(maxWidth:.infinity,minHeight:38)
       .background(page.tab == t ? HubTheme.card : HubTheme.control,in:RoundedRectangle(cornerRadius:10))
       .overlay(RoundedRectangle(cornerRadius:10).stroke(page.tab == t ? HubTheme.green.opacity(0.7) : HubTheme.line,lineWidth:1))
+      .contentShape(RoundedRectangle(cornerRadius:10))
     }.buttonStyle(.plain).accessibilityAddTraits(page.tab == t ? .isSelected : [])
    }
   }
@@ -370,6 +375,7 @@ struct StockArea: View {
      Text(rg.rawValue).font(.system(size:11.5,weight:page.range == rg ? .bold : .medium,design:.rounded))
       .foregroundStyle(page.range == rg ? HubTheme.text : HubTheme.subtext).frame(width:40,height:28)
       .background(page.range == rg ? HubTheme.card : Color.clear,in:RoundedRectangle(cornerRadius:7))
+      .hubHitArea(2,0)   // the whole segment clicks (the unpicked ones have a clear background), about 32 pt tall
     }.buttonStyle(.plain).accessibilityLabel("Show \(rg.rawValue)").accessibilityAddTraits(page.range == rg ? .isSelected : [])
    }
   }
@@ -415,10 +421,10 @@ struct StockArea: View {
      .accessibilityElement(children:.combine)
     }
     if limit == nil && orders.count > 25 {
-     Button { page.allOrders.toggle() } label: { Label(page.allOrders ? "Show fewer" : "Show all \(orders.count) orders",systemImage:page.allOrders ? "chevron.up" : "chevron.down").font(.system(size:12,weight:.semibold,design:.rounded)).foregroundStyle(HubTheme.text) }.buttonStyle(.plain)
+     Button { page.allOrders.toggle() } label: { Label(page.allOrders ? "Show fewer" : "Show all \(orders.count) orders",systemImage:page.allOrders ? "chevron.up" : "chevron.down").font(.system(size:12,weight:.semibold,design:.rounded)).foregroundStyle(HubTheme.text).hubHitArea(8,6) }.buttonStyle(.plain)
     }
     if limit != nil && orders.count > (limit ?? 0) {
-     Button { page.tab = "Trade journal" } label: { Text("All \(orders.count) orders →").font(.system(size:12,weight:.semibold,design:.rounded)).foregroundStyle(HubTheme.green) }.buttonStyle(.plain)
+     Button { page.tab = "Trade journal" } label: { Text("All \(orders.count) orders →").font(.system(size:12,weight:.semibold,design:.rounded)).foregroundStyle(HubTheme.green).hubHitArea(8,6) }.buttonStyle(.plain)
     }
    }
   }
@@ -438,7 +444,7 @@ struct StockArea: View {
      }
     }
     if s.notes.count > 5 {
-     Button { page.allNotes.toggle() } label: { Text(page.allNotes ? "Show fewer" : "Show all \(s.notes.count) notes").font(.system(size:12,weight:.semibold,design:.rounded)).foregroundStyle(HubTheme.green) }.buttonStyle(.plain)
+     Button { page.allNotes.toggle() } label: { Text(page.allNotes ? "Show fewer" : "Show all \(s.notes.count) notes").font(.system(size:12,weight:.semibold,design:.rounded)).foregroundStyle(HubTheme.green).hubHitArea(8,6) }.buttonStyle(.plain)
     }
    }
   }
@@ -538,7 +544,7 @@ struct StockSideCards: View {
        Spacer(minLength:2)
        Text(StockHistory.signed(pair.1.vsHolding)).font(.system(size:12,weight:.semibold,design:.rounded)).monospacedDigit()
         .foregroundStyle(pair.1.vsHolding >= 0 ? HubTheme.green : HubTheme.crimson)
-      }.frame(minHeight:24)
+      }.frame(minHeight:24).hubHitArea(4,0)   // the whole row clicks, gap included
      }.buttonStyle(.plain)
     }
     let missing = StockHistory.robots.filter { stocks.all[$0.id] == nil }
@@ -563,7 +569,7 @@ struct StockSideCards: View {
       if !f.reason.isEmpty { Text(ResearchBotData.why(f)?.text ?? f.reason).font(.system(size:11.5,design:.rounded)).foregroundStyle(HubTheme.subtext).lineLimit(3) }
      }
     }
-    Button { stocks.robot = StockArea.researchTab } label: { Text("Open the Research bot →").font(.system(size:12,weight:.semibold,design:.rounded)).foregroundStyle(HubTheme.amber) }.buttonStyle(.plain)
+    Button { stocks.robot = StockArea.researchTab } label: { Text("Open the Research bot →").font(.system(size:12,weight:.semibold,design:.rounded)).foregroundStyle(HubTheme.amber).hubHitArea(8,6) }.buttonStyle(.plain)
    } else {
     Text(research.loading ? "Reading the research bot's files…" : "Research files not loaded.").font(.system(size:12,design:.rounded)).foregroundStyle(HubTheme.subtext)
    }

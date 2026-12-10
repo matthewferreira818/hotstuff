@@ -205,6 +205,7 @@ extension CompanionInterfaceView {
         .padding(.horizontal,18).frame(minHeight:40)
         .background(RoundedRectangle(cornerRadius:11).fill(BaseUnit.orange))
         .overlay(RoundedRectangle(cornerRadius:11).stroke(BaseUnit.orangeDeep,lineWidth:1.5))
+        .contentShape(RoundedRectangle(cornerRadius:11))
       }
       .buttonStyle(.plain).disabled(DesignPreview.enabled)
      }
@@ -262,6 +263,7 @@ extension CompanionInterfaceView {
    Text(title).font(.system(size:13,weight:.semibold)).foregroundStyle(primary ? Color.white : BaseUnit.ink)
     .padding(.horizontal,14).frame(minHeight:32)
     .background(RoundedRectangle(cornerRadius:9).fill(primary ? BaseUnit.orange : BaseUnit.pad))
+    .contentShape(RoundedRectangle(cornerRadius:9))
   }
   .buttonStyle(.plain)
  }

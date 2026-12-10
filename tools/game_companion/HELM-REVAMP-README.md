@@ -93,5 +93,7 @@ Matthew: "inside the tabs are crowded ... make me the most effective, ready to u
 - **Private by construction:** messages live only in ~/Claude/friday-private/helm-group-chat/chat.jsonl on his Mac (folder 700). Members come from members.txt there, so this public code names nobody. Claude chats post with that folder's say.sh and watch the file. Nothing reads or writes GitHub, the room or the network.
 - **Files:** GroupChat.swift (new, in rebuild.sh SOURCES); MeetingRoom.swift (tag 7), HubRedFront.swift (Group tab + highlight), HubSimple.swift (menu item).
 - **Tested:** -Onone compile of all sources (exit 0); a test copy (app ID local.mattyb.helmgroup) launched in the background. say.sh wrote a line to chat.jsonl.
-- **Not tested:** the tab on screen (macOS gave no picture of the test window at 3:45 AM), sending from the box, -O release build.
+- **Tested on screen (4:06 AM):** the Group tab in the test copy showed all four names and the messages from Friday, ClickTerm and Clickterm help. Not tested: typing in the box and pressing Send.
 - **Rollback:** revert this branch's commit; the chat file stays on his Mac and nothing else reads it.
+- **One look only (same day, Matthew: "we dont need the other versions"):** the Red look always opens (hub.baseUnit / hub.redFront start true and ignore what was saved); the red bar's "Base unit" button is gone. The code for the other looks is still there.
+- **Polish (same day: "some button hitboxes are too small"):** a hubHitArea helper (Hub.swift) grows small links' click area without moving anything; contentShape on pills, chips, rows and icon buttons so their gaps click too; the Settings "Lock down" button clicked only on its word (fixed). Compiled clean; on screen only the Home and Group pages were looked at.

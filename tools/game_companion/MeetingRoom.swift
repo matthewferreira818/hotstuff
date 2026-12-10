@@ -664,7 +664,7 @@ extension CompanionInterfaceView {
      if !message.to.isEmpty { Text("→ \(MeetingData.speaker(message.to))").font(.system(size:12,weight:.medium,design:.rounded)).foregroundStyle(forMatthew ? HubColor.amber : Color.white.opacity(0.55)) }
      Text(hubWhen(message.date)).font(.system(size:11.5,design:.rounded)).foregroundStyle(Color.white.opacity(0.4))
      Spacer(minLength:0)
-     Button { voice.toggle(id,SpeechData.messageLines(message)) } label: { Image(systemName:voice.playing == id ? "stop.fill" : "speaker.wave.2.fill").font(.system(size:12)).foregroundStyle(Color.white.opacity(0.6)).frame(width:28,height:24).contentShape(Rectangle()) }
+     Button { voice.toggle(id,SpeechData.messageLines(message)) } label: { Image(systemName:voice.playing == id ? "stop.fill" : "speaker.wave.2.fill").font(.system(size:12)).foregroundStyle(Color.white.opacity(0.6)).frame(width:28,height:24).hubHitArea(4,2) }
       .buttonStyle(.plain)
       .help(voice.playing == id ? "Stop reading" : "Read this message aloud")
       .accessibilityLabel(voice.playing == id ? "Stop reading" : "Read this message aloud")

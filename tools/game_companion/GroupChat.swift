@@ -148,6 +148,7 @@ struct GroupChatPage: View {
      .buttonStyle(PillButtonStyle())
      .disabled(chat.draft.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty)
      .keyboardShortcut(.return,modifiers:.command)
+     .help("Send to the group (Command-Return)")
    }
   }
   .onAppear { chat.start() }

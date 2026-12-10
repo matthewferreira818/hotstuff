@@ -126,9 +126,10 @@ enum HubSection: Int, CaseIterable, Identifiable {
  // Simple mode (2026-11-06, Matthew: "its more so like overwhelming"): the default. Advanced brings back the full Signal Deck.
  @Published var simple = UserDefaults.standard.object(forKey:"hub.simple") as? Bool ?? true { didSet { UserDefaults.standard.set(simple,forKey:"hub.simple") } }
  // Base unit (2026-12-08): the dark "hardware" Helm with pads, a big screen and Friday on the right. The default; "Classic" brings back Simple/Advanced.
- @Published var baseUnit = UserDefaults.standard.object(forKey:"hub.baseUnit") as? Bool ?? true { didSet { UserDefaults.standard.set(baseUnit,forKey:"hub.baseUnit") } }
+ // One look only (Matthew, 2026-12-10: "we dont need the other versions"): the Red look always opens, whatever was saved before.
+ @Published var baseUnit = true { didSet { UserDefaults.standard.set(baseUnit,forKey:"hub.baseUnit") } }
  // Red front (2026-12-08): Matthew's black-and-red design: Friday's orb in the middle, glass tiles on the sides. The default; "Base unit" switches back.
- @Published var redFront = UserDefaults.standard.object(forKey:"hub.redFront") as? Bool ?? true { didSet { UserDefaults.standard.set(redFront,forKey:"hub.redFront") } }
+ @Published var redFront = true { didSet { UserDefaults.standard.set(redFront,forKey:"hub.redFront") } }
  // Base unit rooms: false = the pad's calm front page, true = a full page opened from "more:". baseMore = an extra the front unfolded.
  @Published var baseDeep = false
  @Published var baseMore = ""
@@ -463,6 +464,7 @@ struct PillButtonStyle: ButtonStyle {
    .padding(.horizontal,18)
    .padding(.vertical,11)
    .background(Capsule().fill(tint))
+   .contentShape(Capsule())   // the whole pill clicks, even with a see-through tint
    .opacity(configuration.isPressed ? 0.85 : 1)
    .scaleEffect(configuration.isPressed ? 0.96 : 1)
    .animation(.spring(response:0.28,dampingFraction:0.62),value:configuration.isPressed)
@@ -470,6 +472,13 @@ struct PillButtonStyle: ButtonStyle {
 }
 
 extension View {
+ // A bigger click target with no change to the look or the layout (Matthew, 2026-12-10: "some button hitboxes are too small"):
+ // a clear margin around a small text link or icon counts as part of the button, then the negative padding gives the space back.
+ func hubHitArea(_ vertical: CGFloat = 6,_ horizontal: CGFloat = 6) -> some View {
+  self.padding(.vertical,vertical).padding(.horizontal,horizontal).contentShape(Rectangle())
+   .padding(.vertical,-vertical).padding(.horizontal,-horizontal)
+ }
+
  // Command plus a number key, when the icon has one.
  @ViewBuilder func hubShortcut(_ key: Character?) -> some View {
   if let key = key { self.keyboardShortcut(KeyEquivalent(key),modifiers:.command) } else { self }

@@ -80,7 +80,7 @@ extension CompanionInterfaceView {
  var deckMemoryCard: some View {
   deckCard {
    MemoryBankCardBody(openPage:{ hubSelect(.memory) })
-   Button { c.showPanel = true } label: { Text("Memory on/off settings ›").font(.system(size:11,design:.monospaced)).foregroundStyle(HubTheme.subtext) }.buttonStyle(.plain)
+   Button { c.showPanel = true } label: { Text("Memory on/off settings ›").font(.system(size:11,design:.monospaced)).foregroundStyle(HubTheme.subtext).hubHitArea(8,6) }.buttonStyle(.plain)
   }
  }
 
@@ -89,7 +89,7 @@ extension CompanionInterfaceView {
    deckLabel("MUSIC")
    if live.spotifyInstalled {
     Text("Friday works Spotify by voice: play, pause, skip, or what's playing. Nothing plays unless you ask.").font(.system(size:12)).foregroundStyle(HubTheme.text).fixedSize(horizontal:false,vertical:true)
-    Button { if let url = URL(string:"spotify:") { NSWorkspace.shared.open(url) } } label: { Label("Open Spotify",systemImage:"music.note").font(.system(size:11.5,weight:.medium)).foregroundStyle(HubTheme.green) }.buttonStyle(.plain)
+    Button { if let url = URL(string:"spotify:") { NSWorkspace.shared.open(url) } } label: { Label("Open Spotify",systemImage:"music.note").font(.system(size:11.5,weight:.medium)).foregroundStyle(HubTheme.green).hubHitArea(8,6) }.buttonStyle(.plain)
    } else {
     Text("Spotify isn't installed on this Mac.").font(.system(size:12)).foregroundStyle(HubTheme.subtext)
    }

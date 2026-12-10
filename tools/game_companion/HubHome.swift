@@ -89,7 +89,7 @@ extension CompanionInterfaceView {
     if needs.count > 3 {
      Button { hubHomeOpenRoom(0) } label: {
       Text("See all \(needs.count) in the room").font(.system(size:12,weight:.semibold,design:.rounded))
-       .foregroundStyle(HubTheme.text).frame(maxWidth:.infinity,minHeight:44,alignment:.leading)
+       .foregroundStyle(HubTheme.text).frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())
      }.buttonStyle(.plain)
     }
    }

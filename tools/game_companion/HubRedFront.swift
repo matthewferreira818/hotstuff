@@ -144,8 +144,9 @@ extension CompanionInterfaceView {
      Text("H").font(.system(size:26,weight:.heavy)).foregroundStyle(RedFront.red)
      if !hub.compact { Text("THE HELM").font(.system(size:12,weight:.semibold)).tracking(5).foregroundStyle(RedFront.ink.opacity(0.85)) }
     }
+    .frame(minHeight:34).contentShape(Rectangle())   // the gap between H and THE HELM clicks too
    }
-   .buttonStyle(.plain).accessibilityLabel("The Helm Home")
+   .buttonStyle(.plain).accessibilityLabel("The Helm Home").help("Home")
    .padding(.trailing,hub.compact ? 4 : 18)
    ScrollView(.horizontal,showsIndicators:false) {
     HStack(spacing:4) {
@@ -166,8 +167,6 @@ extension CompanionInterfaceView {
    redBarButton("",icon:"slider.horizontal.3") { c.showPanel = true }
     .keyboardShortcut(",",modifiers:.command)
     .accessibilityLabel("Settings").help("Settings (Command-comma)")
-   redBarButton(hub.width > 1150 ? "Base unit" : "",icon:"arrow.uturn.backward") { hub.redFront = false }
-    .accessibilityLabel("Switch to the base unit look").help("Go back to the base unit (pads) look. Switch back from its top bar.")
   }
   .padding(.horizontal,hub.compact ? 12 : 24).padding(.vertical,12)
   .background(LinearGradient(colors:[.black.opacity(0.5),.clear],startPoint:.top,endPoint:.bottom))
@@ -223,6 +222,7 @@ extension CompanionInterfaceView {
    .foregroundStyle(RedFront.ink.opacity(0.85))
    .padding(.horizontal,11).frame(minWidth:36,minHeight:34)
    .redGlass(10)
+   .contentShape(RoundedRectangle(cornerRadius:10))
   }
   .buttonStyle(.plain)
  }
@@ -388,8 +388,8 @@ extension CompanionInterfaceView {
    HStack {
     redTileTitle("Status")
     Spacer()
-    Button { hub.baseDeep = false; hubSelect(.shield) } label: { Text("Mac room →").font(.system(size:11,weight:.medium)).foregroundStyle(RedFront.red) }
-     .buttonStyle(.plain)
+    Button { hub.baseDeep = false; hubSelect(.shield) } label: { Text("Mac room →").font(.system(size:11,weight:.medium)).foregroundStyle(RedFront.red).hubHitArea(9,8) }
+     .buttonStyle(.plain).help("Open the Mac room")
    }
    redStatusLine(g.locked ? RedFront.warn : (g.results.isEmpty ? RedFront.sub : (shield.verdict == .warn ? RedFront.warn : (shield.verdict == .ok ? RedFront.good : RedFront.sub))),
                  g.locked ? "Lockdown is on" : (g.results.isEmpty ? (g.checking ? "Checking your Mac…" : "Mac not checked yet") : (shield.verdict == .warn ? "Mac needs a look" : (shield.verdict == .ok ? "Mac safe" : "Mac: some checks couldn't be read"))))
@@ -525,14 +525,16 @@ extension CompanionInterfaceView {
    HStack(spacing:8) {
     Button { redDraft.draft = "Let's tune the robots. Which ones are behind just holding, and why?" } label: {
      Text("Tune with Friday →").font(.system(size:12,weight:.semibold)).foregroundStyle(.white)
-      .padding(.horizontal,12).frame(minHeight:30)
+      .padding(.horizontal,12).frame(minHeight:32)
       .background(Capsule().fill(LinearGradient(colors:[RedFront.redHi,RedFront.redLo],startPoint:.top,endPoint:.bottom)))
+      .contentShape(Capsule())
     }
     .buttonStyle(.plain).help("Types a message to Friday in the box. It doesn't send until you press Return.")
     Button { hub.baseDeep = true; hubSelect(.stocks) } label: {
-     Text("Open").font(.system(size:12,weight:.medium)).foregroundStyle(RedFront.ink).padding(.horizontal,12).frame(minHeight:30).redGlass(15)
+     Text("Open").font(.system(size:12,weight:.medium)).foregroundStyle(RedFront.ink).padding(.horizontal,12).frame(minHeight:32).redGlass(15)
+      .contentShape(RoundedRectangle(cornerRadius:15))
     }
-    .buttonStyle(.plain)
+    .buttonStyle(.plain).help("Open the Robots room")
    }
    .padding(.top,4)
   }
@@ -553,8 +555,8 @@ extension CompanionInterfaceView {
    ForEach(posts) { m in redAwayRow(color:RedFront.crewColor(m.author.hasPrefix("Friday") ? "Friday" : (m.author.localizedCaseInsensitiveContains("New beginning") ? "New beginning" : (m.author.hasPrefix("Roxy") ? "Roxy" : (m.author.contains("NB2") ? "NB2" : "x")))),
                                     title:MeetingData.brief(m.text,limit:60),who:m.author,at:m.date) }
    Spacer(minLength:0)
-   Button { hubHomeOpenRoom(6) } label: { Text("all messages →").font(.system(size:11.5,weight:.medium)).foregroundStyle(RedFront.red) }
-    .buttonStyle(.plain)
+   Button { hubHomeOpenRoom(6) } label: { Text("all messages →").font(.system(size:11.5,weight:.medium)).foregroundStyle(RedFront.red).hubHitArea(8,8) }
+    .buttonStyle(.plain).help("Open the crew's messages")
   }
   .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
   .padding(16).redGlass()
@@ -715,7 +717,7 @@ extension CompanionInterfaceView {
    Text(title).font(.system(size:11.5,weight:.semibold)).foregroundStyle(primary ? Color.white : RedFront.ink)
     .padding(.horizontal,10).frame(minHeight:26)
     .background(Capsule().fill(primary ? AnyShapeStyle(LinearGradient(colors:[RedFront.redHi,RedFront.redLo],startPoint:.top,endPoint:.bottom)) : AnyShapeStyle(Color.white.opacity(0.08))))
-    .contentShape(Capsule())
+    .hubHitArea(4,3)   // looks the same; clicks about 34 pt tall
   }
   .buttonStyle(.plain)
  }
@@ -749,7 +751,7 @@ extension CompanionInterfaceView {
       .padding(.horizontal,12).frame(minHeight:28)
       .background(Capsule().fill(Color.white.opacity(0.06)))
       .overlay(Capsule().stroke(RedFront.red.opacity(0.25),lineWidth:1))
-      .contentShape(Capsule())
+      .hubHitArea(3,4)   // looks the same; clicks about 34 pt tall
     }
     .buttonStyle(.plain)
     .help("Types this into Friday's box: \"\(job.1)\" It doesn't send until you press Return.")
@@ -896,7 +898,7 @@ extension CompanionInterfaceView {
    }
    ForEach(items.prefix(fits)) { item in redWaitCard(item).transition(.opacity.combined(with:.move(edge:.top))) }
    if items.count > fits {
-    Button { hubHomeOpenRoom(6) } label: { Text("+ \(items.count - fits) more in the messages →").font(.system(size:11.5,weight:.medium)).foregroundStyle(RedFront.red) }
+    Button { hubHomeOpenRoom(6) } label: { Text("+ \(items.count - fits) more in the messages →").font(.system(size:11.5,weight:.medium)).foregroundStyle(RedFront.red).hubHitArea(8,8) }
      .buttonStyle(.plain)
    }
   }

@@ -1,3 +1,8 @@
+## Sales Desk reconciliation — Dec 10, 9:28 AM Moncton (repository-only)
+- Funnel snapshot: 95 distinct businesses with recorded first-touch history; 6 human-reply businesses; 0 paid clients. Dec 7–13: 3 first-touch sender records (1 on Dec 7, 2 on Dec 9), 0 new replies, 0 paid. Two Dec 9 existing-thread follow-up sends are separate and do not increase the first-touch count. Sender logs are not delivery proof; no live Gmail inbox/Sent check in this run.
+- Dec 10 dispatch is scheduled, not yet sent at 9:28 AM: 13 first-touch drafts + 10 touch-2 follow-ups = 23 total. Dec 11 has 9 approved final touch-2 follow-ups. Do not count scheduled rows as sends before sender-log evidence.
+- No new Dec 11 first-touch prospects promoted: candidates found in public discovery lacked an email visibly published on their own site or were otherwise ineligible. Next step: New beginning/Friday continue own-site and lifetime-history sourcing; maintain the 20-per-day operating target and 25 hard cap. Newly prepared first-touch copy must use Matthew's exact $79 pilot offer. Existing separately approved Dec 10 $49 pack remains unchanged.
+
 # Meeting Room board
 
 _Last updated: 2026-12-10 9:25 AM by New beginning (morning brief)_

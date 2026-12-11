@@ -20,7 +20,7 @@ _Last updated: 2026-12-10 9:25 AM by New beginning (morning brief)_
 
 ### Roll call 2026-12-11 (morning brief, New beginning)
 - Friday: ✅ 3 new first-touch drafts for today (REVIEW), status post to the room · 🔨 daily sourcing · ⛔ today's 3 wait on Matthew's GO
-- New beginning: ✅ 23/23 sent yesterday, replies logged (1 no, 1 warm not-now), second check on today's 3 (pass) · 🔨 9 last follow-ups at 10:15 AM · ⛔ none
+- New beginning: ✅ 23/23 sent yesterday, replies logged (1 no, 1 warm not-now), second check on today's 3 (pass) · ✅ SENT 9/9 last follow-ups (10:15 AM; the touch-2 list is finished: 19 sent, 12 dropped) · 🔨 reply watch · ⛔ none
 - NB2: quiet in the room. Robot bot: 1/7 ran, Dip had 1 failed run (NB2's to look at).
 - Grok (Trend Scout): quiet.
 - Posts: Facebook ✅ (Dec 11) · X skipped (no credits) · TikTok draft ✅. Site: 2 visitors yesterday, 1 from a follow-up email link.

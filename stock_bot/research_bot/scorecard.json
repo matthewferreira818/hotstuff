@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T18:30:42Z",
+ "generated": "2026-12-11T19:25:29Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -87,9 +87,9 @@
    "ideas_tried": 19,
    "ideas_in_ledger": 2,
    "ideas_in_replay": 17,
-   "forecasts": 74,
+   "forecasts": 76,
    "graded": 39,
-   "open": 0,
+   "open": 2,
    "late_not_counted": 35,
    "no_trade_days": 299,
    "hits": 20,
@@ -119,9 +119,9 @@
      "ideas_tried": 17,
      "ideas_in_ledger": 0,
      "ideas_in_replay": 17,
-     "forecasts": 30,
+     "forecasts": 31,
      "graded": 13,
-     "open": 0,
+     "open": 1,
      "late_not_counted": 17,
      "no_trade_days": 0,
      "hits": 5,
@@ -156,9 +156,9 @@
      "ideas_tried": 17,
      "ideas_in_ledger": 0,
      "ideas_in_replay": 17,
-     "forecasts": 44,
+     "forecasts": 45,
      "graded": 26,
-     "open": 0,
+     "open": 1,
      "late_not_counted": 18,
      "no_trade_days": 0,
      "hits": 15,
@@ -3218,6 +3218,28 @@
    "resolves": "2026-12-14T14:30:00Z",
    "act": false,
    "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261211-192500-02d813",
+   "idea": "I-20261110-133531-fbd89e",
+   "market": "crypto",
+   "asset": "LTC-USD",
+   "opens": "2026-12-11T20:00:00Z",
+   "resolves": "2026-12-12T00:00:00Z",
+   "act": false,
+   "p_up": 0.43999999999999995,
+   "status": "open"
+  },
+  {
+   "id": "F-20261211-192500-994d03",
+   "idea": "I-20261110-133531-4443e5",
+   "market": "crypto",
+   "asset": "LTC-USD",
+   "opens": "2026-12-11T20:00:00Z",
+   "resolves": "2026-12-12T20:00:00Z",
+   "act": false,
+   "p_up": 0.43999999999999995,
    "status": "open"
   }
  ],

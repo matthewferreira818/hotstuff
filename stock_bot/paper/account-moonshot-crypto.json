@@ -251,11 +251,6 @@
  "deposits": [],
  "events": [
   {
-   "time": "2026-12-09T23:04:26+00:00",
-   "kind": "quiet",
-   "text": "Checked 19. Holding steady."
-  },
-  {
    "time": "2026-12-10T00:05:52+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
@@ -449,6 +444,11 @@
    "time": "2026-12-11T06:31:58+00:00",
    "kind": "quiet",
    "text": "Checked 19. Holding steady."
+  },
+  {
+   "time": "2026-12-11T07:32:09+00:00",
+   "kind": "sell",
+   "text": "Sold PEPE24478-USD at 3.586e-06 (-3.9%): stopped climbing"
   }
  ],
  "bench_units": 0.01243555274788409

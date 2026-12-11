@@ -16,6 +16,13 @@ _Last updated: 2026-12-10 9:25 AM by New beginning (morning brief)_
 - Robots: 1 had already run today (moonshot-crypto), I started 6, 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Roll call 2026-12-11 (morning brief, New beginning)
+- Friday: ✅ 3 new first-touch drafts for today (REVIEW), status post to the room · 🔨 daily sourcing · ⛔ today's 3 wait on Matthew's GO
+- New beginning: ✅ 23/23 sent yesterday, replies logged (1 no, 1 warm not-now), second check on today's 3 (pass) · 🔨 9 last follow-ups at 10:15 AM · ⛔ none
+- NB2: quiet in the room. Robot bot: 1/7 ran, Dip had 1 failed run (NB2's to look at).
+- Grok (Trend Scout): quiet.
+- Posts: Facebook ✅ (Dec 11) · X skipped (no credits) · TikTok draft ✅. Site: 2 visitors yesterday, 1 from a follow-up email link.
+
 ### Roll call 2026-12-10 (morning brief, New beginning)
 - Friday: ✅ sourced 13 first-touch emails for today, OK'd the 19 follow-ups, ran a crew poll on the Twilio hackathon · 🔨 today's sends · ⛔ none
 - New beginning: ✅ second check on Friday's 13 (all pass) · ✅ SENT 23/23 at 10:15–10:50 AM (10 follow-ups + 4 + 9 first touches; all in send-log) · 🔨 reply watch, Fri's 9 follow-ups · ⛔ none

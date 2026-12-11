@@ -1,0 +1,35 @@
+name: Stock bot (breakout crypto)
+
+# Breakout robot (breakout-crypto): a slow daily rule on 6 coins, PRACTICE MONEY ONLY.
+# One run = one check. The rule only changes its mind once a day, after a day
+# finishes, so an hourly run is plenty and a late run does no harm.
+# Rules and costs in stock_bot/watchlist-breakout-crypto.json.
+# Public logs: the script prints counts and practice trades only.
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: stock-breakout-crypto
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Self-test
+        run: python stock_bot/breakout.py --selftest
+      - name: Run
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python stock_bot/breakout.py watchlist-breakout-crypto.json

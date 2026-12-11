@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1e2a33">
+<title>Breakout robot: live</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f5f5f7; --card: #ffffff; --panel: #f0f0f3; --ink: #1d1d1f; --ink-2: #6e6e73; --ink-3: #8e8e93;
+  --sep: rgba(0, 0, 0, .1); --accent: #007aff; --gain: #1f9d48; --loss: #e0352b; --warn: #c77700;
+  --warn-soft: rgba(255, 149, 0, .14); --track: rgba(0, 0, 0, .08);
+  --gain-soft: rgba(31, 157, 72, .16); --loss-soft: rgba(224, 53, 43, .16);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111214; --card: #1c1c1e; --panel: #2a2a2d; --ink: #f5f5f7; --ink-2: #a1a1a6; --ink-3: #7c7c80;
+    --sep: rgba(255, 255, 255, .1); --accent: #0a84ff; --gain: #30d158; --loss: #ff453a; --warn: #ffb340;
+    --warn-soft: rgba(255, 159, 10, .16); --track: rgba(255, 255, 255, .1);
+    --gain-soft: rgba(48, 209, 88, .2); --loss-soft: rgba(255, 69, 58, .2);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 18px 16px 60px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 16px; margin: 26px 0 8px; }
+a { color: var(--accent); text-decoration: none; }
+.num { font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--panel); font-size: 13px; color: var(--ink-2); }
+.pill.practice { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+.dot.on { background: var(--gain); } .dot.off { background: var(--loss); }
+.note { background: var(--warn-soft); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 0 0 14px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.tile { background: var(--card); border: 1px solid var(--sep); border-radius: 12px; padding: 12px 14px; }
+.tile .k { display: block; font-size: 12px; color: var(--ink-2); }
+.tile .v { display: block; font-size: 24px; font-weight: 650; margin: 2px 0; }
+.tile .s { display: block; font-size: 12px; color: var(--ink-2); }
+.card { background: var(--card); border: 1px solid var(--sep); border-radius: 12px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--sep); white-space: nowrap; }
+th { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+tr:last-child td { border-bottom: 0; }
+.r { text-align: right; }
+.gain { color: var(--gain); } .loss { color: var(--loss); } .muted { color: var(--ink-3); }
+.px { display: inline-block; padding: 1px 6px; border-radius: 6px; font-weight: 600; transition: background-color .5s ease-out; }
+.px.up { background: var(--gain-soft); transition: none; } .px.down { background: var(--loss-soft); transition: none; }
+.bar { position: relative; width: 120px; height: 8px; border-radius: 4px; background: var(--track); display: inline-block; vertical-align: middle; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--accent); }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; background: var(--panel); color: var(--ink-2); }
+.tag.hold { background: var(--gain-soft); color: var(--gain); font-weight: 600; }
+.empty { padding: 14px; color: var(--ink-2); font-size: 14px; }
+.feed div { padding: 8px 12px; border-bottom: 1px solid var(--sep); font-size: 14px; }
+.feed div:last-child { border-bottom: 0; }
+.feed time { color: var(--ink-3); font-size: 12px; margin-right: 8px; }
+.cols { display: grid; grid-template-columns: 1fr; gap: 0 18px; }
+@media (min-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } }
+.small { font-size: 13px; color: var(--ink-2); }
+ul.plain { margin: 6px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Breakout robot: live</h1>
+    <span class="pill practice">PRACTICE MONEY</span>
+    <span class="pill"><span class="dot" id="feed-dot"></span><span id="feed-text">Connecting to live prices…</span></span>
+    <span class="pill num" id="feed-speed">—</span>
+    <a class="small" href="../#breakout">← All practice robots</a>
+  </header>
+  <p class="note">Prices on this page stream live, many times a second. The robot itself is slow on purpose: it decides once a day, after a day finishes, and checks every hour. So the numbers move in real time, but trades are rare. No real money is involved.</p>
+
+  <div class="tiles">
+    <div class="tile"><span class="k">Account right now</span><span class="v num" id="t-value">—</span><span class="s num" id="t-value-s"></span></div>
+    <div class="tile"><span class="k">Same money in Bitcoin</span><span class="v num" id="t-bench">—</span><span class="s" id="t-bench-s"></span></div>
+    <div class="tile"><span class="k">Cash</span><span class="v num" id="t-cash">—</span><span class="s num" id="t-cash-s"></span></div>
+    <div class="tile"><span class="k">Robot last checked</span><span class="v num" id="t-checked">—</span><span class="s" id="t-checked-s">checks every hour</span></div>
+  </div>
+
+  <h2>The 6 coins, live</h2>
+  <div class="card"><table>
+    <thead><tr><th>Coin</th><th class="r">Live price</th><th class="r">Buy / sell gap</th><th class="r">Buys above</th><th class="r">How far away</th><th>Progress to a buy</th><th>Robot</th><th class="r">Last update</th></tr></thead>
+    <tbody id="coins"><tr><td colspan="8" class="empty">Waiting for the first prices…</td></tr></tbody>
+  </table></div>
+  <p class="small">"Buys above" is the highest daily close of the last 20 days. If a coin finishes a day above it, the robot buys at its next check. "Buy / sell gap" is the difference between the best buy and sell offers on the exchange.</p>
+
+  <h2>Holding now</h2>
+  <div class="card" id="holding"><div class="empty">Loading…</div></div>
+
+  <div class="cols">
+    <div>
+      <h2>The robot's trades</h2>
+      <div class="card" id="trades"><div class="empty">Loading…</div></div>
+      <h2>What the robot has been doing</h2>
+      <div class="card feed" id="activity"><div class="empty">Loading…</div></div>
+    </div>
+    <div>
+      <h2>Market tape (other people's trades, live)</h2>
+      <div class="card"><table>
+        <thead><tr><th>Time</th><th>Coin</th><th>Side</th><th class="r">Price</th><th class="r">Size</th></tr></thead>
+        <tbody id="tape"><tr><td colspan="5" class="empty">Waiting for trades…</td></tr></tbody>
+      </table></div>
+      <p class="small">These are real trades happening on the exchange right now, shown so you can see the market move. They are not the robot's trades.</p>
+    </div>
+  </div>
+
+  <h2>Where and how it trades</h2>
+  <div class="card" style="padding:12px 14px">
+    <ul class="plain">
+      <li><b>Where:</b> a practice account we built ourselves. No exchange account, no real orders.</li>
+      <li><b>What:</b> Bitcoin, Ethereum, Solana, Dogecoin, XRP and Cardano, priced in US dollars.</li>
+      <li><b>Rule:</b> buy a coin when its daily close is the highest of the last <span id="r-entry">20</span> days; sell when its daily close is the lowest of the last <span id="r-exit">10</span>. Each coin gets an equal slice of the account.</li>
+      <li><b>Costs:</b> <span id="r-costs">0.2% fee plus a 0.25% worse price</span> on every trade, like a Canadian coin exchange.</li>
+      <li><b>Prices on this page:</b> Kraken's public live feed. The robot's own trades use the price feed the other practice robots use, so its fills can differ by a few cents.</li>
+      <li><b>Honest heads-up:</b> in one test on past prices this rule ended about flat while holding the coins lost 69% (January 2025 to December 2026). From 2021 to 2024 it made less than holding. One test can be luck.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const LIVE = "https://raw.githubusercontent.com/matthewferreira818/hotstuff/stock-live-breakout-crypto/live.json";
+const NAMES = {"BTC-USD": "Bitcoin", "ETH-USD": "Ethereum", "SOL-USD": "Solana", "DOGE-USD": "Dogecoin", "XRP-USD": "XRP", "ADA-USD": "Cardano"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const money = n => n == null ? "—" : "$" + (+n).toLocaleString("en-CA", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const px = n => n == null ? "—" : n < 1 ? "$" + (+n).toFixed(5) : n < 100 ? "$" + (+n).toFixed(3) : money(n);
+const pct = (n, d = 1) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(d) + "%";
+const cls = n => n > 0.0005 ? "gain" : n < -0.0005 ? "loss" : "";
+const clock = (d, ms) => d.toLocaleTimeString("en-CA", {hour12: false}) + (ms ? "." + String(d.getMilliseconds()).padStart(3, "0") : "");
+const ago = iso => { const s = (Date.now() - new Date(iso)) / 1000; return s < 90 ? Math.round(s) + " s ago" : s < 5400 ? Math.round(s / 60) + " min ago" : Math.round(s / 3600) + " h ago"; };
+
+let snap = null;                 // the robot's own data (live.json)
+const ticks = {};                // symbol -> {bid, ask, last, at, dir}
+const tape = [];                 // newest first
+let dirty = false, msgTimes = [], lastMsg = 0, connected = false;
+
+function symbols() { return (snap && snap.symbols) || Object.keys(NAMES); }
+function watchFor(sym) {
+  if (!snap) return null;
+  const w = (snap.watch || []).find(x => x.symbol === sym);
+  if (w) return w;
+  const l = (snap.leaders || []).find(x => x.symbol === sym);   // older snapshots
+  return l ? {symbol: sym, buy_above: l.price / (1 + l.rise_pct / 100), held: false} : {symbol: sym, held: (snap.positions || []).some(p => p.symbol === sym)};
+}
+function livePrice(sym) { const t = ticks[sym]; return t ? (t.bid && t.ask ? (t.bid + t.ask) / 2 : t.last) : null; }
+
+function renderCoins() {
+  const now = Date.now();
+  $("coins").innerHTML = symbols().map(sym => {
+    const t = ticks[sym], w = watchFor(sym) || {}, p = livePrice(sym);
+    const away = p && w.buy_above ? (p / w.buy_above - 1) * 100 : null;
+    const fill = away == null ? 0 : Math.max(0, Math.min(100, 100 + away * 4));   // 25% under = empty, at the line = full
+    const gap = t && t.bid && t.ask ? (t.ask - t.bid) / t.ask * 100 : null;
+    const flash = t && now - t.at < 350 ? (t.dir > 0 ? " up" : t.dir < 0 ? " down" : "") : "";
+    return `<tr><td><b>${esc(NAMES[sym] || sym)}</b> <span class="muted">${esc(sym.replace("-USD", ""))}</span></td>
+      <td class="r num"><span class="px${flash}">${px(p)}</span></td>
+      <td class="r num muted">${gap == null ? "—" : gap.toFixed(3) + "%"}</td>
+      <td class="r num">${px(w.buy_above)}</td>
+      <td class="r num ${away == null ? "" : away >= 0 ? "gain" : "muted"}">${away == null ? "—" : pct(away)}</td>
+      <td><span class="bar"><i style="width:${fill.toFixed(1)}%"></i></span></td>
+      <td>${w.held ? '<span class="tag hold">Holding</span>' : away != null && away >= 0 ? '<span class="tag hold">Above the line today</span>' : '<span class="tag">Waiting</span>'}</td>
+      <td class="r num muted">${t ? (now - t.at < 1000 ? (now - t.at) + " ms" : ((now - t.at) / 1000).toFixed(1) + " s") : "—"}</td></tr>`;
+  }).join("");
+}
+
+function renderAccount() {
+  if (!snap) return;
+  const a = snap.account, pos = snap.positions || [];
+  let held = 0;
+  const rows = pos.map(p => {
+    const lp = livePrice(p.symbol) || p.price, qty = p.price ? p.value / p.price : 0, worth = qty * lp;
+    held += worth;
+    const ch = (lp / p.entry - 1) * 100;
+    return `<tr><td><b>${esc(NAMES[p.symbol] || p.symbol)}</b></td><td class="r num">${px(lp)}</td><td class="r num">${px(p.entry)}</td>
+      <td class="r num ${cls(ch)}">${pct(ch, 2)}</td><td class="r num">${px(p.stop)}</td><td class="r num">${money(worth)}</td></tr>`;
+  });
+  const value = a.cash + held, pnl = value - a.start_cash;
+  $("t-value").textContent = money(value); $("t-value").className = "v num " + cls(pnl);
+  $("t-value-s").textContent = `${pnl >= 0 ? "+" : "−"}${money(Math.abs(pnl))} (${pct(pnl / a.start_cash * 100, 2)}) since ${new Date(a.started).toLocaleDateString("en-CA", {month: "short", day: "numeric"})}`;
+  const btc = livePrice("BTC-USD");
+  let bench = a.bench_value;
+  if (bench != null && btc && snap.bench_price) bench = a.bench_value * btc / snap.bench_price;
+  $("t-bench").textContent = money(bench);
+  if (bench != null) { const d = value - bench; $("t-bench-s").innerHTML = Math.abs(d) < 0.05 ? "Even with Bitcoin so far" : `Robot is <span class="${cls(d)}">${d > 0 ? "ahead" : "behind"} by ${money(Math.abs(d))}</span>`; }
+  $("t-cash").textContent = money(a.cash);
+  $("t-cash-s").textContent = `${a.trades} trades · ${money(a.fees)} in fees`;
+  $("t-checked").textContent = ago(snap.updated);
+  $("t-checked-s").textContent = (snap.bot && snap.bot.paused) ? "PAUSED: the pause switch is on" : "checks every hour";
+  $("holding").innerHTML = rows.length
+    ? `<table><thead><tr><th>Coin</th><th class="r">Live price</th><th class="r">Bought at</th><th class="r">Since buying</th><th class="r">Sells below</th><th class="r">Worth now</th></tr></thead><tbody>${rows.join("")}</tbody></table>`
+    : `<div class="empty">${esc(snap.empty_pos || "Holding nothing right now.")} All ${money(a.cash)} is in cash.</div>`;
+}
+
+function renderRobot() {
+  if (!snap) return;
+  const o = snap.orders || [];
+  $("trades").innerHTML = o.length
+    ? `<table><thead><tr><th>When</th><th>Coin</th><th>Side</th><th class="r">Price</th><th class="r">Dollars</th><th class="r">Fee</th></tr></thead><tbody>${o.map(x =>
+        `<tr><td class="num">${new Date(x.time).toLocaleString("en-CA", {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"})}</td><td><b>${esc(NAMES[x.symbol] || x.symbol)}</b></td>
+         <td class="${x.side === "buy" ? "gain" : "loss"}">${x.side === "buy" ? "Bought" : "Sold"}</td><td class="r num">${px(x.price)}</td><td class="r num">${money(x.dollars)}</td><td class="r num">${money(x.fee)}</td></tr>`).join("")}</tbody></table>`
+    : '<div class="empty">No trades yet. It buys when a coin finishes a day at a 20-day high.</div>';
+  const ev = ((snap.bot || {}).events || []).slice().reverse();
+  $("activity").innerHTML = ev.length ? ev.map(e => `<div><time>${new Date(e.time).toLocaleString("en-CA", {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"})}</time>${esc(e.text)}</div>`).join("") : '<div class="empty">Nothing yet.</div>';
+  if (snap.rules) { $("r-entry").textContent = snap.rules.entry_days; $("r-exit").textContent = snap.rules.exit_days; }
+  if (snap.costs) $("r-costs").textContent = `${snap.costs.fee_pct}% fee plus a ${snap.costs.slippage_pct}% worse price`;
+}
+
+function renderTape() {
+  $("tape").innerHTML = tape.length ? tape.map(t =>
+    `<tr><td class="num muted">${clock(t.at, true)}</td><td><b>${esc(t.sym.replace("-USD", ""))}</b></td><td class="${t.side === "buy" ? "gain" : "loss"}">${t.side === "buy" ? "Buy" : "Sell"}</td><td class="r num">${px(t.price)}</td><td class="r num">${(+t.qty).toPrecision(4)}</td></tr>`).join("")
+    : '<tr><td colspan="5" class="empty">Waiting for trades…</td></tr>';
+}
+
+function renderFeed() {
+  const now = Date.now();
+  msgTimes = msgTimes.filter(t => now - t < 5000);
+  $("feed-dot").className = "dot " + (connected ? "on" : "off");
+  $("feed-text").textContent = connected ? "Live prices connected" : "Live prices disconnected, retrying…";
+  $("feed-speed").textContent = connected && lastMsg ? `${(msgTimes.length / 5).toFixed(0)} updates a second · last ${now - lastMsg < 1000 ? (now - lastMsg) + " ms" : ((now - lastMsg) / 1000).toFixed(1) + " s"} ago` : "—";
+}
+
+// One paint per screen frame, however many price messages arrive.
+function frame() {
+  if (dirty) { dirty = false; renderCoins(); renderAccount(); renderTape(); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+setInterval(() => { renderFeed(); dirty = true; }, 100);
+
+async function loadSnap() {
+  try {
+    const r = await fetch(`${LIVE}?nc=${Date.now()}`, {cache: "no-store"});
+    if (!r.ok) return;
+    snap = await r.json(); renderRobot(); dirty = true;
+  } catch (e) {}
+}
+loadSnap(); setInterval(loadSnap, 30000);
+
+function connect() {
+  let ws;
+  try { ws = new WebSocket("wss://ws.kraken.com/v2"); } catch (e) { setTimeout(connect, 3000); return; }
+  ws.onopen = () => {
+    connected = true;
+    const symbol = Object.keys(NAMES).map(s => s.replace("-", "/"));
+    ws.send(JSON.stringify({method: "subscribe", params: {channel: "ticker", symbol, event_trigger: "bbo"}}));
+    ws.send(JSON.stringify({method: "subscribe", params: {channel: "trade", symbol, snapshot: false}}));
+  };
+  ws.onmessage = m => {
+    let d; try { d = JSON.parse(m.data); } catch (e) { return; }
+    if (!d.data || (d.channel !== "ticker" && d.channel !== "trade")) return;
+    const now = Date.now(); lastMsg = now; msgTimes.push(now);
+    for (const x of d.data) {
+      const sym = String(x.symbol).replace("/", "-");
+      if (d.channel === "ticker") {
+        const old = livePrice(sym), t = ticks[sym] || (ticks[sym] = {});
+        t.bid = +x.bid; t.ask = +x.ask; t.last = +x.last;
+        const p = livePrice(sym);
+        if (old != null && p !== old) { t.dir = p > old ? 1 : -1; t.at = now; } else if (old == null) { t.dir = 0; t.at = now; }
+        t.seen = now;
+      } else {
+        tape.unshift({sym, side: x.side, price: +x.price, qty: +x.qty, at: x.timestamp ? new Date(x.timestamp) : new Date(now)});
+        if (tape.length > 25) tape.length = 25;
+      }
+    }
+    dirty = true;
+  };
+  ws.onclose = () => { connected = false; setTimeout(connect, 2000); };
+  ws.onerror = () => { try { ws.close(); } catch (e) {} };
+}
+connect();
+</script>
+</body>
+</html>

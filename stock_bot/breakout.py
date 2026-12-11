@@ -167,6 +167,14 @@ def run(cfg_name):
             lead.append({"symbol": s, "price": prices[s],
                          "rise_pct": round((prices[s] / hi - 1) * 100, 1)})
     lead.sort(key=lambda x: -x["rise_pct"])
+    # For the live page: each coin's buy and sell lines for the next close.
+    watch = []
+    for s in syms:
+        c = closes_by.get(s) or []
+        hi, lo = levels(c, r["entry_days"], r["exit_days"])
+        watch.append({"symbol": s, "buy_above": hi, "sell_below": lo,
+                      "held": s in positions,
+                      "last_close": c[-1] if c else None})
     bu = acct.get("bench_units")
     snap = {
         "robot": cfg["robot_id"], "label": label,
@@ -182,7 +190,9 @@ def run(cfg_name):
                     "trades": len(acct["orders"]),
                     "fees": round(sum(o.get("fee", 0)
                                       for o in acct["orders"]), 2)},
-        "positions": pos_rows, "leaders": lead,
+        "positions": pos_rows, "leaders": lead, "watch": watch,
+        "symbols": syms, "costs": cfg.get("paper_costs"),
+        "bench_price": prices.get(bench),
         "lead_col": f"vs its {r['entry_days']}-day high",
         "empty_pos": "Holding nothing: waiting for a coin to close at a "
                      f"{r['entry_days']}-day high.",

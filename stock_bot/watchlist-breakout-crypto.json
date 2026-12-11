@@ -1,0 +1,16 @@
+{
+  "_read_me": "Robot 8, Breakout crypto (2026-12-11, Matthew: 'Yes, run it'). A slow rule on 6 big coins: buy a coin when its daily close is the highest of the last 20 days, sell when its daily close is the lowest of the last 10. Decided once a day on finished days, traded at the live price on the next check. Starts with $150 of practice money, split equally across the coins. Costs: 0.2% fee plus 0.25% worse fills on every trade (a Canadian crypto exchange's fee and price gap, checked 2026-12-11). Compared with just holding Bitcoin. In a test on past daily prices (Jan 2025 to Dec 2026, a crash) it ended near flat while holding lost 69%; over 2021-2024 it made less than holding. One test, so it may be luck. Practice money only.",
+  "label": "Breakout crypto",
+  "robot_id": "breakout-crypto",
+  "market": "crypto",
+  "benchmark": "BTC-USD",
+  "benchmark_name": "Bitcoin",
+  "account_file": "account-breakout-crypto.json",
+  "live_branch": "stock-live-breakout-crypto",
+  "paused": false,
+  "start_cash": 150,
+  "symbols": ["BTC-USD", "ETH-USD", "SOL-USD", "DOGE-USD", "XRP-USD", "ADA-USD"],
+  "rules": {"entry_days": 20, "exit_days": 10},
+  "sizing": {"min_bet": 5},
+  "paper_costs": {"fee_min": 0, "fee_per_share": 0, "fee_pct": 0.2, "slippage_pct": 0.25}
+}

@@ -210,6 +210,7 @@ tr:last-child td { border-bottom: 0; }
       <a href="#hot" data-page="hot"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5c.5 2.5 3.5 4 3.5 7.5a3.5 3.5 0 0 1-7 0c0-1.5.7-2.5 1.5-3.2.2 1.2.8 1.9 1.5 2.2C7 6 7 3.5 8 1.5z"/></svg>Hot hands robot<span class="count" id="c-hot"></span></a>
       <a href="#moon" data-page="moon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2.5c2-1 4-1 4-1s0 2-1 4L8 10 6 8z"/><path d="M6 8l-3 .5L2 10l3 1M8 10l-.5 3L6 14l-1-3"/></svg>Moonshot<span class="count" id="c-moon"></span></a>
       <a href="#mooncrypto" data-page="mooncrypto"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 2.5c2-1 4-1 4-1s0 2-1 4L8 10 6 8z"/><path d="M6 8l-3 .5L2 10l3 1M8 10l-.5 3L6 14l-1-3"/></svg>Moonshot crypto<span class="count" id="c-mooncrypto"></span></a>
+      <a href="#breakout" data-page="breakout"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h4V8h4V4h4"/><path d="M11 4h3v3"/></svg>Breakout crypto<span class="count" id="c-breakout"></span></a>
       <a href="#quality" data-page="quality"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12l4-4 3 3 5-6"/><path d="M10 5h4v4"/></svg>Quality Dip<span class="count" id="c-quality"></span></a>
       <a href="#volatility" data-page="volatility"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 8.5h3l2-5 3 9 2-4h3"/></svg>Volatility<span class="count" id="c-volatility"></span></a>
       <a href="#trades" data-page="trades"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h10l-2.5-2.5M13 11H3l2.5 2.5"/></svg>Trades<span class="count" id="c-trades"></span></a>
@@ -242,6 +243,7 @@ tr:last-child td { border-bottom: 0; }
         <div class="tile"><span class="k">Hot hands robot</span><span class="v num" id="r-hot">—</span><span class="s" id="r-hot-s">same-day trades, 10 cheap swingers, every 10 s</span></div>
         <div class="tile"><span class="k">Moonshot</span><span class="v num" id="r-moon">—</span><span class="s" id="r-moon-s">all in on the 2 hottest wild stocks, every 10 s</span></div>
         <div class="tile"><span class="k">Moonshot crypto</span><span class="v num" id="r-mooncrypto">—</span><span class="s" id="r-mooncrypto-s">all in on the 2 hottest coins, 24/7, every 10 s</span></div>
+        <div class="tile"><span class="k">Breakout crypto</span><span class="v num" id="r-breakout">—</span><span class="s" id="r-breakout-s">buys 20-day highs, sells 10-day lows, 6 coins, once a day</span></div>
         <div class="tile"><span class="k">Quality Dip</span><span class="v num" id="r-quality">—</span><span class="s" id="r-quality-s">higher dip bar, fewer trades</span></div>
         <div class="tile"><span class="k">Volatility</span><span class="v num" id="r-volatility">—</span><span class="s" id="r-volatility-s">wider stops, high-vol names</span></div>
         <div class="tile"><span class="k">Same deposits in SPY</span><span class="v num" id="r-spy">—</span><span class="s">the bar both have to beat</span></div>
@@ -413,6 +415,24 @@ tr:last-child td { border-bottom: 0; }
     </div>
 
 </div>
+    <div class="page" id="p-breakout" hidden>
+      <h2>Breakout crypto</h2>
+      <p class="lede">A slow rule on 6 big coins (Bitcoin, Ethereum, Solana, Dogecoin, XRP, Cardano). It buys a coin when its daily close is the highest of the last 20 days and sells when its daily close is the lowest of the last 10. It decides once a day, after a day finishes, and checks every hour. Started 2026-12-11 with $150 of practice money, split equally across the coins. Every trade pays 0.2% plus a 0.25% worse price.</p>
+      <div class="banner">Honest heads-up: in one test on past prices (January 2025 to December 2026, a crash) this rule ended about flat while just holding the coins lost 69%. From 2021 to 2024 it made less than holding. One test can be luck. It can sit in cash for weeks. Practice money only.</div>
+      <div class="tiles">
+        <div class="tile"><span class="k">Account</span><span class="v num" id="breakout-value">—</span><span class="s num" id="breakout-value-s"></span></div>
+        <div class="tile"><span class="k" id="breakout-bench-k">Same money held instead</span><span class="v num" id="breakout-bench">—</span><span class="s" id="breakout-bench-s"></span></div>
+        <div class="tile"><span class="k">Cash</span><span class="v num" id="breakout-cash">—</span><span class="s num" id="breakout-cash-s"></span></div>
+      </div>
+      <h3>Holding</h3>
+      <div class="table-wrap" id="breakout-pos"></div>
+      <h3>Watching: how far each coin is from its 20-day high</h3>
+      <div class="table-wrap" id="breakout-lead"></div>
+      <h3>Activity</h3>
+      <div class="list feed" id="breakout-feed"></div>
+      <h3>Trades</h3>
+      <div class="table-wrap" id="breakout-trades"></div>
+    </div>
 
 <script>
 const LIVE = "https://raw.githubusercontent.com/matthewferreira818/hotstuff/stock-live/live.json";
@@ -434,7 +454,7 @@ function ago(iso) {
 const clock = iso => new Date(iso).toLocaleTimeString("en-CA", {hour: "numeric", minute: "2-digit"});
 
 /* ---------- navigation ---------- */
-const TITLES = {overview: "Overview", watching: "Watching", activity: "Activity", momentum: "Momentum robot", hot: "Hot hands robot", moon: "Moonshot", mooncrypto: "Moonshot crypto", quality: "Quality Dip", volatility: "Volatility", trades: "Trades", council: "Council", research: "Research"};
+const TITLES = {overview: "Overview", watching: "Watching", activity: "Activity", momentum: "Momentum robot", hot: "Hot hands robot", moon: "Moonshot", mooncrypto: "Moonshot crypto", breakout: "Breakout crypto", quality: "Quality Dip", volatility: "Volatility", trades: "Trades", council: "Council", research: "Research"};
 function go() {
   const page = TITLES[location.hash.slice(1)] ? location.hash.slice(1) : "overview";
   for (const k in TITLES) $("p-" + k).hidden = k !== page;
@@ -703,7 +723,7 @@ async function loadHot() {
 }
 
 /* ---------- Moonshot robots (2026-11-04) ---------- */
-const MOONS = {moon: "stock-live-moonshot", mooncrypto: "stock-live-moonshot-crypto"};
+const MOONS = {moon: "stock-live-moonshot", mooncrypto: "stock-live-moonshot-crypto", breakout: "stock-live-breakout-crypto"};
 const LIVE_QUALITY = "https://raw.githubusercontent.com/matthewferreira818/hotstuff/stock-live-quality/live.json";
 const LIVE_VOLATILITY = "https://raw.githubusercontent.com/matthewferreira818/hotstuff/stock-live-volatility/live.json";
 
@@ -724,9 +744,9 @@ function renderMoon(k, d) {
   $(k + "-pos").innerHTML = d.positions.length
     ? `<table><thead><tr><th>Name</th><th class="r">Price</th><th class="r">Bought at</th><th class="r">Since buying</th><th class="r">Best</th><th class="r">Sells below</th><th class="r">Worth</th></tr></thead><tbody>${d.positions.map(p =>
         `<tr><td><b>${esc(p.symbol)}</b></td><td class="r num">${px(p.price)}</td><td class="r num">${px(p.entry)}</td><td class="r num ${cls(p.change_pct)}">${pct(p.change_pct)}</td><td class="r num">${px(p.peak)}</td><td class="r num">${px(p.stop)}</td><td class="r num">${money(p.value)}</td></tr>`).join("")}</tbody></table>`
-    : '<div class="empty">Holding nothing: waiting for something up 5%+ and still climbing.</div>';
+    : `<div class="empty">${esc(d.empty_pos || "Holding nothing: waiting for something up 5%+ and still climbing.")}</div>`;
   $(k + "-lead").innerHTML = d.leaders.length
-    ? `<table><thead><tr><th>Name</th><th class="r">Price</th><th class="r">10-day rise</th></tr></thead><tbody>${d.leaders.map(l =>
+    ? `<table><thead><tr><th>Name</th><th class="r">Price</th><th class="r">${esc(d.lead_col || "10-day rise")}</th></tr></thead><tbody>${d.leaders.map(l =>
         `<tr><td><b>${esc(l.symbol)}</b></td><td class="r num">${px(l.price)}</td><td class="r num ${cls(l.rise_pct)}">${pct(l.rise_pct)}</td></tr>`).join("")}</tbody></table>`
     : '<div class="empty">Nothing climbing right now (or the market is closed).</div>';
   const ev = ((d.bot || {}).events || []).slice().reverse();

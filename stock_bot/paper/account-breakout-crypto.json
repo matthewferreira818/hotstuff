@@ -1,0 +1,19 @@
+{
+ "started": "2026-12-11T22:33:54+00:00",
+ "start_cash": 150.0,
+ "cash": 150.0,
+ "spy_at_start": null,
+ "positions": {},
+ "orders": [],
+ "deposited": 150.0,
+ "spy_units": 0.0,
+ "deposits": [],
+ "events": [
+  {
+   "time": "2026-12-11T22:33:54+00:00",
+   "kind": "start",
+   "text": "Breakout crypto robot started with 150 practice dollars."
+  }
+ ],
+ "bench_units": 0.0032094499901362903
+}

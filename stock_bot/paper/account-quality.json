@@ -1,13 +1,9 @@
 {
  "started": "2026-11-05T18:06:16+00:00",
  "start_cash": 1000.0,
- "cash": 127.26,
+ "cash": 308.85,
  "spy_at_start": 735.08,
  "positions": {
-  "GOOGL": {
-   "qty": 0.6979471731429956,
-   "avg_entry_price": 286.5546
-  },
   "META": {
    "qty": 0.3289249701727462,
    "avg_entry_price": 608.0414
@@ -220,6 +216,16 @@
    "qty": 0.39241,
    "price": 468.6682,
    "dollars": 185.9,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-11T14:59:07+00:00",
+   "symbol": "GOOGL",
+   "side": "sell",
+   "status": "filled",
+   "qty": 0.697947,
+   "price": 263.0327,
+   "dollars": 181.59,
    "fee": 1.99
   }
  ],

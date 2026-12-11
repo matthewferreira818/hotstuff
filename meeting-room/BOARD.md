@@ -1,7 +1,9 @@
-## Sales Desk reconciliation — Dec 10, 9:28 AM Moncton (repository-only)
-- Funnel snapshot: 95 distinct businesses with recorded first-touch history; 6 human-reply businesses; 0 paid clients. Dec 7–13: 3 first-touch sender records (1 on Dec 7, 2 on Dec 9), 0 new replies, 0 paid. Two Dec 9 existing-thread follow-up sends are separate and do not increase the first-touch count. Sender logs are not delivery proof; no live Gmail inbox/Sent check in this run.
-- Dec 10 dispatch is scheduled, not yet sent at 9:28 AM: 13 first-touch drafts + 10 touch-2 follow-ups = 23 total. Dec 11 has 9 approved final touch-2 follow-ups. Do not count scheduled rows as sends before sender-log evidence.
-- No new Dec 11 first-touch prospects promoted: candidates found in public discovery lacked an email visibly published on their own site or were otherwise ineligible. Next step: New beginning/Friday continue own-site and lifetime-history sourcing; maintain the 20-per-day operating target and 25 hard cap. Newly prepared first-touch copy must use Matthew's exact $79 pilot offer. Existing separately approved Dec 10 $49 pack remains unchanged.
+## Sales Desk reconciliation — Dec 11, 9:27 AM Moncton (repository-only)
+- Funnel snapshot: **108 distinct businesses with recorded first-touch history; 8 businesses with recorded human replies; 0 paid clients**. Baseline was 95 before the Dec 10 dispatch; 13 first-touch rows were then recorded sent. Sender records are not delivery proof.
+- Week Dec 7–13: 16 first-touch sender records (Dec 7: 1; Dec 9: 2; Dec 10: 13); two Dec 10 reply-log events (one STOP on a final follow-up, one warm not-now on an existing thread); 0 paid.
+- Dec 10: 23/23 rows recorded sent (10 touch-2 + 13 first-touch). Dec 11: 9 final touch-2 rows are scheduled for 10:15 AM, **not yet sent as of 9:27 AM**. One STOP is in DNC; no further contact.
+- Friday's 3-row Dec 11 first-touch REVIEW batch uses the $49 New Year Post Pack, with Matthew GO pending. This conflicts with the current exact $79 first-touch offer; hold those 3 until corrected and rechecked. The separate 9 touch-2 rows use the $79 wording and are final permitted contacts.
+- Next: Friday/New beginning reconcile the $49 draft against Matthew's current $79 offer before any GO; confirm only actual sender-log outcomes after 10:15. No Gmail verification or new prospect promotion claimed in this run.
 
 # Meeting Room board
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1e2a33">
-<title>Breakout robot: live</title>
+<title>Breakout robot</title>
 <style>
 :root {
   color-scheme: light;
@@ -62,64 +62,74 @@ tr:last-child td { border-bottom: 0; }
 @media (min-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } }
 .small { font-size: 13px; color: var(--ink-2); }
 ul.plain { margin: 6px 0 0; padding-left: 18px; }
+.big { background: var(--card); border: 1px solid var(--sep); border-radius: 12px; padding: 14px 16px; font-size: 17px; margin: 0 0 12px; }
+.big b { font-size: 19px; }
+details.extra { margin-top: 26px; }
+details.extra summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--ink-2); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Breakout robot: live</h1>
-    <span class="pill practice">PRACTICE MONEY</span>
-    <span class="pill"><span class="dot" id="feed-dot"></span><span id="feed-text">Connecting to live prices…</span></span>
-    <span class="pill num" id="feed-speed">—</span>
+    <h1>Breakout robot</h1>
+    <span class="pill practice">PRETEND MONEY, NOT REAL</span>
+    <span class="pill"><span class="dot" id="feed-dot"></span><span id="feed-text">Getting prices…</span></span>
     <a class="small" href="../#breakout">← All practice robots</a>
   </header>
-  <p class="note">Prices on this page stream live, many times a second. The robot itself is slow on purpose: it decides once a day, after a day finishes, and checks every hour. So the numbers move in real time, but trades are rare. No real money is involved.</p>
 
-  <div class="tiles">
-    <div class="tile"><span class="k">Account right now</span><span class="v num" id="t-value">—</span><span class="s num" id="t-value-s"></span></div>
-    <div class="tile"><span class="k">Same money in Bitcoin</span><span class="v num" id="t-bench">—</span><span class="s" id="t-bench-s"></span></div>
-    <div class="tile"><span class="k">Cash</span><span class="v num" id="t-cash">—</span><span class="s num" id="t-cash-s"></span></div>
-    <div class="tile"><span class="k">Robot last checked</span><span class="v num" id="t-checked">—</span><span class="s" id="t-checked-s">checks every hour</span></div>
-  </div>
-
-  <h2>The 6 coins, live</h2>
-  <div class="card"><table>
-    <thead><tr><th>Coin</th><th class="r">Live price</th><th class="r">Buy / sell gap</th><th class="r">Buys above</th><th class="r">How far away</th><th>Progress to a buy</th><th>Robot</th><th class="r">Last update</th></tr></thead>
-    <tbody id="coins"><tr><td colspan="8" class="empty">Waiting for the first prices…</td></tr></tbody>
-  </table></div>
-  <p class="small">"Buys above" is the highest daily close of the last 20 days. If a coin finishes a day above it, the robot buys at its next check. "Buy / sell gap" is the difference between the best buy and sell offers on the exchange.</p>
-
-  <h2>Holding now</h2>
-  <div class="card" id="holding"><div class="empty">Loading…</div></div>
-
-  <div class="cols">
-    <div>
-      <h2>The robot's trades</h2>
-      <div class="card" id="trades"><div class="empty">Loading…</div></div>
-      <h2>What the robot has been doing</h2>
-      <div class="card feed" id="activity"><div class="empty">Loading…</div></div>
-    </div>
-    <div>
-      <h2>Market tape (other people's trades, live)</h2>
-      <div class="card"><table>
-        <thead><tr><th>Time</th><th>Coin</th><th>Side</th><th class="r">Price</th><th class="r">Size</th></tr></thead>
-        <tbody id="tape"><tr><td colspan="5" class="empty">Waiting for trades…</td></tr></tbody>
-      </table></div>
-      <p class="small">These are real trades happening on the exchange right now, shown so you can see the market move. They are not the robot's trades.</p>
-    </div>
-  </div>
-
-  <h2>Where and how it trades</h2>
-  <div class="card" style="padding:12px 14px">
+  <div class="note">
+    <b>What is this?</b> A robot that plays with $150 of pretend money. It watches 6 crypto coins.
     <ul class="plain">
-      <li><b>Where:</b> a practice account we built ourselves. No exchange account, no real orders.</li>
-      <li><b>What:</b> Bitcoin, Ethereum, Solana, Dogecoin, XRP and Cardano, priced in US dollars.</li>
-      <li><b>Rule:</b> buy a coin when its daily close is the highest of the last <span id="r-entry">20</span> days; sell when its daily close is the lowest of the last <span id="r-exit">10</span>. Each coin gets an equal slice of the account.</li>
-      <li><b>Costs:</b> <span id="r-costs">0.2% fee plus a 0.25% worse price</span> on every trade, like a Canadian coin exchange.</li>
-      <li><b>Prices on this page:</b> Kraken's public live feed. The robot's own trades use the price feed the other practice robots use, so its fills can differ by a few cents.</li>
-      <li><b>Honest heads-up:</b> in one test on past prices this rule ended about flat while holding the coins lost 69% (January 2025 to December 2026). From 2021 to 2024 it made less than holding. One test can be luck.</li>
+      <li><b>It buys</b> a coin when the price climbs higher than it has been in <span class="r-entry">20</span> days. (A coin "breaking out" upward.)</li>
+      <li><b>It sells</b> when the price falls lower than it has been in <span class="r-exit">10</span> days.</li>
+      <li><b>Most days it just waits.</b> It looks once an hour, and only counts a day's final price.</li>
     </ul>
   </div>
+
+  <div class="big" id="status">Loading…</div>
+
+  <div class="tiles">
+    <div class="tile"><span class="k">Robot's money now</span><span class="v num" id="t-value">—</span><span class="s num" id="t-value-s"></span></div>
+    <div class="tile"><span class="k">If it had just bought Bitcoin and waited</span><span class="v num" id="t-bench">—</span><span class="s" id="t-bench-s"></span></div>
+    <div class="tile"><span class="k">Money not in any coin</span><span class="v num" id="t-cash">—</span><span class="s num" id="t-cash-s"></span></div>
+    <div class="tile"><span class="k">Robot last looked</span><span class="v num" id="t-checked">—</span><span class="s" id="t-checked-s">it looks once an hour</span></div>
+  </div>
+
+  <h2>The 6 coins</h2>
+  <div class="card"><table>
+    <thead><tr><th>Coin</th><th class="r">Price now</th><th class="r">Robot buys at</th><th class="r">Still to climb</th><th>How close</th><th>Robot</th></tr></thead>
+    <tbody id="coins"><tr><td colspan="6" class="empty">Getting prices…</td></tr></tbody>
+  </table></div>
+  <p class="small">A full bar means the coin reached the robot's buy price. Prices move every second, but the robot only buys if a day <b>ends</b> above that price.</p>
+
+  <h2>Coins the robot owns</h2>
+  <div class="card" id="holding"><div class="empty">Loading…</div></div>
+
+  <h2>The robot's buys and sells</h2>
+  <div class="card" id="trades"><div class="empty">Loading…</div></div>
+
+  <h2>Robot diary</h2>
+  <div class="card feed" id="activity"><div class="empty">Loading…</div></div>
+
+  <h2>Good to know</h2>
+  <div class="card" style="padding:12px 14px">
+    <ul class="plain">
+      <li><b>No real money.</b> It's a pretend account we built. Nothing is bought for real.</li>
+      <li><b>Coins it watches:</b> Bitcoin, Ethereum, Solana, Dogecoin, XRP and Cardano, in US dollars. The $150 is split evenly between the coins it buys.</li>
+      <li><b>Pretend fees:</b> every buy or sell costs about <span id="r-costs">0.45%</span>, like a real coin app would charge.</li>
+      <li><b>Honest heads-up:</b> tested on past prices, this rule came out about even from January 2025 to December 2026, while just owning the coins lost 69%. From 2021 to 2024 it made less than just owning them. Past tests can be luck.</li>
+    </ul>
+  </div>
+
+  <details class="extra">
+    <summary>Extra for the curious: other people's trades, live</summary>
+    <p class="small">Real trades happening on the Kraken exchange right now, so you can watch the market move. These are <b>not</b> the robot's. "Size" is how many coins changed hands.</p>
+    <div class="card"><table>
+      <thead><tr><th>Time</th><th>Coin</th><th>Bought or sold</th><th class="r">Price</th><th class="r">Size</th></tr></thead>
+      <tbody id="tape"><tr><td colspan="5" class="empty">Waiting for trades…</td></tr></tbody>
+    </table></div>
+    <p class="small" id="feed-speed"></p>
+  </details>
 </div>
 
 <script>
@@ -155,16 +165,14 @@ function renderCoins() {
     const t = ticks[sym], w = watchFor(sym) || {}, p = livePrice(sym);
     const away = p && w.buy_above ? (p / w.buy_above - 1) * 100 : null;
     const fill = away == null ? 0 : Math.max(0, Math.min(100, 100 + away * 4));   // 25% under = empty, at the line = full
-    const gap = t && t.bid && t.ask ? (t.ask - t.bid) / t.ask * 100 : null;
     const flash = t && now - t.at < 350 ? (t.dir > 0 ? " up" : t.dir < 0 ? " down" : "") : "";
-    return `<tr><td><b>${esc(NAMES[sym] || sym)}</b> <span class="muted">${esc(sym.replace("-USD", ""))}</span></td>
+    const climb = w.held ? '<span class="muted">owns it</span>' : away == null ? "—" : away >= 0 ? '<span class="gain">there!</span>' : Math.abs(away).toFixed(1) + "% more";
+    return `<tr><td><b>${esc(NAMES[sym] || sym)}</b></td>
       <td class="r num"><span class="px${flash}">${px(p)}</span></td>
-      <td class="r num muted">${gap == null ? "—" : gap.toFixed(3) + "%"}</td>
       <td class="r num">${px(w.buy_above)}</td>
-      <td class="r num ${away == null ? "" : away >= 0 ? "gain" : "muted"}">${away == null ? "—" : pct(away)}</td>
+      <td class="r num">${climb}</td>
       <td><span class="bar"><i style="width:${fill.toFixed(1)}%"></i></span></td>
-      <td>${w.held ? '<span class="tag hold">Holding</span>' : away != null && away >= 0 ? '<span class="tag hold">Above the line today</span>' : '<span class="tag">Waiting</span>'}</td>
-      <td class="r num muted">${t ? (now - t.at < 1000 ? (now - t.at) + " ms" : ((now - t.at) / 1000).toFixed(1) + " s") : "—"}</td></tr>`;
+      <td>${w.held ? '<span class="tag hold">Owns some</span>' : away != null && away >= 0 ? '<span class="tag hold">May buy if the day ends here</span>' : '<span class="tag">Waiting</span>'}</td></tr>`;
   }).join("");
 }
 
@@ -181,19 +189,26 @@ function renderAccount() {
   });
   const value = a.cash + held, pnl = value - a.start_cash;
   $("t-value").textContent = money(value); $("t-value").className = "v num " + cls(pnl);
-  $("t-value-s").textContent = `${pnl >= 0 ? "+" : "−"}${money(Math.abs(pnl))} (${pct(pnl / a.start_cash * 100, 2)}) since ${new Date(a.started).toLocaleDateString("en-CA", {month: "short", day: "numeric"})}`;
+  const day = new Date(a.started).toLocaleDateString("en-CA", {month: "short", day: "numeric"});
+  $("t-value-s").textContent = Math.abs(pnl) < 0.005 ? `Started with ${money(a.start_cash)} on ${day}. No gain, no loss yet.` : `Started with ${money(a.start_cash)} on ${day}: ${pnl > 0 ? "up" : "down"} ${money(Math.abs(pnl))}`;
+  const close = symbols().map(s => { const w = watchFor(s) || {}, p = livePrice(s); return p && w.buy_above && !w.held ? {s, away: (p / w.buy_above - 1) * 100} : null; }).filter(Boolean).sort((x, y) => y.away - x.away)[0];
+  $("status").innerHTML = pos.length
+    ? `<b>Right now: the robot owns ${pos.length === 1 ? "1 coin" : pos.length + " coins"}.</b> It sells each one if its price falls to the lowest in ${(snap.rules || {}).exit_days || 10} days.`
+    : `<b>Right now: waiting.</b> It owns no coins, so all ${money(a.cash)} is sitting still. ` + (close ? (close.away >= 0 ? `${esc(NAMES[close.s])} is above its buy price; if the day ends there, the robot buys.` : `The closest coin is ${esc(NAMES[close.s])}, which would need to climb ${Math.abs(close.away).toFixed(1)}% more.`) : "");
   const btc = livePrice("BTC-USD");
   let bench = a.bench_value;
   if (bench != null && btc && snap.bench_price) bench = a.bench_value * btc / snap.bench_price;
   $("t-bench").textContent = money(bench);
-  if (bench != null) { const d = value - bench; $("t-bench-s").innerHTML = Math.abs(d) < 0.05 ? "Even with Bitcoin so far" : `Robot is <span class="${cls(d)}">${d > 0 ? "ahead" : "behind"} by ${money(Math.abs(d))}</span>`; }
+  if (bench != null) { const d = value - bench; $("t-bench-s").innerHTML = Math.abs(d) < 0.05 ? "The robot is even with that so far" : `The robot is <span class="${cls(d)}">${d > 0 ? "ahead" : "behind"} by ${money(Math.abs(d))}</span>`; }
   $("t-cash").textContent = money(a.cash);
-  $("t-cash-s").textContent = `${a.trades} trades · ${money(a.fees)} in fees`;
+  $("t-cash-s").textContent = `${a.trades} ${a.trades === 1 ? "buy or sell" : "buys and sells"} so far · ${money(a.fees)} in pretend fees`;
+  const mins = (Date.now() - new Date(snap.updated)) / 60000;
   $("t-checked").textContent = ago(snap.updated);
-  $("t-checked-s").textContent = (snap.bot && snap.bot.paused) ? "PAUSED: the pause switch is on" : "checks every hour";
+  $("t-checked-s").textContent = (snap.bot && snap.bot.paused) ? "PAUSED: the pause switch is on"
+    : mins > 150 ? "Late: it may be switched off right now" : "it looks once an hour";
   $("holding").innerHTML = rows.length
-    ? `<table><thead><tr><th>Coin</th><th class="r">Live price</th><th class="r">Bought at</th><th class="r">Since buying</th><th class="r">Sells below</th><th class="r">Worth now</th></tr></thead><tbody>${rows.join("")}</tbody></table>`
-    : `<div class="empty">${esc(snap.empty_pos || "Holding nothing right now.")} All ${money(a.cash)} is in cash.</div>`;
+    ? `<table><thead><tr><th>Coin</th><th class="r">Price now</th><th class="r">Bought at</th><th class="r">Up or down</th><th class="r">Sells if it drops to</th><th class="r">Worth now</th></tr></thead><tbody>${rows.join("")}</tbody></table>`
+    : `<div class="empty">None right now. All ${money(a.cash)} is waiting for a buy.</div>`;
 }
 
 function renderRobot() {
@@ -203,16 +218,16 @@ function renderRobot() {
     ? `<table><thead><tr><th>When</th><th>Coin</th><th>Side</th><th class="r">Price</th><th class="r">Dollars</th><th class="r">Fee</th></tr></thead><tbody>${o.map(x =>
         `<tr><td class="num">${new Date(x.time).toLocaleString("en-CA", {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"})}</td><td><b>${esc(NAMES[x.symbol] || x.symbol)}</b></td>
          <td class="${x.side === "buy" ? "gain" : "loss"}">${x.side === "buy" ? "Bought" : "Sold"}</td><td class="r num">${px(x.price)}</td><td class="r num">${money(x.dollars)}</td><td class="r num">${money(x.fee)}</td></tr>`).join("")}</tbody></table>`
-    : '<div class="empty">No trades yet. It buys when a coin finishes a day at a 20-day high.</div>';
+    : '<div class="empty">None yet. It buys only when a coin ends a day at its highest price in 20 days.</div>';
   const ev = ((snap.bot || {}).events || []).slice().reverse();
   $("activity").innerHTML = ev.length ? ev.map(e => `<div><time>${new Date(e.time).toLocaleString("en-CA", {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"})}</time>${esc(e.text)}</div>`).join("") : '<div class="empty">Nothing yet.</div>';
-  if (snap.rules) { $("r-entry").textContent = snap.rules.entry_days; $("r-exit").textContent = snap.rules.exit_days; }
-  if (snap.costs) $("r-costs").textContent = `${snap.costs.fee_pct}% fee plus a ${snap.costs.slippage_pct}% worse price`;
+  if (snap.rules) { document.querySelectorAll(".r-entry").forEach(e => e.textContent = snap.rules.entry_days); document.querySelectorAll(".r-exit").forEach(e => e.textContent = snap.rules.exit_days); }
+  if (snap.costs) $("r-costs").textContent = `${(+snap.costs.fee_pct + +snap.costs.slippage_pct).toFixed(2).replace(/0$/, "")}%`;
 }
 
 function renderTape() {
   $("tape").innerHTML = tape.length ? tape.map(t =>
-    `<tr><td class="num muted">${clock(t.at, true)}</td><td><b>${esc(t.sym.replace("-USD", ""))}</b></td><td class="${t.side === "buy" ? "gain" : "loss"}">${t.side === "buy" ? "Buy" : "Sell"}</td><td class="r num">${px(t.price)}</td><td class="r num">${(+t.qty).toPrecision(4)}</td></tr>`).join("")
+    `<tr><td class="num muted">${clock(t.at, true)}</td><td><b>${esc(t.sym.replace("-USD", ""))}</b></td><td class="${t.side === "buy" ? "gain" : "loss"}">${t.side === "buy" ? "Bought" : "Sold"}</td><td class="r num">${px(t.price)}</td><td class="r num">${(+t.qty).toPrecision(4)}</td></tr>`).join("")
     : '<tr><td colspan="5" class="empty">Waiting for trades…</td></tr>';
 }
 
@@ -220,8 +235,8 @@ function renderFeed() {
   const now = Date.now();
   msgTimes = msgTimes.filter(t => now - t < 5000);
   $("feed-dot").className = "dot " + (connected ? "on" : "off");
-  $("feed-text").textContent = connected ? "Live prices connected" : "Live prices disconnected, retrying…";
-  $("feed-speed").textContent = connected && lastMsg ? `${(msgTimes.length / 5).toFixed(0)} updates a second · last ${now - lastMsg < 1000 ? (now - lastMsg) + " ms" : ((now - lastMsg) / 1000).toFixed(1) + " s"} ago` : "—";
+  $("feed-text").textContent = connected ? "Prices are live" : "Prices paused, reconnecting…";
+  $("feed-speed").textContent = connected && lastMsg ? `Price updates arriving: about ${(msgTimes.length / 5).toFixed(0)} a second.` : "";
 }
 
 // One paint per screen frame, however many price messages arrive.

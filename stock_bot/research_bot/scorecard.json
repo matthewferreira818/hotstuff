@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T00:25:29Z",
+ "generated": "2026-12-12T01:25:24Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -3230,7 +3230,7 @@
    "act": false,
    "p_up": 0.43999999999999995,
    "status": "graded",
-   "entry": 38.638999938964844,
+   "entry": 39.29499816894531,
    "exit": 38.638999938964844,
    "went_up": false,
    "prev_up": true,

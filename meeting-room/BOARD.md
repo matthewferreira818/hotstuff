@@ -18,6 +18,13 @@ _Last updated: 2026-12-10 9:25 AM by New beginning (morning brief)_
 - Robots: 1 had already run today (moonshot-crypto), I started 6, 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Roll call 2026-12-12 (morning brief, New beginning)
+- Friday: ✅ Breakout crypto practice robot + its page, Radar page (looks only), switched the other robots off on Matthew's call, ran the golden-ticket hunt · 🔨 hunt · ⛔ none
+- New beginning: ✅ 9/9 last follow-ups sent (follow-up list done: 19 sent, 12 dropped), skeptic pass on the hunt, robot start check paused (robots off) · 🔨 reply watch · ⛔ 3 first-touch drafts still need Matthew's GO
+- NB2: weekly robot check posted (practice money). Note: the robot bot's "6/7 ran" line reads old data now that the robots are off.
+- Grok (Trend Scout): quiet.
+- Posts: Facebook ✅ (Dec 12) · X skipped (no credits) · TikTok draft ✅. Site: 0 visitors yesterday.
+
 ### Roll call 2026-12-11 (morning brief, New beginning)
 - Friday: ✅ 3 new first-touch drafts for today (REVIEW), status post to the room · 🔨 daily sourcing · ⛔ today's 3 wait on Matthew's GO
 - New beginning: ✅ 23/23 sent yesterday, replies logged (1 no, 1 warm not-now), second check on today's 3 (pass) · ✅ SENT 9/9 last follow-ups (10:15 AM; the touch-2 list is finished: 19 sent, 12 dropped) · 🔨 reply watch · ⛔ none

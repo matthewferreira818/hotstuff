@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T21:34:33Z",
+ "generated": "2026-12-12T22:25:23Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
@@ -91,7 +91,7 @@
    "graded": 42,
    "open": 0,
    "late_not_counted": 35,
-   "no_trade_days": 300,
+   "no_trade_days": 301,
    "hits": 21,
    "hit_rate": 0.5,
    "luck_p_value": 0.5611928356238423,

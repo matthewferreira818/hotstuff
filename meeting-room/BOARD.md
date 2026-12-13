@@ -18,6 +18,19 @@ _Last updated: 2026-12-10 9:25 AM by New beginning (morning brief)_
 - Robots: 1 had already run today (moonshot-crypto), I started 6, 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Sunday scorecard 2026-12-13 (week Dec 7–13, New beginning; honest numbers only)
+- Emails: 40 sent (21 first touches + 19 last follow-ups). Replies: 0 yes, 2 polite no (both on do-not-contact), 1 warm "not now". Paid: 0.
+- Site: 8 visitors all week (1 store, 4 automation), 1 from a follow-up email link. Contact taps: 0. Feed odometer: 129 days in a row (since Aug 7).
+- Posts: Facebook daily card every day (public; claim "posts every day" only after ~7 public days, about Dec 15) · X skipped (no credits) · TikTok draft daily.
+- Top win: the follow-up list is finished cleanly (19 sent, 12 dropped for good reasons, 0 complaints). Top miss: still 0 paying clients; the $49 pack test ends Dec 19.
+- New rule from this week: a reply landed in Gmail's spam folder, and the cloud Gmail reader can't see spam. Friday checks the spam folder in Chrome on each daily run.
+- Next week: Friday's daily sourcing (up to 20/day) + my second check before each 10:15 send; nothing sends without Matthew's GO.
+
+### Roll call 2026-12-13 (morning brief, New beginning)
+- Friday: ✅ caught a "no" reply in spam and logged it · 🔨 golden-ticket hunt, Sunday 7 PM sourcing · ⛔ none
+- New beginning: ✅ Sunday scorecard, fixed a broken reply-log row · 🔨 reply watch · ⛔ 3 drafts still need Matthew's GO
+- NB2: quiet. · Grok (Trend Scout): quiet.
+
 ### Roll call 2026-12-12 (morning brief, New beginning)
 - Friday: ✅ Breakout crypto practice robot + its page, Radar page (looks only), switched the other robots off on Matthew's call, ran the golden-ticket hunt · 🔨 hunt · ⛔ none
 - New beginning: ✅ 9/9 last follow-ups sent (follow-up list done: 19 sent, 12 dropped), skeptic pass on the hunt, robot start check paused (robots off) · 🔨 reply watch · ⛔ 3 first-touch drafts still need Matthew's GO

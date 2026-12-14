@@ -1,66 +1,66 @@
 {
- "generated": "2026-12-14T12:51:31Z",
+ "generated": "2026-12-14T16:39:54Z",
  "markets": {
   "stock": {
    "ideas_tried": 16,
    "ideas_in_ledger": 1,
    "ideas_in_replay": 15,
-   "forecasts": 120,
-   "graded": 108,
+   "forecasts": 132,
+   "graded": 120,
    "open": 12,
    "late_not_counted": 0,
    "no_trade_days": 1,
-   "hits": 52,
-   "hit_rate": 0.48148148148148145,
-   "luck_p_value": 0.6846830827345842,
+   "hits": 58,
+   "hit_rate": 0.48333333333333334,
+   "luck_p_value": 0.6758699740894971,
    "brier": {
-    "forecaster": 0.25114074074074044,
+    "forecaster": 0.25106666666666627,
     "coin_flip": 0.25,
-    "base_rate": 0.2593069084930779,
-    "tomorrow_equals_today": 0.2562962962962962
+    "base_rate": 0.2590456391313734,
+    "tomorrow_equals_today": 0.2549999999999999
    },
-   "paper_trades": 21,
+   "paper_trades": 25,
    "trade_size": 100.0,
-   "paper_pnl": -63.28,
-   "median_trade": -2.51,
-   "worst_trade": -11.59,
-   "pnl_without_best": -70.39,
+   "paper_pnl": -85.47,
+   "median_trade": -3.45,
+   "worst_trade": -13.19,
+   "pnl_without_best": -92.58,
    "cash_pnl": 0.0,
    "hold_window": {
     "start": "2026-11-10T14:30:00Z",
-    "end": "2026-12-10T14:30:00Z"
+    "end": "2026-12-14T14:30:00Z"
    },
    "benchmark": "SPY",
-   "span_days": 33,
+   "span_days": 34,
    "by_idea": {
     "I-20261110-133531-eda94a": {
      "ideas_tried": 15,
      "ideas_in_ledger": 0,
      "ideas_in_replay": 15,
-     "forecasts": 120,
-     "graded": 108,
+     "forecasts": 132,
+     "graded": 120,
      "open": 12,
      "late_not_counted": 0,
      "no_trade_days": 0,
-     "hits": 52,
-     "hit_rate": 0.48148148148148145,
-     "luck_p_value": 0.6846830827345842,
+     "hits": 58,
+     "hit_rate": 0.48333333333333334,
+     "luck_p_value": 0.6758699740894971,
      "brier": {
-      "forecaster": 0.25114074074074044,
+      "forecaster": 0.25106666666666627,
       "coin_flip": 0.25,
-      "base_rate": 0.2593069084930779,
-      "tomorrow_equals_today": 0.2562962962962962
+      "base_rate": 0.2590456391313734,
+      "tomorrow_equals_today": 0.2549999999999999
      },
-     "paper_trades": 21,
+     "paper_trades": 25,
      "trade_size": 100.0,
-     "paper_pnl": -63.28,
-     "median_trade": -2.51,
-     "worst_trade": -11.59,
-     "pnl_without_best": -70.39,
+     "paper_pnl": -85.47,
+     "median_trade": -3.45,
+     "worst_trade": -13.19,
+     "pnl_without_best": -92.58,
      "cash_pnl": 0.0,
      "hold_window": {
       "start": "2026-11-10T14:30:00Z",
-      "end": "2026-12-10T14:30:00Z"
+      "end": "2026-12-14T14:30:00Z"
      },
      "benchmark": "SPY",
      "span_days": 0,
@@ -68,10 +68,10 @@
      "replay_pass": false,
      "replay_status": "DEAD",
      "label": "from an idea that failed the replay: data only, not a signal",
-     "hold_pnl": -43.29
+     "hold_pnl": -59.71
     }
    },
-   "hold_pnl": -43.29,
+   "hold_pnl": -59.71,
    "down_market_seen": true,
    "max_drawdown_pct": 9.21,
    "evidence_bar": {
@@ -87,19 +87,19 @@
    "ideas_tried": 19,
    "ideas_in_ledger": 2,
    "ideas_in_replay": 17,
-   "forecasts": 79,
-   "graded": 42,
+   "forecasts": 80,
+   "graded": 43,
    "open": 2,
    "late_not_counted": 35,
    "no_trade_days": 325,
-   "hits": 21,
-   "hit_rate": 0.5,
-   "luck_p_value": 0.5611928356238423,
+   "hits": 22,
+   "hit_rate": 0.5116279069767442,
+   "luck_p_value": 0.5,
    "brier": {
-    "forecaster": 0.2535999999999999,
+    "forecaster": 0.2522046511627906,
     "coin_flip": 0.25,
-    "base_rate": 0.2889546897233949,
-    "tomorrow_equals_today": 0.2552380952380953
+    "base_rate": 0.2865712537332871,
+    "tomorrow_equals_today": 0.2576744186046512
    },
    "paper_trades": 25,
    "trade_size": 100.0,
@@ -110,10 +110,10 @@
    "cash_pnl": 0.0,
    "hold_window": {
     "start": "2026-11-14T16:00:00Z",
-    "end": "2026-12-12T20:00:00Z"
+    "end": "2026-12-14T16:00:00Z"
    },
    "benchmark": "BTC-USD",
-   "span_days": 33,
+   "span_days": 34,
    "by_idea": {
     "I-20261110-133531-4443e5": {
      "ideas_tried": 17,
@@ -156,19 +156,19 @@
      "ideas_tried": 17,
      "ideas_in_ledger": 0,
      "ideas_in_replay": 17,
-     "forecasts": 47,
-     "graded": 28,
+     "forecasts": 48,
+     "graded": 29,
      "open": 1,
      "late_not_counted": 18,
      "no_trade_days": 0,
-     "hits": 16,
-     "hit_rate": 0.5714285714285714,
-     "luck_p_value": 0.28579409420490265,
+     "hits": 17,
+     "hit_rate": 0.5862068965517241,
+     "luck_p_value": 0.22912915982306004,
      "brier": {
-      "forecaster": 0.24502857142857143,
+      "forecaster": 0.2432551724137931,
       "coin_flip": 0.25,
-      "base_rate": 0.28729659614908254,
-      "tomorrow_equals_today": 0.2742857142857144
+      "base_rate": 0.28386491275696857,
+      "tomorrow_equals_today": 0.2772413793103449
      },
      "paper_trades": 16,
      "trade_size": 100.0,
@@ -179,7 +179,7 @@
      "cash_pnl": 0.0,
      "hold_window": {
       "start": "2026-11-14T16:00:00Z",
-      "end": "2026-12-12T05:00:00Z"
+      "end": "2026-12-14T16:00:00Z"
      },
      "benchmark": "BTC-USD",
      "span_days": 0,
@@ -187,10 +187,10 @@
      "replay_pass": false,
      "replay_status": "DEAD",
      "label": "from an idea that failed the replay: data only, not a signal",
-     "hold_pnl": -284.87
+     "hold_pnl": -293.42
     }
    },
-   "hold_pnl": -281.61,
+   "hold_pnl": -293.42,
    "down_market_seen": true,
    "max_drawdown_pct": 34.13,
    "evidence_bar": {
@@ -3097,7 +3097,13 @@
    "resolves": "2026-12-14T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 702.8400268554688,
+   "exit": 707.5499877929688,
+   "went_up": true,
+   "prev_up": false,
+   "p_base": 0.5818181818181818,
+   "p_persist": 0.4
   },
   {
    "id": "F-20261210-152504-4c45eb",
@@ -3108,7 +3114,13 @@
    "resolves": "2026-12-14T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 633.6519775390625,
+   "exit": 641.5800170898438,
+   "went_up": true,
+   "prev_up": false,
+   "p_base": 0.5818181818181818,
+   "p_persist": 0.4
   },
   {
    "id": "F-20261210-152504-024b5a",
@@ -3119,7 +3131,13 @@
    "resolves": "2026-12-14T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 24.604999542236328,
+   "exit": 24.299999237060547,
+   "went_up": false,
+   "prev_up": false,
+   "p_base": 0.5818181818181818,
+   "p_persist": 0.4
   },
   {
    "id": "F-20261210-152504-6712f1",
@@ -3130,7 +3148,13 @@
    "resolves": "2026-12-14T14:30:00Z",
    "act": true,
    "p_up": 0.52,
-   "status": "open"
+   "status": "graded",
+   "entry": 233.53250122070312,
+   "exit": 226.3000030517578,
+   "went_up": false,
+   "prev_up": false,
+   "p_base": 0.5818181818181818,
+   "p_persist": 0.4
   },
   {
    "id": "F-20261210-152504-10ddf6",
@@ -3141,7 +3165,13 @@
    "resolves": "2026-12-14T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 67.69000244140625,
+   "exit": 67.11000061035156,
+   "went_up": false,
+   "prev_up": false,
+   "p_base": 0.5818181818181818,
+   "p_persist": 0.4
   },
   {
    "id": "F-20261210-152504-2d5761",
@@ -3152,7 +3182,13 @@
    "resolves": "2026-12-14T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 125.72000122070312,
+   "exit": 127.24500274658203,
+   "went_up": true,
+   "prev_up": false,
+   "p_base": 0.5818181818181818,
+   "p_persist": 0.4
   },
   {
    "id": "F-20261210-152504-d10f0b",
@@ -3163,7 +3199,13 @@
    "resolves": "2026-12-14T14:30:00Z",
    "act": true,
    "p_up": 0.52,
-   "status": "open"
+   "status": "graded",
+   "entry": 189.17999267578125,
+   "exit": 190.52999877929688,
+   "went_up": true,
+   "prev_up": true,
+   "p_base": 0.5818181818181818,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261210-152504-5d1cb0",
@@ -3174,7 +3216,13 @@
    "resolves": "2026-12-14T14:30:00Z",
    "act": true,
    "p_up": 0.52,
-   "status": "open"
+   "status": "graded",
+   "entry": 18.0216007232666,
+   "exit": 16.360000610351562,
+   "went_up": false,
+   "prev_up": true,
+   "p_base": 0.5818181818181818,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261210-152504-5ca62c",
@@ -3185,7 +3233,13 @@
    "resolves": "2026-12-14T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 152.8300018310547,
+   "exit": 156.2449951171875,
+   "went_up": true,
+   "prev_up": false,
+   "p_base": 0.5818181818181818,
+   "p_persist": 0.4
   },
   {
    "id": "F-20261210-152504-e8134a",
@@ -3196,7 +3250,13 @@
    "resolves": "2026-12-14T14:30:00Z",
    "act": true,
    "p_up": 0.52,
-   "status": "open"
+   "status": "graded",
+   "entry": 727.8599853515625,
+   "exit": 771.5198974609375,
+   "went_up": true,
+   "prev_up": true,
+   "p_base": 0.5818181818181818,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261210-152504-899754",
@@ -3207,7 +3267,13 @@
    "resolves": "2026-12-14T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 4.099999904632568,
+   "exit": 3.994999885559082,
+   "went_up": false,
+   "prev_up": false,
+   "p_base": 0.5818181818181818,
+   "p_persist": 0.4
   },
   {
    "id": "F-20261210-152504-9516e3",
@@ -3218,7 +3284,13 @@
    "resolves": "2026-12-14T14:30:00Z",
    "act": false,
    "p_up": 0.48,
-   "status": "open"
+   "status": "graded",
+   "entry": 28.059999465942383,
+   "exit": 27.690000534057617,
+   "went_up": false,
+   "prev_up": false,
+   "p_base": 0.5818181818181818,
+   "p_persist": 0.4
   },
   {
    "id": "F-20261211-192500-02d813",
@@ -3280,7 +3352,13 @@
    "resolves": "2026-12-14T16:00:00Z",
    "act": false,
    "p_up": 0.43999999999999995,
-   "status": "open"
+   "status": "graded",
+   "entry": 0.8230999708175659,
+   "exit": 0.7821000218391418,
+   "went_up": false,
+   "prev_up": true,
+   "p_base": 0.43333333333333335,
+   "p_persist": 0.6
   },
   {
    "id": "F-20261214-113517-1efd5f",
@@ -3291,6 +3369,149 @@
    "resolves": "2026-12-15T12:00:00Z",
    "act": false,
    "p_up": 0.43999999999999995,
+   "status": "open"
+  },
+  {
+   "id": "F-20261214-163913-2f9742",
+   "idea": "I-20261110-133531-fbd89e",
+   "market": "crypto",
+   "asset": "TRUMP35336-USD",
+   "opens": "2026-12-14T17:00:00Z",
+   "resolves": "2026-12-14T21:00:00Z",
+   "act": true,
+   "p_up": 0.56,
+   "status": "open"
+  },
+  {
+   "id": "F-20261214-163913-d4d8d9",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "SPY",
+   "opens": "2026-12-15T14:30:00Z",
+   "resolves": "2026-12-16T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261214-163913-48e4e8",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "QQQ",
+   "opens": "2026-12-15T14:30:00Z",
+   "resolves": "2026-12-16T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261214-163913-794faf",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "ASTS",
+   "opens": "2026-12-15T14:30:00Z",
+   "resolves": "2026-12-16T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261214-163913-db331d",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "CRWD",
+   "opens": "2026-12-15T14:30:00Z",
+   "resolves": "2026-12-16T14:30:00Z",
+   "act": true,
+   "p_up": 0.52,
+   "status": "open"
+  },
+  {
+   "id": "F-20261214-163913-33b69e",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "HOOD",
+   "opens": "2026-12-15T14:30:00Z",
+   "resolves": "2026-12-16T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261214-163913-caf2ad",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "NVDA",
+   "opens": "2026-12-15T14:30:00Z",
+   "resolves": "2026-12-16T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261214-163913-d4eccc",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "ABNB",
+   "opens": "2026-12-15T14:30:00Z",
+   "resolves": "2026-12-16T14:30:00Z",
+   "act": true,
+   "p_up": 0.52,
+   "status": "open"
+  },
+  {
+   "id": "F-20261214-163913-7e2fef",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "RIOT",
+   "opens": "2026-12-15T14:30:00Z",
+   "resolves": "2026-12-16T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261214-163913-a48a00",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "ARM",
+   "opens": "2026-12-15T14:30:00Z",
+   "resolves": "2026-12-16T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261214-163913-262c9d",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "MU",
+   "opens": "2026-12-15T14:30:00Z",
+   "resolves": "2026-12-16T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261214-163913-8bf822",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "ONDS",
+   "opens": "2026-12-15T14:30:00Z",
+   "resolves": "2026-12-16T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
+   "status": "open"
+  },
+  {
+   "id": "F-20261214-163913-c02c81",
+   "idea": "I-20261110-133531-eda94a",
+   "market": "stock",
+   "asset": "PFE",
+   "opens": "2026-12-15T14:30:00Z",
+   "resolves": "2026-12-16T14:30:00Z",
+   "act": false,
+   "p_up": 0.48,
    "status": "open"
   }
  ],

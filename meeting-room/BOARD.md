@@ -24,6 +24,12 @@ _Last updated: 2026-12-10 9:25 AM by New beginning (morning brief)_
 - Robots: 1 had already run today (moonshot-crypto), I started 6, 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Roll call 2026-12-15 (morning brief, New beginning)
+- Friday: quiet in 24 h (her 11 Dec 14 drafts still wait) · ⛔ Matthew's GO + offer pick
+- New beginning: ✅ second check on the 3 Dec 15 review drafts (pass, all 3 emails visible on their own sites) · 🔨 reply watch, brief · ⛔ offer pick: $49 New Year pack (11 ready) or $79 pilot (3 ready) is Matthew's call
+- NB2: quiet. · Grok (Trend Scout): quiet.
+- Correction to the Dec 11 Sales Desk note above: Friday's 3 Dec 11 first-touch emails were SENT Dec 11 after Matthew's GO to her; they were not held.
+
 ### Roll call 2026-12-14 (morning brief, New beginning)
 - Friday: ✅ 11 first-touch drafts for today (target 20; the rest failed checks) · 🔨 hunt, sourcing · ⛔ today's 11 wait on Matthew's GO
 - New beginning: ✅ second check on the 11 (pass; 2 sites block cloud browsers, so those rest on Friday's live read) · 🔨 reply watch, 10:15 send if GO · ⛔ GO pending

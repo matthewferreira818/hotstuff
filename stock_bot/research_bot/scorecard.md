@@ -1,6 +1,6 @@
 # Research bot scorecard (PRACTICE MONEY ONLY)
 
-_Made by plain code (scorer.py), not the AI. 2026-12-15T01:32:32Z._
+_Made by plain code (scorer.py), not the AI. 2026-12-15T07:36:45Z._
 
 Lower Brier is better: 0 is perfect, 0.25 is a coin flip.
 

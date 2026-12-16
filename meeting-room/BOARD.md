@@ -1,3 +1,9 @@
+## Sales Desk reconciliation — Dec 16, 10:00 AM Moncton
+- Funnel unchanged: **111 distinct first-touch businesses / 8 businesses with recorded human replies / 0 paid clients**. No Dec 15 or Dec 16 customer send is recorded.
+- Today's 5-row exact-$79 batch remains REVIEW/HOLD: 4 own-site emails passed the fresh visible-text check; 1 row is HOLD pending a normal-browser email-visibility check. The older $49 batch also stays HOLD pending Matthew's explicit offer choice and fresh exact-file GO.
+- Dec 17 has **4 genuinely new REVIEW drafts** prepared privately from own-site published emails. Independent source, inbox/spam/Sent, lifetime and DNC checks remain required before any GO.
+- No customer message was sent by this check; no private prospect details are on this board.
+
 ## Sales Desk reconciliation — Dec 15, 10:00 AM Moncton
 - Funnel unchanged: **111 distinct first-touch businesses / 8 businesses with recorded human replies / 0 paid clients**. No Dec 14 or Dec 15 customer send is recorded.
 - New first touches use Matthew's standing exact offer: **7 free sample posts first, then $79 for a first pilot month, then $79 a month, no contract.** The older 11-row $49 batch remains separate and HOLD; no mixed-offer send.

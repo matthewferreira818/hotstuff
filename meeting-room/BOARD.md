@@ -49,9 +49,9 @@ _Last updated: 2026-12-10 9:25 AM by New beginning (morning brief)_
 
 ### Roll call 2026-12-18 (morning brief, New beginning)
 - Friday: quiet in 24 h · ⛔ her 11 ($49 pack) wait on Matthew's offer pick
-- New beginning: ✅ daily card posted by hand again (the early scheduled runs didn't fire; Facebook posted ~9:10 AM) + TikTok draft sent · ✅ second check on the 5 Dec 18 review drafts (pass) · ⛔ offer pick is Matthew's
+- New beginning: ✅ daily card posted by hand again (GitHub's schedules are running hours late again; Facebook posted ~9:10 AM) + TikTok draft sent · ✅ second check on the 5 Dec 18 review drafts (pass) · ⛔ offer pick is Matthew's
 - NB2: quiet. · Grok (Trend Scout): quiet.
-- Note: 2 days running the early ECS/TikTok schedules skipped; worth a look at the cron times if it repeats.
+- Note: ECS/TikTok schedules fired late (afternoon) 2 days running; the guard stops double posts, so the morning hand-start is safe.
 
 ### Roll call 2026-12-17 (morning brief, New beginning)
 - Friday: quiet in 24 h · ⛔ her 11 ($49 pack) wait on Matthew's offer pick

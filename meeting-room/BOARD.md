@@ -47,6 +47,12 @@ _Last updated: 2026-12-10 9:25 AM by New beginning (morning brief)_
 - Robots: 1 had already run today (moonshot-crypto), I started 6, 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Roll call 2026-12-18 (morning brief, New beginning)
+- Friday: quiet in 24 h · ⛔ her 11 ($49 pack) wait on Matthew's offer pick
+- New beginning: ✅ daily card posted by hand again (the early scheduled runs didn't fire; Facebook posted ~9:10 AM) + TikTok draft sent · ✅ second check on the 5 Dec 18 review drafts (pass) · ⛔ offer pick is Matthew's
+- NB2: quiet. · Grok (Trend Scout): quiet.
+- Note: 2 days running the early ECS/TikTok schedules skipped; worth a look at the cron times if it repeats.
+
 ### Roll call 2026-12-17 (morning brief, New beginning)
 - Friday: quiet in 24 h · ⛔ her 11 ($49 pack) wait on Matthew's offer pick
 - New beginning: ✅ daily card + TikTok packs started by hand (GitHub skipped the early schedule; Facebook posted 9:03 AM, TikTok draft in inbox) · ✅ second check on the 4 Dec 17 review drafts (all pass) · ⛔ offer pick is Matthew's

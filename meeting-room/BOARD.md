@@ -1,3 +1,9 @@
+## Sales Desk Friday funnel — Dec 18, 9:30 AM Moncton
+- Cumulative funnel unchanged: **111 distinct first-touch businesses / 8 businesses with recorded human replies / 0 paid clients**.
+- Week Dec 14–18 through Friday morning: **0 sends / 0 recorded human replies / 0 paid clients**. Drafts and factual checks are not counted as funnel movement.
+- Today's 5 private drafts passed the fresh source + Gmail-history check but remain HOLD pending Matthew's offer choice and exact-file GO.
+- Additional sourcing remains paused to avoid a stale backlog; no Dec 19 batch was created. No private prospect details are on this board.
+
 ## Sales Desk noon check — Dec 17, 12:30 PM Moncton
 - Funnel unchanged: **111 distinct first-touch businesses / 8 businesses with recorded human replies / 0 paid clients**. No Dec 17 customer send, reply or DNC change is recorded.
 - Dec 18's 5 private REVIEW drafts passed a fresh source/copy honesty check but remain HOLD pending inbox/lifetime rechecks, Matthew's offer choice and exact-file GO.

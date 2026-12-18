@@ -1,9 +1,14 @@
 {
  "started": "2026-11-10T15:25:22Z",
  "start_cash": 1000.0,
- "cash": 958.41,
+ "cash": 862.57,
  "spy_at_start": null,
- "positions": {},
+ "positions": {
+  "CRWD": {
+   "qty": 0.3686111323232552,
+   "avg_entry_price": 260.003
+  }
+ },
  "orders": [
   {
    "time": "2026-11-10T15:25:23+00:00",
@@ -183,6 +188,16 @@
    "qty": 0.401764,
    "price": 232.3674,
    "dollars": 91.37,
+   "fee": 1.99
+  },
+  {
+   "time": "2026-12-18T15:06:23+00:00",
+   "symbol": "CRWD",
+   "side": "buy",
+   "status": "filled",
+   "qty": 0.368611,
+   "price": 254.6044,
+   "dollars": 95.84,
    "fee": 1.99
   }
  ],

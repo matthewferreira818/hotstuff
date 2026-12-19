@@ -1,6 +1,6 @@
 # HotsTuff — This Cycle's Posts (auto-generated)
 
-_Generated 2026-12-16 from the current lineup (200 products). Replace `[LINK]` with the tagged link for wherever you post, so GoatCounter can attribute the traffic:_ **https://findhotstuff.com/?ref=x** _(X)_, **https://findhotstuff.com/?ref=fb** _(Facebook)_, **https://findhotstuff.com/?ref=tt** _(TikTok)_
+_Generated 2026-12-19 from the current lineup (200 products). Replace `[LINK]` with the tagged link for wherever you post, so GoatCounter can attribute the traffic:_ **https://findhotstuff.com/?ref=x** _(X)_, **https://findhotstuff.com/?ref=fb** _(Facebook)_, **https://findhotstuff.com/?ref=tt** _(TikTok)_
 
 > Tone: upbeat + clean on Twitter/Facebook, fun + casual on TikTok. Post these over the next ~3 days (until the catalog rotates and this file updates). Stagger times, reply to comments. Shipping is ~1–3 weeks — never promise faster.
 
@@ -9,805 +9,805 @@ _Generated 2026-12-16 from the current lineup (200 products). Replace `[LINK]` w
 
 ## 🐦 Twitter/X — one per product
 
-> Here before it rotates out 🚗
-Maker Mini Office Purifier — just $13.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Effortless and easy to wear 👗
-Winter Warm Women's Dress — just $27.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> A thoughtful little gift 💍
-Jewelry Anniversary Valentine's Day — just $31.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> Your pet's about to be spoiled 🐾
-Jacket Thick Warm Coat — just $27.99 at HotsTuff 🔥
-[LINK] #petsofx #dogsofx
-
-> A thoughtful little gift 💍
-Heart Shaped Cross Pendant — just $31.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> Your pet's about to be spoiled 🐾
-Restraint Lead Travel Leash — just $11.99 at HotsTuff 🔥
-[LINK] #petsofx #dogsofx
-
-> This week's find 🍼
-Belt Feeding Care Accessory — just $35.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Easy to style 👗
-Coat For Women's Clothing — just $24.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> Easy to style 👗
-Pockets Warm Men's Clothing — just $21.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> New in this week's lineup 📱
-Anti-drop phone case — just $11.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Effortless and easy to wear 👗
-Women's Lapel Cashmere coat — just $24.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> This week's find 🍼
-Baby shoes toddler — just $13.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> A little treat for your pet 🐾
-Garbage Bag Storage Box — just $31.99 at HotsTuff 🔥
-[LINK] #petsofx #dogsofx
-
-> This week's find 🚗
-Rail Toy Track Kids — just $35.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> New in this week's lineup 👟
-Slides Slippers Beach Shoes — just $21.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
 > Pet-parent essential 🐾
-Anti-grind Dog Leash Collar — just $24.99 at HotsTuff 🔥
+Shedding Season Easy Clean — just $35.99 at HotsTuff 🔥
 [LINK] #petsofx #dogsofx
-
-> A small, giftable piece 💍
-Couple Cross-design Bracelet — just $11.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> This week's find 🧘
-Slim Sweat Yoga Sweatpants — just $27.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> This week's find 🛍️
-Lazy Quilt with Sleeves — just $18.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> A thoughtful little gift 💍
-Winding, Crystal Pendant Transparent — just $21.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> A small, giftable piece 💍
-Obsidian Alloy Separator Elastic — just $18.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> Your space is about to feel so much better 🏠
-Door Floor Foot Mat — just $11.99 at HotsTuff 🔥
-[LINK] #cozyhome #homefinds
-
-> New in this week's lineup 👜
-Canvas travel bag — just $21.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> The coziest thing you'll buy this week 🏠
-Children's Home Comfort — just $21.99 at HotsTuff 🔥
-[LINK] #cozyhome #homefinds
-
-> Here before it rotates out 🍼
-Toddler Shoes Soft Bottom — just $11.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> The easy glow-up 💄
-Brightening Blush Cream — just $31.99 at HotsTuff 🔥
-[LINK] #beauty #selfcare
-
-> Instant fun unlocked 🧸
-Men's Long Clothing — just $27.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> A handy kitchen gadget 🍳
-Lightning Offers Kitchen Spin — just $31.99 at HotsTuff 🔥
-[LINK] #kitchengadgets #homefinds
-
-> A small, giftable piece 💍
-Men's Trend Cool Jewelry — just $31.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> A small, giftable piece 💍
-Cross color separation ring — just $11.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> The coziest thing you'll buy this week 🏠
-Light USB Charge Rabbit — just $18.99 at HotsTuff 🔥
-[LINK] #cozyhome #homefinds
-
-> Here before it rotates out 🍼
-Bottle Heater Cover Food — just $27.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> A small, giftable piece 💍
-bracelet seven chakra Yoga — just $15.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> A small, giftable piece 💍
-Wild Drop Pendant Necklace — just $24.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> New in this week's lineup 🧘
-Compression Muscle Gym Shorts — just $35.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Instant cozy upgrade 🏠
-support neck traction device — just $15.99 at HotsTuff 🔥
-[LINK] #cozyhome #homefinds
-
-> This week's find 👜
-Hanger Hanging Basket Sling — just $31.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Simple, sweet, and it stands out 💍
-Natural Crystal Moon Pendant — just $15.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> This week's find 🧘
-Prenatal Special Breathable Waist — just $15.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Easy to style 👗
-Collar Short Tops Clothing — just $24.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> Tiny gadget, huge difference 🔌
-Wifi wireless network camera — just $13.99 at HotsTuff 🔥
-[LINK] #gadgets #techtok
-
-> A thoughtful little gift 💍
-Necklace Clavicle Chain Short — just $15.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> Simple, sweet, and it stands out 💍
-Soul Choker Necklace — just $31.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> A small, giftable piece 💍
-Distance Faceted Necklace Jewelry — just $35.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> A handy kitchen gadget 🍳
-Professional Japanese Chef Knives — just $15.99 at HotsTuff 🔥
-[LINK] #kitchengadgets #homefinds
-
-> Your space is about to feel so much better 🏠
-Pad Nipple Cover Stickers — just $31.99 at HotsTuff 🔥
-[LINK] #cozyhome #homefinds
-
-> Here before it rotates out 🛍️
-Disposable Hand Soap Paper — just $31.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Your new go-to 👗
-Decorated Pu Leather Coat — just $35.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> Your pet's about to be spoiled 🐾
-Toy Sisal Catching Ball — just $13.99 at HotsTuff 🔥
-[LINK] #petsofx #dogsofx
-
-> New in this week's lineup 🛍️
-Gold Rose Flower Set — just $31.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Effortless and easy to wear 👗
-Girl denim coat — just $21.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> Small upgrade, big difference 🍳
-Water Cup Hydrogen Bottle — just $24.99 at HotsTuff 🔥
-[LINK] #kitchengadgets #homefinds
-
-> Small upgrade, big difference 🍳
-Meat Cleaver Chef's Knife — just $9.99 at HotsTuff 🔥
-[LINK] #kitchengadgets #homefinds
-
-> A thoughtful little gift 💍
-Neck For Jewelry Making — just $18.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> Your space is about to feel so much better 🏠
-plush beautiful hip cushion — just $13.99 at HotsTuff 🔥
-[LINK] #cozyhome #homefinds
-
-> Built for the outdoors 🧤
-Waterproof Motorcycle Cover — just $24.99 at HotsTuff 🔥
-[LINK] #sports #fitness
-
-> This week's find 🛍️
-Tummy Control Thong — just $35.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Instant cozy upgrade 🏠
-Integrated Chair Cushion Seat — just $18.99 at HotsTuff 🔥
-[LINK] #cozyhome #homefinds
-
-> A little treat for your pet 🐾
-Shower Mesh Nail Trimming — just $11.99 at HotsTuff 🔥
-[LINK] #petsofx #dogsofx
-
-> Your kitchen just got an upgrade 🍳
-Pottery Cold Kettle Set — just $21.99 at HotsTuff 🔥
-[LINK] #kitchengadgets #homefinds
-
-> A small, giftable piece 💍
-Crystal Amethyst Chain Bracelet — just $35.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> A small, giftable piece 💍
-Lovers Purple Ring — just $31.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> New in this week's lineup 🛍️
-Material Skin Protector Armchair — just $21.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> The gadget you didn't know you needed 🔌
-Mini GPS Locator — just $27.99 at HotsTuff 🔥
-[LINK] #gadgets #techtok
-
-> Your pet's about to be spoiled 🐾
-Plush Doll Soft Rag — just $27.99 at HotsTuff 🔥
-[LINK] #petsofx #dogsofx
-
-> Pet-parent essential 🐾
-Dog Pet Bone Necklace — just $24.99 at HotsTuff 🔥
-[LINK] #petsofx #dogsofx
-
-> Simple, sweet, and it stands out 💍
-Earrings Zerosmoke Auricular Therapy — just $31.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
 
 > Here before it rotates out 👜
-Metal Aluminum Yarn Needle — just $31.99 at HotsTuff 🔥
+Women's Shoulder Messenger Bag — just $13.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
-> New in this week's lineup 🧘
-Coats Men's Tracksuit Sportswear — just $21.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
+> Effortless and easy to wear 👗
+Scrub Glove Preparation Shower — just $11.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
 
-> New in this week's lineup 🚗
-Recorder G-Night Vision Sensor — just $31.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> New in this week's lineup 📱
-Living Room Seat — just $13.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> A fun gift idea 🧸
-Boys Dinosaurios Gift Kids — just $15.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Instant cozy upgrade 🏠
-Craft Tools Bakeware Chocolate — just $18.99 at HotsTuff 🔥
-[LINK] #cozyhome #homefinds
-
-> Simple, sweet, and it stands out 💍
-Zodiac Sign Ring — just $11.99 at HotsTuff 🔥
+> A thoughtful little gift 💍
+Chakras Colored Stones Bracelet — just $11.99 at HotsTuff 🔥
 [LINK] #jewelry #giftideas
 
-> Add this to the routine 💄
-Laser Hair Removal Device — just $31.99 at HotsTuff 🔥
-[LINK] #beauty #selfcare
-
-> Here before it rotates out 🛍️
-Polarized lip gloss — just $18.99 at HotsTuff 🔥
+> This week's find 🍼
+Reusable Baby Diaper — just $9.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
-> A small, giftable piece 💍
-Simple cross necklace — just $11.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> New in this week's lineup 🍼
-Women's baby socks — just $13.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> The coziest thing you'll buy this week 🏠
-Powerful Usb Led Flashlight — just $15.99 at HotsTuff 🔥
-[LINK] #cozyhome #homefinds
-
-> This week's find 👜
-Handbags Women's Make Up — just $27.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> The easy win for your routine 🏋️
-Up Pants Fitness Legging — just $35.99 at HotsTuff 🔥
-[LINK] #fitness #homegym
-
-> Small upgrade, big difference 🍳
-Corner Shelf Household Tripod — just $15.99 at HotsTuff 🔥
-[LINK] #kitchengadgets #homefinds
-
-> Your space is about to feel so much better 🏠
-Thickened Soft And Comfortable — just $15.99 at HotsTuff 🔥
-[LINK] #cozyhome #homefinds
-
-> This week's find 👜
-food storage refrigerator fruit — just $11.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Simple, sweet, and it stands out 💍
-Wear Elastic Beaded Jewelry — just $35.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
+> Effortless and easy to wear 👗
+Anti-spray Mask Glass Sunglasses — just $13.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
 
 > Pet-parent essential 🐾
-Lamp Lazy Sweeper Cleaner — just $15.99 at HotsTuff 🔥
+Milk Porcelain Cup Gift — just $13.99 at HotsTuff 🔥
 [LINK] #petsofx #dogsofx
 
-> A handy kitchen gadget 🍳
-Maker Selector Kitchen Gadget — just $27.99 at HotsTuff 🔥
-[LINK] #kitchengadgets #homefinds
+> Your space is about to feel so much better 🏠
+Air Cushion Hiking Trekking — just $27.99 at HotsTuff 🔥
+[LINK] #cozyhome #homefinds
 
-> New in this week's lineup 👜
-Sports training gym bag — just $24.99 at HotsTuff 🔥
+> New in this week's lineup 🧘
+Shock Absorbing Bandage Socks — just $15.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
+
+> Your space is about to feel so much better 🏠
+Bedside Wall Sticker Wallpaper — just $35.99 at HotsTuff 🔥
+[LINK] #cozyhome #homefinds
+
+> Effortless and easy to wear 👗
+Jacket Men's Outerwear Sportswear — just $35.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
 
 > Small upgrade, big difference 🍳
-Hand forged boning knife — just $15.99 at HotsTuff 🔥
+Mince Tools Kitchen Gadgets — just $21.99 at HotsTuff 🔥
 [LINK] #kitchengadgets #homefinds
 
-> This week's find 🛍️
-Thin Anti-lighting Breast Lifter — just $31.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Your kitchen just got an upgrade 🍳
-Dielectric Insulated Lunch Box — just $21.99 at HotsTuff 🔥
-[LINK] #kitchengadgets #homefinds
-
-> Simple, sweet, and it stands out 💍
-S925 sterling silver necklace — just $18.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> New in this week's lineup 🛍️
-hanging neck air purifier — just $21.99 at HotsTuff 🔥
+> Playtime, sorted 🧸
+Magnetic Piece Educational Toys — just $27.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
 > It solves such an annoying problem 🔌
-USB lighter charging cigarette — just $35.99 at HotsTuff 🔥
+fluorescent agent detection flashlight — just $31.99 at HotsTuff 🔥
 [LINK] #gadgets #techtok
 
-> A thoughtful little gift 💍
-Gifts Stainless Steel Chain — just $11.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
+> A little self-care upgrade 💄
+Lipstick Eyeshadow Stick Makeup — just $35.99 at HotsTuff 🔥
+[LINK] #beauty #selfcare
 
-> A small, giftable piece 💍
-Steel Hip Hop Simplicity — just $21.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
+> Here before it rotates out 📱
+Lazy Stick Portable Invisible — just $15.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
 
-> A small, giftable piece 💍
-Men's And Women's — just $13.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
+> Add this to the routine 💄
+cleaning liquid phototherapy special — just $15.99 at HotsTuff 🔥
+[LINK] #beauty #selfcare
+
+> Here before it rotates out 🛍️
+Viking Amulet Rune Me — just $11.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
 
 > The gadget you didn't know you needed 🔌
-Motion Detection DV Video — just $18.99 at HotsTuff 🔥
+outdoor sports thumb recorder — just $18.99 at HotsTuff 🔥
 [LINK] #gadgets #techtok
 
-> Your new go-to 👗
-Women's Heat Trapping T-Shirt — just $13.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> Simple, sweet, and it stands out 💍
-Soul Alignment Necklace — just $15.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> New in this week's lineup 🛍️
-Christmas Printed Parent-child Wear — just $13.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Pet-parent essential 🐾
-Protection Glasses For Pets — just $27.99 at HotsTuff 🔥
-[LINK] #petsofx #dogsofx
-
-> This week's find 👟
-Feet Flat-soled Men's Shoes — just $24.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> New in this week's lineup 🧘
-Foot Sleeve Ankle Socks — just $11.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Simple, sweet, and it stands out 💍
-Bohemian Vintage Earrings — just $35.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> The easy glow-up 💄
-Acrylic Cosmetic Storage Box — just $18.99 at HotsTuff 🔥
+> Add this to the routine 💄
+Micron Soft Toothbrush — just $9.99 at HotsTuff 🔥
 [LINK] #beauty #selfcare
 
-> Simple, sweet, and it stands out 💍
-Natural Stone Bullet Crystal — just $27.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> Effortless and easy to wear 👗
-Plus Size M- 5XL — just $18.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> This week's find 🧘
-Fat Burning Health Care — just $13.99 at HotsTuff 🔥
+> This week's find 🛠️
+Tool storage rack — just $21.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
-> New in this week's lineup 🛍️
-Wool Hand-knitted Medium Thick — just $35.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> A thoughtful little gift 💍
-Hand Sanitizer Disinfectant Bracelet — just $21.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> A thoughtful little gift 💍
-Jewelry Gifts For Her — just $35.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> A thoughtful little gift 💍
-Bracelets Bangles For Women's — just $27.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
+> The easy glow-up 💄
+Brush Massage Scalp Hair — just $21.99 at HotsTuff 🔥
+[LINK] #beauty #selfcare
 
 > A small, giftable piece 💍
-Magnets Attracting Couple Bracelets — just $11.99 at HotsTuff 🔥
+Gold Plated PiXiu Bracelet — just $24.99 at HotsTuff 🔥
 [LINK] #jewelry #giftideas
 
-> Simple, sweet, and it stands out 💍
-Multi-layer Moon Disc Pendant — just $27.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
+> Here before it rotates out 🍼
+Portable Foldable Baby Bed — just $27.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
 
-> A thoughtful little gift 💍
-Celestial Goddess Necklace — just $31.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> Effortless and easy to wear 👗
-Cartoon Applique Luminous Hat — just $24.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> Easy to style 👗
-Top for Daily Wear — just $35.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> Your new go-to 👗
-Outerwear For Daily Wear — just $31.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> Easy to style 👗
-velvet cotton jacket — just $35.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> Game-day ready 🧤
-men's watch steel strap — just $11.99 at HotsTuff 🔥
-[LINK] #sports #fitness
-
-> Effortless and easy to wear 👗
-Cuff Dresses Women's Clothing — just $15.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
+> New in this week's lineup 🍼
+Toddler shoes — just $24.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
 
 > A little treat for your pet 🐾
-Inflatable Pet Anti-bite Anti-Lick — just $24.99 at HotsTuff 🔥
+Double-ended Braided Rope Outdoor — just $35.99 at HotsTuff 🔥
 [LINK] #petsofx #dogsofx
 
-> This week's find 🛍️
-Table Tennis Racket Set — just $18.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> This week's find 📱
-painted love phone case — just $27.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> The easy glow-up 💄
-Hair Clipper — just $27.99 at HotsTuff 🔥
+> Add this to the routine 💄
+wooden hair massage health — just $35.99 at HotsTuff 🔥
 [LINK] #beauty #selfcare
 
-> This week's find 🛍️
-Beginners With Finger Piano — just $18.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Effortless and easy to wear 👗
-Women's Sweater Plus Size — just $18.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> Here before it rotates out 🛠️
-24-Color button installation tool — just $15.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> New in this week's lineup 👜
-chef knife storage bag — just $15.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Here before it rotates out 🛍️
-Pad And Greaseproof Paper — just $24.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
+> Simple, sweet, and it stands out 💍
+Same Punk Couple Ring — just $21.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
 
 > A handy kitchen gadget 🍳
-Hotel Kitchen Pest Control — just $31.99 at HotsTuff 🔥
+Crown Mug — just $18.99 at HotsTuff 🔥
 [LINK] #kitchengadgets #homefinds
-
-> Effortless and easy to wear 👗
-Artificial Fur Coat Jacket — just $35.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> This week's find 🧘
-Men's Compression Training Suit — just $15.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
 
 > Easy to style 👗
-Before And After Menstruation — just $13.99 at HotsTuff 🔥
+Hat Casual Warm Bib — just $31.99 at HotsTuff 🔥
 [LINK] #fashion #ootd
 
-> A handy kitchen gadget 🍳
-Fork, Spoon And Chopsticks — just $11.99 at HotsTuff 🔥
-[LINK] #kitchengadgets #homefinds
-
-> Small upgrade, big difference 🍳
-Japanese round ceramic plate — just $18.99 at HotsTuff 🔥
-[LINK] #kitchengadgets #homefinds
-
-> Here before it rotates out 🛍️
-Yellow Umbrella Keychain — just $21.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Here before it rotates out 🛍️
-DIY embroidery material package — just $18.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> The easy glow-up 💄
-Sticker Waterproof Letter Full — just $15.99 at HotsTuff 🔥
-[LINK] #beauty #selfcare
-
-> Tiny gadget, huge difference 🔌
-Laser Integrated Wide Bracket — just $44.90 at HotsTuff 🔥
-[LINK] #gadgets #techtok
-
-> Your new go-to 👗
-Pocket Design Swimming Trunks — just $24.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> Your new go-to 👗
-Men's linen harem pants — just $27.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
+> Instant cozy upgrade 🏠
+Mini Animal Mouse Light — just $35.99 at HotsTuff 🔥
+[LINK] #cozyhome #homefinds
 
 > New in this week's lineup 🛍️
-Folding triangle rack — just $21.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> New in this week's lineup 🛍️
-Roll paper pattern — just $11.99 at HotsTuff 🔥
+Adjustable Grinder Mini Handheld — just $35.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
 > A small, giftable piece 💍
-Double-layer Pearl Necklace Women's — just $27.99 at HotsTuff 🔥
+Life Pendant Accessories — just $11.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> The easy win for your routine 🏋️
+Yoga Stretch Auxiliary Ligament — just $18.99 at HotsTuff 🔥
+[LINK] #fitness #homegym
+
+> This week's find 🛍️
+Multiplier Orgone Amethyst Meditation — just $21.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> A small, giftable piece 💍
+Umbrella bracelet — just $27.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Your kitchen just got an upgrade 🍳
+Fruit Press Squeeze Extractor — just $27.99 at HotsTuff 🔥
+[LINK] #kitchengadgets #homefinds
+
+> Easy to style 👗
+Neoprene Weight Loss T-shirt — just $18.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> Easy to style 👗
+plus velvet thick snow — just $11.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> A small, giftable piece 💍
+Sweet And Fashionable Earrings — just $11.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Simple, sweet, and it stands out 💍
+Titanium steel bracelet — just $27.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Simple, sweet, and it stands out 💍
+Chakras Moon Pentagram Necklace — just $11.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Simple, sweet, and it stands out 💍
+Chakra Energy Yoga Bracelet — just $35.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> A little treat for your pet 🐾
+Dog Loss Protection — just $11.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> Here before it rotates out 🛍️
+masks breathable warm cold — just $35.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Your new go-to 👗
+Finger letter romper — just $24.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> A small, giftable piece 💍
+jade water drop bracelet — just $15.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> A small, giftable piece 💍
+Set Wedding Banquet Dress — just $13.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> A small, giftable piece 💍
+Women's Couple Bracelets — just $27.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> New in this week's lineup 🛍️
+Film Non-full Screen HD — just $35.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Built for the outdoors 🧤
+Hunting night vision goggles — just $85.33 at HotsTuff 🔥
+[LINK] #sports #fitness
+
+> Playtime, sorted 🧸
+Rainbow arched building blocks — just $31.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> A thoughtful little gift 💍
+Underwear For Pregnant Women's — just $27.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> New in this week's lineup 🛍️
+Front pads — just $35.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Simple, sweet, and it stands out 💍
+Owl Head Yoga Bracelet — just $24.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Your kitchen just got an upgrade 🍳
+Cocktail picks — just $21.99 at HotsTuff 🔥
+[LINK] #kitchengadgets #homefinds
+
+> Here before it rotates out 👜
+Washing Bra Lingerie — just $24.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> A handy kitchen gadget 🍳
+steel knife kitchen fruit — just $27.99 at HotsTuff 🔥
+[LINK] #kitchengadgets #homefinds
+
+> Simple, sweet, and it stands out 💍
+Chain Street Rock Jewelry — just $11.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Here before it rotates out 📱
+microphone recording sing small — just $18.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> A small, giftable piece 💍
+Power Earphone Storage Bag — just $18.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Here before it rotates out 🧘
+Cervical Spine Massage Sticker — just $13.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> A handy kitchen gadget 🍳
+Hand Made Chef Knives — just $11.99 at HotsTuff 🔥
+[LINK] #kitchengadgets #homefinds
+
+> Pet-parent essential 🐾
+round half-pack cat litter — just $13.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> This week's find 🧘
+Compression Shorts For Men's — just $31.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Your pet's about to be spoiled 🐾
+Nylon Foldable Dog Isolation — just $11.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> The easy glow-up 💄
+Adjustable Wig Grip Headband — just $27.99 at HotsTuff 🔥
+[LINK] #beauty #selfcare
+
+> A small, giftable piece 💍
+Horizontal Bar Pendant Necklace — just $13.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> New in this week's lineup 🛠️
+Drill Bit Alloy Ground — just $13.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Here before it rotates out 🛍️
+head cover two colors — just $21.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> A thoughtful little gift 💍
+Natural Stone Beaded Bracelet — just $15.99 at HotsTuff 🔥
 [LINK] #jewelry #giftideas
 
 > Your pet's about to be spoiled 🐾
-Stainless Steel Cat Bowl — just $24.99 at HotsTuff 🔥
+Wall-Mounted Fish Bowl — just $18.99 at HotsTuff 🔥
 [LINK] #petsofx #dogsofx
 
+> Instant cozy upgrade 🏠
+Bathing And Scrubbing Gloves — just $13.99 at HotsTuff 🔥
+[LINK] #cozyhome #homefinds
+
+> Small upgrade, big difference 🍳
+foldable silicone lunch box — just $31.99 at HotsTuff 🔥
+[LINK] #kitchengadgets #homefinds
+
+> A thoughtful little gift 💍
+Copper Custom Ladies Ring — just $13.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Your new go-to 👗
+Stand-Up Collar Woolen Blazer — just $13.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> The coziest thing you'll buy this week 🏠
+basket cotton rope sling — just $35.99 at HotsTuff 🔥
+[LINK] #cozyhome #homefinds
+
+> The easy glow-up 💄
+Feel Oil Rubber Handle — just $18.99 at HotsTuff 🔥
+[LINK] #beauty #selfcare
+
+> A small, giftable piece 💍
+Rainbow Quartz Crystal Necklace — just $24.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> The coziest thing you'll buy this week 🏠
+Pillow Cushion Doll Nap — just $15.99 at HotsTuff 🔥
+[LINK] #cozyhome #homefinds
+
+> A handy kitchen gadget 🍳
+Blue Resin Handle — just $15.99 at HotsTuff 🔥
+[LINK] #kitchengadgets #homefinds
+
+> A thoughtful little gift 💍
+O-shaped Cover Bracelet Thread — just $15.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> This week's find 🧘
+Therapy Belt Posture Corrector — just $18.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> New in this week's lineup 🧘
+Wonder Slim Patch — just $18.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> A little self-care upgrade 💄
+silicone lipstick storage rack — just $24.99 at HotsTuff 🔥
+[LINK] #beauty #selfcare
+
+> New in this week's lineup 🛍️
+Lezde Striped Long Sleeve — just $21.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Pet-parent essential 🐾
+Rock Animal Black Stud — just $35.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> A little self-care upgrade 💄
+clipper electric oil head — just $21.99 at HotsTuff 🔥
+[LINK] #beauty #selfcare
+
+> Instant cozy upgrade 🏠
+drop ceramic vase ornaments — just $11.99 at HotsTuff 🔥
+[LINK] #cozyhome #homefinds
+
+> Effortless and easy to wear 👗
+Super Elastic Large Size — just $35.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
 > Simple, sweet, and it stands out 💍
-EMF Radiation Protection Necklace — just $11.99 at HotsTuff 🔥
+South Korea Tide — just $11.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> This week's find 🍼
+baby shoes, toddler boots — just $35.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> New in this week's lineup 🛍️
+Equation watch — just $24.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Your space is about to feel so much better 🏠
+Agave Plant Ornaments Garden — just $18.99 at HotsTuff 🔥
+[LINK] #cozyhome #homefinds
+
+> A handy kitchen gadget 🍳
+Barbecue Tray Holder Accessories — just $13.99 at HotsTuff 🔥
+[LINK] #kitchengadgets #homefinds
+
+> A little treat for your pet 🐾
+Toy Cotton Rope Ball — just $35.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> A thoughtful little gift 💍
+Enchanting Solstice Ring Set — just $21.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Your new go-to 👗
+House floor socks — just $27.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> A small, giftable piece 💍
+Girls Stud Jewelry Gifts — just $11.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Pet-parent essential 🐾
+Ball Pad Dog Cat — just $13.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> A thoughtful little gift 💍
+Six-pointed Star Sweater Chain — just $31.99 at HotsTuff 🔥
 [LINK] #jewelry #giftideas
 
 > Easy to style 👗
-cotton girl in stockings — just $31.99 at HotsTuff 🔥
+Button Top Women's Clothing — just $18.99 at HotsTuff 🔥
 [LINK] #fashion #ootd
 
-> New in this week's lineup 🚗
-Sponge Magic Clay Rub — just $21.99 at HotsTuff 🔥
+> Pet-parent essential 🐾
+Fish tank filter material — just $11.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> Level up your setup 🏋️
+Women's Non-slip Yoga Socks — just $21.99 at HotsTuff 🔥
+[LINK] #fitness #homegym
+
+> New in this week's lineup 🛍️
+Accessories Silicone Protective Cover — just $11.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
-> Here before it rotates out 📱
-IPhone12 Anti-ravity Phone Case — just $13.99 at HotsTuff 🔥
+> Your pet's about to be spoiled 🐾
+Cat Claws Unisex Long — just $27.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> Your new go-to 👗
+Pantyhose Tights Silk Stockings — just $13.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> Here before it rotates out 🚗
+HUD HD Head-up Display — just $21.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
 > A fun gift idea 🧸
-leg molars sounding toy — just $24.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Effortless and easy to wear 👗
-Office Party Casual Dresses — just $15.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> Effortless and easy to wear 👗
-Street personality coat — just $35.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> This week's find 🍼
-Mother And Baby Bottle — just $13.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> New in this week's lineup 🛠️
-Engraving tool — just $27.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> New in this week's lineup 🧘
-Backless Sexy Bandage Dress — just $31.99 at HotsTuff 🔥
+education toy building blocks — just $15.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
 > Your new go-to 👗
-Hip Hop Harem Jogger — just $31.99 at HotsTuff 🔥
+Windbreaker Jacket Coat — just $21.99 at HotsTuff 🔥
 [LINK] #fashion #ootd
 
 > Your space is about to feel so much better 🏠
-Store Home Wall Decoration — just $27.99 at HotsTuff 🔥
+Home wall repair cream — just $11.99 at HotsTuff 🔥
 [LINK] #cozyhome #homefinds
 
-> Here before it rotates out 🛍️
-Neoprene Sauna Thigh Trimmer — just $18.99 at HotsTuff 🔥
+> A handy kitchen gadget 🍳
+temperature measurement electronic food — just $13.99 at HotsTuff 🔥
+[LINK] #kitchengadgets #homefinds
+
+> Playtime, sorted 🧸
+Early Childhood Education Toys — just $15.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
-> Instant cozy upgrade 🏠
-flash 36W work light — just $15.99 at HotsTuff 🔥
-[LINK] #cozyhome #homefinds
-
-> New in this week's lineup 🛍️
-love hand rope — just $31.99 at HotsTuff 🔥
+> Here before it rotates out 🛠️
+Tool For Sewing Machine — just $31.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
 > Your new go-to 👗
-Mid-Length Waist Long-Sleeved Jacket — just $24.99 at HotsTuff 🔥
+Color Sweater Women's Clothing — just $21.99 at HotsTuff 🔥
 [LINK] #fashion #ootd
 
-> This week's find 🛍️
-Gravity Pneumatic Sandblasting Gun — just $21.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
+> A thoughtful little gift 💍
+Handmade Diy Woven Bracelet — just $13.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
 
-> New in this week's lineup 🛍️
-Silicone Shampoo Head Brush — just $13.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> New in this week's lineup 🚗
-Emma Knife Yadi General — just $21.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> The coziest thing you'll buy this week 🏠
-Hose On-Board Star Light — just $13.99 at HotsTuff 🔥
-[LINK] #cozyhome #homefinds
-
-> New in this week's lineup 👟
-Oversized breathable fly-knit sneakers — just $27.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> New in this week's lineup 👜
-Business Travel Bag Handheld — just $74.41 at HotsTuff 🔥
-[LINK] #finds #giftideas
+> The easy win for your routine 🏋️
+Seamless Fitness Yoga Pants — just $18.99 at HotsTuff 🔥
+[LINK] #fitness #homegym
 
 > Simple, sweet, and it stands out 💍
-Leopard head beaded bracelet — just $31.99 at HotsTuff 🔥
+Beads Fitness Dumbbell Bracelet — just $27.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> A small, giftable piece 💍
+Time Gem Pendant Necklace — just $35.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> The coziest thing you'll buy this week 🏠
+Cushion Small Daisy Petal — just $11.99 at HotsTuff 🔥
+[LINK] #cozyhome #homefinds
+
+> Level up your setup 🏋️
+Sports Fitness Yoga Leggings — just $15.99 at HotsTuff 🔥
+[LINK] #fitness #homegym
+
+> Your space is about to feel so much better 🏠
+light body infrared cabinet — just $18.99 at HotsTuff 🔥
+[LINK] #cozyhome #homefinds
+
+> A little treat for your pet 🐾
+Dog Vest For Large — just $18.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> A little treat for your pet 🐾
+waterproof windproof sunscreen UV — just $31.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> A little self-care upgrade 💄
+Fluffy shaped styling comb — just $13.99 at HotsTuff 🔥
+[LINK] #beauty #selfcare
+
+> A thoughtful little gift 💍
+Vows Magnet Lovers Bracelet — just $15.99 at HotsTuff 🔥
 [LINK] #jewelry #giftideas
 
 > Your new go-to 👗
-jacket short white duck — just $27.99 at HotsTuff 🔥
+Women's Straight Trousers Suit — just $21.99 at HotsTuff 🔥
 [LINK] #fashion #ootd
 
-> A small, giftable piece 💍
-Bracelet Handmade Chain Square — just $18.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> This week's find 🛍️
-artificial harness, leg binding — just $24.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Pet-parent essential 🐾
-Dog Indian Pet Tent — just $31.99 at HotsTuff 🔥
-[LINK] #petsofx #dogsofx
-
-> Here before it rotates out 🛍️
-Nipple Universal Lubrication Set — just $18.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Effortless and easy to wear 👗
-Men's sun hat — just $31.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> Here before it rotates out 🛍️
-Rubber Band for Slingshot — just $11.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> This week's find 🍼
-Nursery Essential Kid's Jeans — just $27.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> Built for the outdoors 🧤
-Max Drag Reinforced Carp — just $21.99 at HotsTuff 🔥
-[LINK] #sports #fitness
-
-> Effortless and easy to wear 👗
-Patch Casual Carrot Pants — just $15.99 at HotsTuff 🔥
-[LINK] #fashion #ootd
-
-> The coziest thing you'll buy this week 🏠
-Human Mannequin Kits Room — just $24.99 at HotsTuff 🔥
-[LINK] #cozyhome #homefinds
-
-> Pet-parent essential 🐾
-Elastic Traction Dog Chain — just $11.99 at HotsTuff 🔥
-[LINK] #petsofx #dogsofx
-
-> A small, giftable piece 💍
-Jewelry Box — just $9.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> Pet-parent essential 🐾
-cat with two fingers — just $18.99 at HotsTuff 🔥
-[LINK] #petsofx #dogsofx
-
-> Your pet's about to be spoiled 🐾
-Dog collar without hands — just $27.99 at HotsTuff 🔥
-[LINK] #petsofx #dogsofx
-
-> New in this week's lineup 🛍️
-control for rolling door — just $24.99 at HotsTuff 🔥
+> New in this week's lineup 🍼
+Beach Seat Furniture Supplies — just $15.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
 > New in this week's lineup 🧘
-Massage Decompression Insomnia Artifact — just $31.99 at HotsTuff 🔥
-[LINK] #finds #giftideas
-
-> This week's find 🛍️
-women's split pure-color swimsuit — just $21.99 at HotsTuff 🔥
+Upper Back Brace Black — just $24.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
 > A small, giftable piece 💍
-British Standard Ring Ruler — just $13.99 at HotsTuff 🔥
+Tiny Circle Contracted Girl — just $35.99 at HotsTuff 🔥
 [LINK] #jewelry #giftideas
 
-> Your new go-to 👗
-Yonago Flower Crotch Pants — just $31.99 at HotsTuff 🔥
+> A thoughtful little gift 💍
+Rose Adjustable Ring — just $35.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Here before it rotates out 🍼
+Electric Bidet Baby Mute — just $13.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Effortless and easy to wear 👗
+men's sweater hoodie — just $13.99 at HotsTuff 🔥
 [LINK] #fashion #ootd
 
-> Your new go-to 👗
-Mid-length Sleeved Dress Multi-colored — just $27.99 at HotsTuff 🔥
+> This week's find 🧘
+T-shirt Men's Compression Shirts — just $15.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> New in this week's lineup 🧘
+Support Sleeve 1pair - — just $24.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Here before it rotates out 🛍️
+Metal Buckle Connection — just $21.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Effortless and easy to wear 👗
+Knitted Tops Women's Clothing — just $31.99 at HotsTuff 🔥
 [LINK] #fashion #ootd
 
-> Built for the outdoors 🧤
-Motorcycle Rear View Mirror — just $18.99 at HotsTuff 🔥
-[LINK] #sports #fitness
-
-> This week's find 👜
-Canvas shoulder bag Men's — just $21.99 at HotsTuff 🔥
+> Here before it rotates out 👜
+Card Holder Rfid Multi-function — just $35.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
 > New in this week's lineup 🛍️
-Women's bikini swimsuit — just $35.99 at HotsTuff 🔥
+Stainless Steel Lettering Keychain — just $31.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
-> Effortless and easy to wear 👗
-Lapel Short Sleeved Women's — just $27.99 at HotsTuff 🔥
+> A fun gift idea 🧸
+Cute Speaking Record Repeats — just $13.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Your new go-to 👗
+Coats For Autumn Winter — just $31.99 at HotsTuff 🔥
 [LINK] #fashion #ootd
 
-> Simple, sweet, and it stands out 💍
-Xingyue Stainless Steel Earrings — just $15.99 at HotsTuff 🔥
-[LINK] #jewelry #giftideas
-
-> New in this week's lineup 📱
-Mobile Phone Film 7,8Plus — just $18.99 at HotsTuff 🔥
+> Here before it rotates out 👜
+Card Holder Men's Wallet — just $13.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
-> Pet-parent essential 🐾
-dog ice silk pad — just $21.99 at HotsTuff 🔥
+> A handy kitchen gadget 🍳
+Chopping Knives High Hardness — just $24.99 at HotsTuff 🔥
+[LINK] #kitchengadgets #homefinds
+
+> A little treat for your pet 🐾
+Beating Usb Jumping Toy — just $21.99 at HotsTuff 🔥
 [LINK] #petsofx #dogsofx
 
-> Here before it rotates out 🛍️
-Versatile Wood Bow Tie — just $21.99 at HotsTuff 🔥
+> A small, giftable piece 💍
+Day Gifts Men's Jewelry — just $18.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Instant fun unlocked 🧸
+Cosplay1 meter multi-color headgear — just $27.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> A thoughtful little gift 💍
+Single Circle Women's Jewelry — just $27.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Effortless and easy to wear 👗
+men's underwear mesh boxer — just $15.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> Instant cozy upgrade 🏠
+Fine Fiber Dish Cloth — just $35.99 at HotsTuff 🔥
+[LINK] #cozyhome #homefinds
+
+> Pet-parent essential 🐾
+Dog Bowl, Floating Anti-overturning — just $21.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> Easy to style 👗
+Striped button vintage dress — just $21.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> This week's find 🧘
+Power Waist Trainer Belt — just $24.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> A little self-care upgrade 💄
+Infiltration Powder, Sticky Art — just $15.99 at HotsTuff 🔥
+[LINK] #beauty #selfcare
+
+> A small, giftable piece 💍
+Teengirls Wrap Women's Jewelry — just $21.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> The easy win for your routine 🏋️
+Steel Wire Fitness Rope — just $24.99 at HotsTuff 🔥
+[LINK] #fitness #homegym
+
+> Your pet's about to be spoiled 🐾
+Dog Puppy Cat Supplies — just $13.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> New in this week's lineup 👟
+daddy shoes for Women's — just $18.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Simple, sweet, and it stands out 💍
+Simple Ear Jewelry Women's — just $15.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> New in this week's lineup 🛍️
+Short Needle Roll Pen — just $24.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> It solves such an annoying problem 🔌
+remote control vibration alarm — just $13.99 at HotsTuff 🔥
+[LINK] #gadgets #techtok
+
+> This week's find 🛠️
+Multifunctional patchwork ruler — just $15.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Tiny gadget, huge difference 🔌
+wireless 2.4g optical mouse — just $35.99 at HotsTuff 🔥
+[LINK] #gadgets #techtok
+
+> This week's find 🛍️
+Knees Gear Pads — just $13.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Your new go-to 👗
+Gloves and Glasses Set — just $27.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> This week's find 👜
+Business anti-theft computer bag — just $31.99 at HotsTuff 🔥
 [LINK] #finds #giftideas
 
 > Effortless and easy to wear 👗
-Color Simple Cotton Coat — just $21.99 at HotsTuff 🔥
+cotton woolen men's jacket — just $31.99 at HotsTuff 🔥
 [LINK] #fashion #ootd
+
+> A thoughtful little gift 💍
+Ring Box Gift Packaging — just $31.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> A thoughtful little gift 💍
+Earrings Women's Bow Pearl — just $11.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Your space is about to feel so much better 🏠
+silk single pillow case — just $21.99 at HotsTuff 🔥
+[LINK] #cozyhome #homefinds
+
+> Pet-parent essential 🐾
+Cats And Dogs — just $18.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> Easy to style 👗
+Elegant Vintage khaki Jacket — just $21.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> Your new go-to 👗
+sleeve cardigan shirt trend — just $15.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> Easy to style 👗
+Socks Japanese Bright Color — just $11.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> A thoughtful little gift 💍
+Bead bracelet — just $35.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> A thoughtful little gift 💍
+steel thunderbolt beads necklace — just $15.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Small upgrade, big difference 🍳
+Bar Accessories Kitchen Gadgets — just $24.99 at HotsTuff 🔥
+[LINK] #kitchengadgets #homefinds
+
+> This week's find 🛍️
+Leaflet Notepad, Business Custom — just $15.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> A thoughtful little gift 💍
+Adjustable And Changeable Necklace — just $21.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> A thoughtful little gift 💍
+titanium ring — just $31.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> A little treat for your pet 🐾
+Pet positioning defecation inducer — just $11.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> Instant fun unlocked 🧸
+Picking Game Wooden Toys — just $15.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> A thoughtful little gift 💍
+Waist Button Nail Pearl — just $27.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Pet-parent essential 🐾
+Pet Carrier Small Size — just $24.99 at HotsTuff 🔥
+[LINK] #petsofx #dogsofx
+
+> Effortless and easy to wear 👗
+Outdoor Travel UV Protect — just $15.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> Here before it rotates out 🧘
+Pads And Brace Support — just $15.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> A small, giftable piece 💍
+Life Yoga Bracelet — just $27.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> A thoughtful little gift 💍
+Natural Amethyst Hexagonal Pendant — just $21.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> A thoughtful little gift 💍
+Circle Lapis Lazuli Beaded — just $11.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Your space is about to feel so much better 🏠
+anchor models background cloth — just $11.99 at HotsTuff 🔥
+[LINK] #cozyhome #homefinds
+
+> A handy kitchen gadget 🍳
+Kitchen Furniture Renovation Wallpaper — just $11.99 at HotsTuff 🔥
+[LINK] #kitchengadgets #homefinds
+
+> A fun gift idea 🧸
+Crafts Mother Love Elephant — just $35.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Game-day ready 🧤
+Sculpting Waistband Sports Waistcoat — just $11.99 at HotsTuff 🔥
+[LINK] #sports #fitness
+
+> Gear up 🧤
+Bicycle Helmet Cover — just $21.99 at HotsTuff 🔥
+[LINK] #sports #fitness
+
+> Your new go-to 👗
+mouth buckle casual pants — just $24.99 at HotsTuff 🔥
+[LINK] #fashion #ootd
+
+> This week's find 🛍️
+Solar System Crystal Ball — just $35.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Here before it rotates out 🛍️
+Anti-fog Glasses Cloth — just $11.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> Simple, sweet, and it stands out 💍
+Warm Color Mascot Bracelet — just $35.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> Simple, sweet, and it stands out 💍
+Black Stone Pendant Necklace — just $18.99 at HotsTuff 🔥
+[LINK] #jewelry #giftideas
+
+> This week's find 🧘
+Slim Woven Leisure Trousers — just $21.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
+
+> New in this week's lineup 🛍️
+Candy Glacier One Strap — just $35.99 at HotsTuff 🔥
+[LINK] #finds #giftideas
 
 
 **Standing merch slot — post once per cycle** _(append `#merch` after the tagged link so it lands on the merch section):_
@@ -820,43 +820,10 @@ Color Simple Cotton Coat — just $21.99 at HotsTuff 🔥
 
 ## 📘 Facebook — top picks (attach the product photo)
 
-**Maker Mini Office Purifier — $13.99**
+**Shedding Season Easy Clean — $35.99**
 
 ```
-🚗 Maker Mini Office Purifier — $13.99
-
-One of this week's finds — here before it rotates out.
-
-Grab one before it rotates out 👇
-[LINK]
-```
-
-**Winter Warm Women's Dress — $27.99**
-
-```
-👗 Winter Warm Women's Dress — $27.99
-
-Easy to wear, easy to love.
-
-Grab one before it rotates out 👇
-[LINK]
-```
-
-**Jewelry Anniversary Valentine's Day — $31.99**
-
-```
-💍 Jewelry Anniversary Valentine's Day — $31.99
-
-Simple and sweet — an easy piece to gift.
-
-Grab one before it rotates out 👇
-[LINK]
-```
-
-**Jacket Thick Warm Coat — $27.99**
-
-```
-🐾 Jacket Thick Warm Coat — $27.99
+🐾 Shedding Season Easy Clean — $35.99
 
 Because our pets deserve to be a little spoiled.
 
@@ -864,12 +831,45 @@ Grab one before it rotates out 👇
 [LINK]
 ```
 
-**Heart Shaped Cross Pendant — $31.99**
+**Women's Shoulder Messenger Bag — $13.99**
 
 ```
-💍 Heart Shaped Cross Pendant — $31.99
+👜 Women's Shoulder Messenger Bag — $13.99
 
-Simple and sweet — an easy piece to gift.
+New in this week's lineup.
+
+Grab one before it rotates out 👇
+[LINK]
+```
+
+**Scrub Glove Preparation Shower — $11.99**
+
+```
+👗 Scrub Glove Preparation Shower — $11.99
+
+Simple, versatile, and easy to wear.
+
+Grab one before it rotates out 👇
+[LINK]
+```
+
+**Chakras Colored Stones Bracelet — $11.99**
+
+```
+💍 Chakras Colored Stones Bracelet — $11.99
+
+A thoughtful little gift that doesn't break the bank.
+
+Grab one before it rotates out 👇
+[LINK]
+```
+
+**Reusable Baby Diaper — $9.99**
+
+```
+🍼 Reusable Baby Diaper — $9.99
+
+One of this week's finds — here before it rotates out.
 
 Grab one before it rotates out 👇
 [LINK]
@@ -880,30 +880,30 @@ Grab one before it rotates out 👇
 
 ## 🎵 TikTok — top picks (film on your phone)
 
-**Maker Mini Office Purifier — $13.99**
+**Shedding Season Easy Clean — $35.99**
+
+🎬 Concept: Put it down, cut to your pet already loving it. Cute wins.
+📝 Caption: for the pet who has everything 🐾 $35.99 #petsoftiktok
+
+**Women's Shoulder Messenger Bag — $13.99**
 
 🎬 Concept: Show the product doing its one cool thing in the first 2 seconds.
 📝 Caption: found this in this week's drop 👀 $13.99 #finds
 
-**Winter Warm Women's Dress — $27.99**
+**Scrub Glove Preparation Shower — $11.99**
 
 🎬 Concept: Quick try-on / styling clip with a trending sound.
-📝 Caption: the fit is fitting 🔥 $27.99 #fashiontok
+📝 Caption: the fit is fitting 🔥 $11.99 #fashiontok
 
-**Jewelry Anniversary Valentine's Day — $31.99**
-
-🎬 Concept: Daylight → close-up reveal of the sparkle/glow. The reveal IS the video.
-📝 Caption: a little sparkle for $31.99 ✨ #jewelrytok
-
-**Jacket Thick Warm Coat — $27.99**
-
-🎬 Concept: Put it down, cut to your pet already loving it. Cute wins.
-📝 Caption: for the pet who has everything 🐾 $27.99 #petsoftiktok
-
-**Heart Shaped Cross Pendant — $31.99**
+**Chakras Colored Stones Bracelet — $11.99**
 
 🎬 Concept: Daylight → close-up reveal of the sparkle/glow. The reveal IS the video.
-📝 Caption: a little sparkle for $31.99 ✨ #jewelrytok
+📝 Caption: a little sparkle for $11.99 ✨ #jewelrytok
+
+**Reusable Baby Diaper — $9.99**
+
+🎬 Concept: Show the product doing its one cool thing in the first 2 seconds.
+📝 Caption: found this in this week's drop 👀 $9.99 #finds
 
 
 ---

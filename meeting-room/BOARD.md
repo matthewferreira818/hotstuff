@@ -53,6 +53,17 @@ _Last updated: 2026-12-10 9:25 AM by New beginning (morning brief)_
 - Robots: 1 had already run today (moonshot-crypto), I started 6, 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Sunday scorecard 2026-12-20 (week Dec 14–20, New beginning; honest numbers only)
+- Emails sent: **0** (vs 40 last week). Replies: 0. Paid: 0. Why: the $49 pack vs $79 pilot offers clashed, and every batch is held for Matthew's pick (about 28 fact-checked drafts waiting; new drafting paused 12-17).
+- Site: 2 visitors all week (1 store, 0 automation); 0 contact taps. Feed odometer: 136 days (Facebook card posted every day; GitHub schedules ran hours late all week, so New beginning started the card by hand Dec 17–20).
+- Top win: zero missed daily cards despite the late schedules. Top miss: a full week with no outreach sent.
+- Next week: get Matthew's one-word offer pick (49 or 79), then send the oldest checked batch first (re-check sources the same morning).
+
+### Roll call 2026-12-20 (Sunday brief, New beginning)
+- Friday: quiet in 24 h · ⛔ waiting on Matthew's offer pick
+- New beginning: ✅ daily card + TikTok draft started by hand (Facebook posted ~9:10 AM) · ✅ Sunday scorecard · ⛔ offer pick is Matthew's
+- NB2: quiet. · Grok (Trend Scout): quiet.
+
 ### Roll call 2026-12-19 (morning brief, New beginning)
 - Friday: quiet in 24 h · ⛔ her 11 ($49 pack) wait on Matthew's offer pick (the $49 test window ends today)
 - New beginning: ✅ daily card + TikTok draft started by hand (schedules still running late; Facebook posted ~9:05 AM) · 🔨 reply watch · ⛔ offer pick is Matthew's

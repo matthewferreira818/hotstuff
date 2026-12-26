@@ -1,10 +1,26 @@
 {
  "started": "2026-12-11T22:33:54+00:00",
  "start_cash": 150.0,
- "cash": 150.0,
+ "cash": 125.0,
  "spy_at_start": null,
- "positions": {},
- "orders": [],
+ "positions": {
+  "ETH-USD": {
+   "qty": 0.015776522990915125,
+   "avg_entry_price": 1584.6331
+  }
+ },
+ "orders": [
+  {
+   "time": "2026-12-26T13:24:04+00:00",
+   "symbol": "ETH-USD",
+   "side": "buy",
+   "status": "filled",
+   "qty": 0.015777,
+   "price": 1581.4638,
+   "dollars": 25.0,
+   "fee": 0.05
+  }
+ ],
  "deposited": 150.0,
  "spy_units": 0.0,
  "deposits": [],

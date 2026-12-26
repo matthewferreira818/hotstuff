@@ -13,7 +13,10 @@
   },
   "XRP-USD": {
    "qty": 30.83430914344641,
-   "avg_entry_price": 0.810137
+   "avg_entry_price": 0.810137,
+   "fill": 0.808516,
+   "peak": 0.808516,
+   "bought": "2026-12-26T13:24:07+00:00"
   }
  },
  "orders": [
@@ -51,6 +54,11 @@
    "time": "2026-12-26T13:24:06+00:00",
    "kind": "buy",
    "text": "Bought ETH-USD $25.00 at 1581: closed at a 20-day high"
+  },
+  {
+   "time": "2026-12-26T13:24:07+00:00",
+   "kind": "buy",
+   "text": "Bought XRP-USD $24.98 at 0.8085: closed at a 20-day high"
   }
  ],
  "bench_units": 0.0032094499901362903

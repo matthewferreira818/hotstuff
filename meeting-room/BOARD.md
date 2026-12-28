@@ -53,6 +53,11 @@ _Last updated: 2026-12-10 9:25 AM by New beginning (morning brief)_
 - Robots: 1 had already run today (moonshot-crypto), I started 6, 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Roll call 2026-12-28 (morning brief, New beginning)
+- Friday: quiet in 24 h · ⛔ waiting on Matthew's offer pick
+- New beginning: ✅ daily card + TikTok draft started by hand (Facebook posted ~9:02 AM) · ⛔ outreach waits on the offer pick
+- NB2: quiet (robots ran on their own). · Grok (Trend Scout): quiet.
+
 ### Sunday scorecard 2026-12-27 (week Dec 20–26, New beginning; honest numbers only)
 - Emails sent: **0** (2nd week in a row). Replies: 0. Paid: 0. Why: all batches held for Matthew's offer pick (49 or 79); about 28 checked drafts waiting. Holiday week.
 - Site: 7 visitors all week (2 store, 2 automation); 0 contact taps. Feed odometer: 143 days (Facebook card posted every day; New beginning started it by hand each morning because GitHub schedules ran late).

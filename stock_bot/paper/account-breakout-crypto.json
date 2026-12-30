@@ -62,6 +62,11 @@
    "time": "2026-12-26T13:24:07+00:00",
    "kind": "buy",
    "text": "Bought XRP-USD $24.98 at 0.8085: closed at a 20-day high"
+  },
+  {
+   "time": "2026-12-30T09:30:18+00:00",
+   "kind": "sell",
+   "text": "Sold XRP-USD at 0.7538 (-6.8%): closed at a 10-day low"
   }
  ],
  "bench_units": 0.0032094499901362903

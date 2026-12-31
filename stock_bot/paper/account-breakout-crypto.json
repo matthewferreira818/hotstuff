@@ -1,7 +1,7 @@
 {
  "started": "2026-12-11T22:33:54+00:00",
  "start_cash": 150.0,
- "cash": 123.22,
+ "cash": 98.41,
  "spy_at_start": null,
  "positions": {
   "ETH-USD": {
@@ -10,6 +10,10 @@
    "fill": 1581.4638,
    "peak": 1581.4638,
    "bought": "2026-12-26T13:24:06+00:00"
+  },
+  "BTC-USD": {
+   "qty": 0.0004905822543692312,
+   "avg_entry_price": 50572.559
   }
  },
  "orders": [
@@ -41,6 +45,16 @@
    "qty": 30.834309,
    "price": 0.753811,
    "dollars": 23.2,
+   "fee": 0.05
+  },
+  {
+   "time": "2026-12-31T15:25:59+00:00",
+   "symbol": "BTC-USD",
+   "side": "buy",
+   "status": "filled",
+   "qty": 0.000491,
+   "price": 50471.4139,
+   "dollars": 24.81,
    "fee": 0.05
   }
  ],

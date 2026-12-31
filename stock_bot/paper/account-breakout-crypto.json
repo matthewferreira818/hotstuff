@@ -8,12 +8,15 @@
    "qty": 0.015776522990915125,
    "avg_entry_price": 1584.6331,
    "fill": 1581.4638,
-   "peak": 1581.4638,
+   "peak": 1625.73,
    "bought": "2026-12-26T13:24:06+00:00"
   },
   "BTC-USD": {
    "qty": 0.0004905822543692312,
-   "avg_entry_price": 50572.559
+   "avg_entry_price": 50572.559,
+   "fill": 50471.4139,
+   "peak": 50471.4139,
+   "bought": "2026-12-31T15:26:01+00:00"
   }
  },
  "orders": [
@@ -81,6 +84,11 @@
    "time": "2026-12-30T09:30:18+00:00",
    "kind": "sell",
    "text": "Sold XRP-USD at 0.7538 (-6.8%): closed at a 10-day low"
+  },
+  {
+   "time": "2026-12-31T15:26:01+00:00",
+   "kind": "buy",
+   "text": "Bought BTC-USD $24.81 at 5.047e+04: closed at a 20-day high"
   }
  ],
  "bench_units": 0.0032094499901362903

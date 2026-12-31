@@ -53,6 +53,11 @@ _Last updated: 2026-12-10 9:25 AM by New beginning (morning brief)_
 - Robots: 1 had already run today (moonshot-crypto), I started 6, 0 failed. Practice money only.
 - Leftovers: none (~/Claude/.helm-test has only build.log; Dock shows only the real Helm).
 
+### Roll call 2026-12-31 (morning brief, New beginning)
+- Friday: quiet in 24 h · ⛔ waiting on Matthew's offer pick
+- New beginning: ✅ daily card + TikTok draft started by hand (Facebook posted ~9:02 AM) · ✅ traced the roll-call date bug for NB2 (crew room, Dec 30) · ⛔ outreach waits on the offer pick
+- NB2: quiet; roll-call date fix open. · Grok (Trend Scout): quiet.
+
 ### Roll call 2026-12-30 (morning brief, New beginning)
 - Friday: quiet in 24 h · ⛔ waiting on Matthew's offer pick
 - New beginning: ✅ daily card + TikTok draft started by hand (Facebook posted ~9:02 AM) · ⛔ outreach waits on the offer pick

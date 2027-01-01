@@ -1,18 +1,18 @@
 # HotsTuff — TikTok Photo Pack (auto-generated)
 
-_Generated 2026-12-31 · 8 slides · post all slides as one TikTok photo (swipe) post — the last slide is the QR code closer._
+_Generated 2027-01-01 · 8 slides · post all slides as one TikTok photo (swipe) post — the last slide is the QR code closer._
 
 
 ## 🖼️ Slides
 
-1. `slide-01.png` — Winter Warm Women's Dress — $27.99 (Fashion)
-2. `slide-02.png` — Jewelry Anniversary Valentine's Day — $31.99 (Jewelry)
-3. `slide-03.png` — Jacket Thick Warm Coat — $27.99 (Pet)
-4. `slide-04.png` — Heart Shaped Cross Pendant — $31.99 (Jewelry)
-5. `slide-05.png` — Restraint Lead Travel Leash — $11.99 (Pet)
-6. `slide-06.png` — Coat For Women's Clothing — $24.99 (Fashion)
-7. `slide-07.png` — Garbage Bag Storage Box — $31.99 (Pet)
-8. `slide-08.png` — Belt Feeding Care Accessory — $35.99 (Baby)
+1. `slide-01.png` — Maker Mini Office Purifier — $13.99 (Auto)
+2. `slide-02.png` — Shedding Season Easy Clean — $35.99 (Pet)
+3. `slide-03.png` — Women's Shoulder Messenger Bag — $13.99 (Bags)
+4. `slide-04.png` — Scrub Glove Preparation Shower — $11.99 (Fashion)
+5. `slide-05.png` — Chakras Colored Stones Bracelet — $11.99 (Jewelry)
+6. `slide-06.png` — Milk Porcelain Cup Gift — $13.99 (Pet)
+7. `slide-07.png` — Anti-spray Mask Glass Sunglasses — $13.99 (Fashion)
+8. `slide-08.png` — Reusable Baby Diaper — $9.99 (Baby)
 
 
 ## 📝 Captions — pick one, paste as-is
@@ -20,19 +20,19 @@ _Generated 2026-12-31 · 8 slides · post all slides as one TikTok photo (swipe)
 **Variant 1 — curiosity hook**
 
 ```
-ok this week's finds are actually unreal 👀 everything under $36 #giftideas #finds #fashiontok #jewelrytok #petsoftiktok
+ok this week's finds are actually unreal 👀 everything under $36 #giftideas #finds #cartok #petsoftiktok #bagtok
 ```
 
 **Variant 2 — POV hook**
 
 ```
-POV: your fyp finally delivered 🔥 slide 1 is the winter warm women's dress btw #giftideas #finds #fashiontok #jewelrytok #petsoftiktok
+POV: your fyp finally delivered 🔥 slide 1 is the maker mini office purifier btw #giftideas #finds #cartok #petsoftiktok #bagtok
 ```
 
 **Variant 3 — ranked-list hook**
 
 ```
-this week's finds, ranked by how many sellers list them 😮‍💨 which one's your pick #giftideas #finds #fashiontok #jewelrytok #petsoftiktok
+this week's finds, ranked by how many sellers list them 😮‍💨 which one's your pick #giftideas #finds #cartok #petsoftiktok #bagtok
 ```
 
 > 🎵 Add a trending sound in-app before posting — photo posts ride the sound's reach.
